@@ -29,7 +29,7 @@ Each folder has its own `main.json`.
 }
 ```
 
-`layout` can be `docs`, `api`, `cards`, `timeline` or `faq`. Names in `order` come first.
+`layout` can be `docs`, `api`, `cards`, `timeline`, `faq`, `help` or `blog`. Names in `order` come first.
 Folders can be [nested](./guides/advanced/nested-folders.md).
 
 ## Add a section

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { findNode, formatDate, getHeadings, getSection } from '../../../lib/content';
+import { findNode, formatDate, getHeadings, getSection, toPost } from '../../../lib/content';
+import BlogPost from '../../../components/BlogPost';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import ItemCard from '../../../components/ItemCard';
 import Markdown from '../../../components/Markdown';
@@ -41,6 +42,26 @@ function pageOrder(nodes) {
 export default async function ItemPage({ params }) {
   const { section, node, trail } = await load(params);
   if (!node) notFound();
+
+  if (section.layout === 'blog' && node.kind === 'page') {
+    const post = toPost(node);
+    // Posts from the same category come first.
+    const related = section.items
+      .filter((item) => item.kind === 'page' && item.url !== node.url)
+      .map(toPost)
+      .sort((a, b) => (b.category === post.category) - (a.category === post.category))
+      .slice(0, 3);
+    return (
+      <BlogPost
+        section={section}
+        post={post}
+        body={node.body}
+        dir={node.dir}
+        headings={getHeadings(node.body)}
+        related={related}
+      />
+    );
+  }
 
   const sidebar = ['docs', 'api'].includes(section.layout);
   const crumbs = [

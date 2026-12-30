@@ -1,7 +1,8 @@
 {
   "title": "Blogs",
-  "description": "Ideas, stories and product thinking.",
-  "layout": "cards",
+  "description": "Notes on APIs, messaging and writing docs that people use.",
+  "layout": "blog",
   "sort": "date",
-  "icon": "pen"
+  "icon": "pen",
+  "headline": "Ideas worth shipping"
 }

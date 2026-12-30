@@ -5,8 +5,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import SearchButton from './SearchButton';
+import ThemeToggle from './ThemeToggle';
 
-export default function Navbar({ name, logo, links, search, sidebarPaths }) {
+export default function Navbar({ name, logo, links, search, sidebarPaths, mode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const inside = (href) => pathname === href || pathname.startsWith(`${href}/`);
@@ -35,6 +36,7 @@ export default function Navbar({ name, logo, links, search, sidebarPaths }) {
           </Link>
         ))}
       </nav>
+      <ThemeToggle initial={mode} />
       <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
         <Icon name={open ? 'close' : 'menu'} size={20} />
       </button>
