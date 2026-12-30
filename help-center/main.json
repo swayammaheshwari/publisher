@@ -19,16 +19,16 @@
       "contacts": [
         {
           "type": "email",
-          "value": "sales@example.com"
+          "value": "sales@msg91.com"
         },
         {
           "type": "phone",
-          "value": "+1 202 555 0100",
-          "whatsapp": "12025550100"
+          "value": "+91 7049088848",
+          "whatsapp": "917049088848"
         },
         {
           "type": "phone",
-          "value": "+1 202 555 0101"
+          "value": "+91 8889378605"
         }
       ]
     },
@@ -44,7 +44,7 @@
       ],
       "button": {
         "label": "Book a Slot",
-        "href": "https://example.com/book"
+        "href": "https://msg91.com/in/contact-us"
       }
     },
     {
@@ -57,12 +57,12 @@
       "contacts": [
         {
           "type": "email",
-          "value": "support@example.com"
+          "value": "support@msg91.com"
         },
         {
           "type": "phone",
-          "value": "+1 202 555 0102",
-          "whatsapp": "12025550102"
+          "value": "07316914364",
+          "whatsapp": "917316914364"
         }
       ]
     }
@@ -70,6 +70,7 @@
   "chat": {
     "title": "Chat with us on WhatsApp",
     "text": "Scan the code with your phone, or open WhatsApp on this device.",
-    "whatsapp": "12025550100"
+    "status": "Verified Business",
+    "whatsapp": "917049088848"
   }
 }
