@@ -1,10 +1,75 @@
 {
   "title": "Help Center",
-  "description": "Fix common problems and manage your account.",
-  "layout": "cards",
-  "order": [
-    "page-not-showing",
-    "reset-password"
+  "description": "Contact our sales and support teams, or find an answer yourself.",
+  "layout": "help",
+  "icon": "help",
+  "hero": {
+    "badge": "Get in touch",
+    "title": "How can we help you?",
+    "text": "Reach out to our global sales and support teams, or book a direct consultation instantly."
+  },
+  "cards": [
+    {
+      "title": "Sales Team",
+      "icon": "bag",
+      "points": [
+        "Explore plans and pricing",
+        "Find the right fit for your needs"
+      ],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "sales@example.com"
+        },
+        {
+          "type": "phone",
+          "value": "+1 202 555 0100",
+          "whatsapp": "12025550100"
+        },
+        {
+          "type": "phone",
+          "value": "+1 202 555 0101"
+        }
+      ]
+    },
+    {
+      "title": "Schedule a Meeting",
+      "icon": "calendar",
+      "featured": true,
+      "text": "Got a question or need to talk to someone? Our assistant answers your query and books the right meeting, all in one place.",
+      "points": [
+        "Query resolution",
+        "Real-time slot availability",
+        "Multilingual support"
+      ],
+      "button": {
+        "label": "Book a Slot",
+        "href": "https://example.com/book"
+      }
+    },
+    {
+      "title": "Technical Support",
+      "icon": "headset",
+      "points": [
+        "Reliable assistance when you need it",
+        "Clear answers, fewer back-and-forths"
+      ],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "support@example.com"
+        },
+        {
+          "type": "phone",
+          "value": "+1 202 555 0102",
+          "whatsapp": "12025550102"
+        }
+      ]
+    }
   ],
-  "icon": "help"
+  "chat": {
+    "title": "Chat with us on WhatsApp",
+    "text": "Scan the code with your phone, or open WhatsApp on this device.",
+    "whatsapp": "12025550100"
+  }
 }

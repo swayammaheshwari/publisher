@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { getSection, getSiteConfig } from '../lib/content';
+import { getSection, getSiteConfig, toPost } from '../lib/content';
+import PostCard from '../components/PostCard';
 import Icon from '../components/Icon';
 import ItemCard from '../components/ItemCard';
 import SearchButton from '../components/SearchButton';
@@ -34,7 +35,7 @@ export default function Home() {
           ))}
         </div>
 
-        {sections.map((section) => (
+        {sections.filter((section) => section.items.length).map((section) => (
           <section className="listing" key={section.name}>
             <div className="listing-head">
               <div>
@@ -45,15 +46,15 @@ export default function Home() {
                 View all →
               </Link>
             </div>
-            {section.items.length ? (
-              <div className="grid">
-                {section.items.slice(0, section.limit).map((item) => (
+            <div className="grid">
+              {section.items.slice(0, section.limit).map((item) =>
+                section.layout === 'blog' && item.kind === 'page' ? (
+                  <PostCard key={item.url} post={toPost(item)} />
+                ) : (
                   <ItemCard key={item.url} item={item} />
-                ))}
-              </div>
-            ) : (
-              <p className="empty">Nothing here yet.</p>
-            )}
+                )
+              )}
+            </div>
           </section>
         ))}
       </div>

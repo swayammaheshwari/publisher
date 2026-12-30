@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { formatDate, getSection } from '../../lib/content';
+import { formatDate, getSection, getSiteConfig, toPost } from '../../lib/content';
+import BlogList from '../../components/BlogList';
+import HelpCenter from '../../components/HelpCenter';
 import ItemCard from '../../components/ItemCard';
 import Markdown from '../../components/Markdown';
 import Shell from '../../components/Shell';
@@ -64,6 +66,22 @@ function Grid({ items }) {
 export default async function SectionPage({ params, searchParams }) {
   const section = getSection((await params).section);
   if (!section) notFound();
+  if (section.layout === 'help') {
+    return <HelpCenter section={section} site={getSiteConfig().site} />;
+  }
+  if (section.layout === 'blog') {
+    const posts = section.items.filter((item) => item.kind === 'page').map(toPost);
+    return (
+      <main className="blog">
+        <header className="blog-head">
+          <span className="pill">{section.title}</span>
+          <h1>{section.config.headline ?? section.title}</h1>
+          <p>{section.description}</p>
+        </header>
+        {posts.length ? <BlogList posts={posts} /> : <p className="empty">Nothing here yet.</p>}
+      </main>
+    );
+  }
   const sidebar = ['docs', 'api'].includes(section.layout);
 
   // An API section opens straight on its first endpoint. "?all" shows the overview.
