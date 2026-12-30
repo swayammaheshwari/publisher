@@ -1,8 +1,10 @@
 {
   "site": {
-    "name": "Publisher",
+    "name": "MSG91",
     "tagline": "Docs, guides and APIs in one place",
-    "description": "Everything you need to build with us: documentation, API reference, articles and help."
+    "description": "Everything you need to build with us: documentation, API reference, articles and help.",
+    "logo": "/msg91-logo.svg",
+    "favicon": "/msg91-favicon.svg"
   },
   "navbar": [
     {
