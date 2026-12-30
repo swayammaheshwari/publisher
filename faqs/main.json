@@ -1,0 +1,11 @@
+{
+  "title": "FAQs",
+  "description": "Short answers to common questions.",
+  "layout": "faq",
+  "order": [
+    "how-to-add-a-page",
+    "can-i-hide-a-file",
+    "which-api-formats"
+  ],
+  "icon": "question"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Docs",
+  "description": "Learn how the product works, step by step.",
+  "layout": "docs",
+  "order": [
+    "getting-started",
+    "writing-content",
+    "guides",
+    "configuration"
+  ],
+  "icon": "book"
+}

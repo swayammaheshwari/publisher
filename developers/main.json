@@ -1,0 +1,11 @@
+{
+  "title": "Developers",
+  "description": "API reference and integration guides.",
+  "layout": "api",
+  "order": [
+    "messaging",
+    "bookstore-api",
+    "authentication"
+  ],
+  "icon": "code"
+}

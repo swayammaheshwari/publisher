@@ -1,0 +1,10 @@
+{
+  "title": "Help Center",
+  "description": "Fix common problems and manage your account.",
+  "layout": "cards",
+  "order": [
+    "page-not-showing",
+    "reset-password"
+  ],
+  "icon": "help"
+}

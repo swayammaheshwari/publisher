@@ -1,0 +1,79 @@
+{
+  "site": {
+    "name": "Publisher",
+    "tagline": "Docs, guides and APIs in one place",
+    "description": "Everything you need to build with us: documentation, API reference, articles and help."
+  },
+  "navbar": [
+    {
+      "label": "Docs",
+      "folder": "docs"
+    },
+    {
+      "label": "Developers",
+      "folder": "developers"
+    },
+    {
+      "label": "Blogs",
+      "folder": "blogs"
+    },
+    {
+      "label": "Changelog",
+      "folder": "changelog"
+    },
+    {
+      "label": "Help Center",
+      "folder": "help-center"
+    },
+    {
+      "label": "FAQs",
+      "folder": "faqs"
+    }
+  ],
+  "search": {
+    "enabled": true,
+    "placeholder": "Search docs, blogs, APIs..."
+  },
+  "landing": [
+    {
+      "folder": "docs",
+      "limit": 3
+    },
+    {
+      "folder": "developers",
+      "limit": 3
+    },
+    {
+      "folder": "blogs",
+      "limit": 3
+    },
+    {
+      "folder": "changelog",
+      "limit": 2
+    },
+    {
+      "folder": "help-center",
+      "limit": 3
+    },
+    {
+      "folder": "faqs",
+      "limit": 3
+    }
+  ],
+  "theme": {
+    "mode": "dark",
+    "accent": "#255ea8"
+  },
+  "sidebar": {
+    "links": [
+      {
+        "label": "Get your API key",
+        "href": "/developers/authentication"
+      },
+      {
+        "label": "Contact support",
+        "href": "/help-center"
+      }
+    ]
+  }
+}
