@@ -82,7 +82,7 @@ export default function OperationView({ operation, crumbs, previous, next }) {
               value: '',
               label: p.in === 'header' ? 'Header' : 'Query',
               required: true,
-              description: p.description || 'Your authkey. Keep it private.',
+              description: p.description || 'Your key. Keep it private.',
             }))}
           />
         )}
