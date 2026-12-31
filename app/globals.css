@@ -653,33 +653,10 @@ kbd {
   font-weight: 500;
 }
 .tree-link .method {
-  width: 40px;
-  min-width: 40px;
+  width: 42px;
+  min-width: 42px;
   margin-top: 1px;
   padding: 1px 0;
-}
-.tree-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--muted);
-}
-.tree-filter:focus-within {
-  border-color: var(--link);
-}
-.tree-filter input {
-  width: 100%;
-  border: 0;
-  background: none;
-  color: var(--text);
-  outline: none;
-}
-.tree-empty {
-  padding: 0 11px;
-  color: var(--muted);
 }
 .sidebar-links {
   display: grid;
@@ -1159,6 +1136,8 @@ kbd {
 }
 .endpoint-list {
   display: grid;
+  /* Long addresses wrap instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 20px;
 }
@@ -1176,8 +1155,10 @@ kbd {
   border-color: var(--muted);
 }
 .endpoint-list code {
+  min-width: 0;
   margin-left: auto;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* Code */
@@ -2136,50 +2117,6 @@ kbd {
   }
 }
 
-/* API sidebar */
-.tree-text {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.tree-group > button small {
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 500;
-}
-.tree-link {
-  align-items: flex-start;
-}
-.tree-link .method {
-  width: 42px;
-  min-width: 42px;
-  margin-top: 1px;
-  padding: 1px 0;
-}
-.tree-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--muted);
-}
-.tree-filter:focus-within {
-  border-color: var(--link);
-}
-.tree-filter input {
-  width: 100%;
-  border: 0;
-  background: none;
-  color: var(--text);
-  outline: none;
-}
-.tree-empty {
-  padding: 0 10px;
-  color: var(--muted);
-}
-
 /* API folder pages */
 .api-listing {
   margin-top: 44px;
@@ -2213,6 +2150,7 @@ kbd {
   padding: 7px 11px;
   color: var(--text);
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 .tree-row.active a {
   color: var(--link);
@@ -2235,22 +2173,10 @@ kbd {
   transform: rotate(90deg);
 }
 
-/* Long addresses in the API lists wrap instead of widening the page. */
-.endpoint-list {
-  grid-template-columns: minmax(0, 1fr);
-}
-.endpoint-list code {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 /* Screenshots and tables in imported articles */
 .doc article img {
   max-width: 100%;
   height: auto;
-}
-.tree-row a {
-  overflow-wrap: anywhere;
 }
 
 /* Help centre: a grey frame around a white page */
