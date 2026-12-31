@@ -2200,6 +2200,24 @@ body:has(.help-home) .topbar-search {
   background: var(--bg);
 }
 
+/* The sidebar sits inside the white page, so it follows its rounded corner. */
+.help-panel .sidebar {
+  border-radius: 16px 0 0;
+}
+.help-panel .sidebar-toggle {
+  border-radius: 16px 16px 0 0;
+}
+@media (max-width: 860px) {
+  .help-panel .sidebar {
+    border-radius: 0;
+  }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .help-panel .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Front page */
 .help-home {
   width: min(910px, 100% - 40px);
@@ -2450,25 +2468,26 @@ body:has(.help-home) .topbar-search {
 /* Articles and topics */
 .help-page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 700px) minmax(0, 1fr);
-  padding: 28px 20px 0;
+  grid-template-columns: minmax(0, 720px) 210px;
+  justify-content: center;
+  column-gap: 48px;
+  padding: 28px 24px 0;
 }
 .help-column {
-  grid-column: 2;
   min-width: 0;
 }
 .help-side {
-  grid-column: 3;
   position: sticky;
   top: calc(var(--nav-height) + 24px);
   align-self: start;
-  justify-self: end;
-  width: 210px;
   max-height: calc(100vh - var(--nav-height) - 48px);
   margin-top: 112px;
   overflow-y: auto;
 }
 @media (max-width: 1220px) {
+  .help-page {
+    grid-template-columns: minmax(0, 720px);
+  }
   .help-side {
     display: none;
   }

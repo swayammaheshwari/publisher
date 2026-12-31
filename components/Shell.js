@@ -6,7 +6,7 @@ export default function Shell({ section, children }) {
   const { sidebarLinks } = getSiteConfig();
 
   return (
-    <div className="shell">
+    <div className={`shell ${section.config.home === 'help' ? 'help-panel' : ''}`}>
       <Sidebar
         key={section.name}
         title={section.title}

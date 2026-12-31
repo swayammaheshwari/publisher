@@ -81,7 +81,7 @@ it added before, so hand edits to those files are lost. Your own pages in `docs/
 
 `"home": "help"` in `docs/main.json` turns the section into a help centre. Its front page has the
 `headline`, an "Ask anything" box, an optional `banner` and the topics. Its articles are one narrow
-column, with every page in `order` behind a "Contents" button. `footer` and `support` add the links
+column beside the sidebar. `footer` and `support` add the links
 at the bottom and the floating support button. The box searches the site. To add AI answers, connect your service in
 `app/api/ask/route.js`.
 
