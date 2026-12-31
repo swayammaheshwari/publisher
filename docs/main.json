@@ -1,5 +1,5 @@
 {
-  "title": "Docs",
+  "title": "Guides",
   "description": "Learn how the product works, step by step.",
   "layout": "docs",
   "order": [
@@ -8,5 +8,17 @@
     "guides",
     "configuration"
   ],
-  "icon": "book"
+  "icon": "book",
+  "home": "help",
+  "headline": "How can we help you?",
+  "banner": {
+    "title": "API reference",
+    "text": "Pages built straight from your OpenAPI files.",
+    "href": "/developers",
+    "button": "Explore the API reference"
+  },
+  "support": {
+    "label": "Contact support",
+    "href": "/help-center"
+  }
 }

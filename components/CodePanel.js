@@ -15,7 +15,7 @@ export default function CodePanel({ operation }) {
     <>
       <section className="panel">
         <div className="panel-bar">
-          <div className="pills">
+          <div className="code-tabs">
             {LANGUAGES.map((entry) => (
               <button
                 key={entry.id}
@@ -28,14 +28,13 @@ export default function CodePanel({ operation }) {
           </div>
           <CopyButton text={snippet(language, operation)} />
         </div>
-        <CodeBlock code={snippet(language, operation, true)} />
+        <CodeBlock code={snippet(language, operation)} />
       </section>
 
       {response && (
         <section className="panel">
           <div className="panel-bar">
-            <strong>Response</strong>
-            <div className="pills grow">
+            <div className="code-tabs">
               {operation.responses.map((entry) => (
                 <button
                   key={entry.status}
@@ -49,7 +48,7 @@ export default function CodePanel({ operation }) {
             </div>
             {example && <CopyButton text={example} />}
           </div>
-          <p className="panel-note">{response.description}</p>
+          {response.description && <p className="panel-note">{response.description}</p>}
           {example && <CodeBlock code={example} />}
         </section>
       )}

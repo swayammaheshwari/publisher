@@ -7,39 +7,66 @@ import Icon from './Icon';
 import SearchButton from './SearchButton';
 import ThemeToggle from './ThemeToggle';
 
-export default function Navbar({ name, logo, links, search, sidebarPaths, mode }) {
+// Two rows: brand, search and your own buttons on top; the sections as tabs underneath.
+export default function Navbar({ name, logo, logoLight, tabs, actions, search, mode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const inside = (href) => pathname === href || pathname.startsWith(`${href}/`);
-  // The home page and sidebar pages have their own search button.
-  const showSearch = search.enabled && pathname !== '/' && !sidebarPaths.some(inside);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  const buttons = actions.map((action) => (
+    <Link
+      key={action.label}
+      className={action.style === 'button' ? 'action primary' : 'action'}
+      href={action.href}
+    >
+      {action.label}
+      {action.style === 'button' && <Icon name="arrow" size={14} />}
+    </Link>
+  ));
+
   return (
-    <header className="navbar">
-      <Link className="brand" href="/">
-        {logo ? (
-          <img className="brand-image" src={logo} alt={name} />
-        ) : (
-          <>
-            <span className="logo">{name.charAt(0)}</span>
-            {name}
-          </>
-        )}
-      </Link>
-      {showSearch && <SearchButton placeholder="Search…" />}
-      <nav className={open ? 'open' : ''}>
-        {links.map((link) => (
-          <Link key={link.href} href={link.href} className={inside(link.href) ? 'active' : ''}>
-            {link.label}
+    <header className="topbar">
+      <div className="topbar-row">
+        <Link className="brand" href="/">
+          {logo ? (
+            <>
+              <img className={`brand-image ${logoLight ? 'on-dark' : ''}`} src={logo} alt={name} />
+              {logoLight && <img className="brand-image on-light" src={logoLight} alt={name} />}
+            </>
+          ) : (
+            <>
+              <span className="logo">{name.charAt(0)}</span>
+              {name}
+            </>
+          )}
+        </Link>
+        <div className="topbar-search">
+          {search.enabled && <SearchButton placeholder="Search" />}
+        </div>
+        <div className="topbar-actions">
+          <div className="actions">{buttons}</div>
+          <ThemeToggle initial={mode} />
+          <button
+            className="menu-button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label="Menu"
+          >
+            <Icon name={open ? 'close' : 'menu'} size={20} />
+          </button>
+        </div>
+      </div>
+      {open && <div className="actions-menu">{buttons}</div>}
+      <nav className="tabs">
+        {tabs.map((tab) => (
+          <Link key={tab.href} href={tab.href} className={inside(tab.href) ? 'active' : ''}>
+            {tab.icon && <Icon name={tab.icon} size={15} />}
+            {tab.label}
           </Link>
         ))}
       </nav>
-      <ThemeToggle initial={mode} />
-      <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
-        <Icon name={open ? 'close' : 'menu'} size={20} />
-      </button>
     </header>
   );
 }

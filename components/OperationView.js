@@ -4,107 +4,101 @@ import CodePanel from './CodePanel';
 import CopyButton from './CopyButton';
 import Markdown from './Markdown';
 import PageNav from './PageNav';
-import RequestBody from './RequestBody';
 import TryIt from './TryIt';
 
 const GROUPS = [
-  ['header', 'Headers', 'Sent with every request to this endpoint.'],
-  ['path', 'Path parameters', 'Part of the address.'],
-  ['query', 'Query parameters', 'Added after the ? in the address.'],
-  ['cookie', 'Cookies', 'Sent as cookies.'],
+  ['header', 'Headers'],
+  ['path', 'Path parameters'],
+  ['query', 'Query parameters'],
+  ['cookie', 'Cookies'],
 ];
 
-function Parameters({ title, note, rows }) {
+// One parameter or body field.
+function Field({ field }) {
   return (
-    <section>
-      <h2>{title}</h2>
-      <p className="note">{note}</p>
-      <div className="table-wrap">
-        <table className="params">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Type</th>
-              <th>Required</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p) => (
-              <tr key={p.name}>
-                <td>
-                  <code>{p.name}</code>
-                </td>
-                <td>
-                  <code className="type">{p.type}</code>
-                </td>
-                <td className={p.required ? 'required' : 'optional'}>
-                  {p.required ? 'Required' : 'Optional'}
-                </td>
-                <td>{p.description || '—'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="field" style={field.depth ? { marginLeft: field.depth * 20 } : undefined}>
+      <div>
+        {field.label && <span className="chip">{field.label}</span>}
+        <code>{field.name}</code>
+        <span className="type">{field.type}</span>
+        {field.required && <span className="badge-required">Required</span>}
       </div>
+      {field.description && <p>{field.description}</p>}
+      {field.value && field.value !== field.description && (
+        <div className="example">
+          <small>Example:</small>
+          <code>{field.value}</code>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Fields({ title, note, fields, children }) {
+  return (
+    <section className="fields">
+      <h2>
+        {title}
+        {note && <code>{note}</code>}
+      </h2>
+      {fields.map((field, index) => (
+        <Field key={`${field.name}-${index}`} field={field} />
+      ))}
+      {children}
     </section>
   );
 }
 
 export default function OperationView({ operation, crumbs, previous, next }) {
+  const secrets = operation.parameters.filter((p) => p.secret);
+
   return (
     <div className="operation">
       <article className="operation-main">
-        <Breadcrumbs crumbs={crumbs} current={operation.title} />
-        <h1>
-          {operation.title}
-          {operation.deprecated && <span className="deprecated">Deprecated</span>}
-        </h1>
+        <Breadcrumbs crumbs={crumbs} />
+        <div className="operation-title">
+          <h1>
+            {operation.title}
+            {operation.deprecated && <span className="deprecated">Deprecated</span>}
+          </h1>
+          <CopyButton className="copy-page" label="Copy page" text={instructions(operation)} />
+        </div>
         {operation.description && (
           <Markdown base={operation.url}>{operation.description}</Markdown>
         )}
 
         <div className="endpoint">
-          <div className="endpoint-url">
-            <span className={`method ${operation.method.toLowerCase()}`}>{operation.method}</span>
-            <code>
-              <span>{operation.server}</span>
-              {operation.path}
-            </code>
-            <CopyButton text={`${operation.server}${operation.path}`} />
-          </div>
-          <div className="endpoint-actions">
-            <TryIt operation={operation} />
-            <details>
-              <summary>Explain URL</summary>
-              <dl>
-                <dt>Method</dt>
-                <dd>{operation.method}</dd>
-                <dt>Base URL</dt>
-                <dd>{operation.server}</dd>
-                <dt>Path</dt>
-                <dd>{operation.path}</dd>
-                {operation.parameters
-                  .filter((p) => p.in === 'path')
-                  .map((p) => (
-                    <div className="dl-row" key={p.name}>
-                      <dt>{`{${p.name}}`}</dt>
-                      <dd>{p.description || `A ${p.type} you provide.`}</dd>
-                    </div>
-                  ))}
-              </dl>
-            </details>
-          </div>
+          <span className={`method ${operation.method.toLowerCase()}`}>{operation.method}</span>
+          <code title={`${operation.server}${operation.path}`}>{operation.path}</code>
+          <CopyButton text={`${operation.server}${operation.path}`} />
+          <TryIt key={operation.url} operation={operation} />
         </div>
 
-        {GROUPS.map(([location, title, note]) => {
-          const rows = operation.parameters.filter((p) => p.in === location);
-          return rows.length ? (
-            <Parameters key={location} title={title} note={note} rows={rows} />
-          ) : null;
+        {secrets.length > 0 && (
+          <Fields
+            title="Authentication"
+            fields={secrets.map((p) => ({
+              ...p,
+              value: '',
+              label: p.in === 'header' ? 'Header' : 'Query',
+              required: true,
+              description: p.description || 'Your key. Keep it private.',
+            }))}
+          />
+        )}
+        {GROUPS.map(([location, title]) => {
+          const rows = operation.parameters.filter((p) => p.in === location && !p.secret);
+          return rows.length ? <Fields key={location} title={title} fields={rows} /> : null;
         })}
 
-        {operation.body && <RequestBody key={operation.url} body={operation.body} />}
+        {operation.body && (
+          <Fields title="Body" note={operation.body.contentType} fields={operation.body.fields}>
+            {/* A body with no described fields is shown as it is. */}
+            {!operation.body.fields.length && (
+              <pre className="plain-example">{JSON.stringify(operation.body.example, null, 2)}</pre>
+            )}
+          </Fields>
+        )}
 
         <PageNav previous={previous} next={next} />
       </article>
@@ -112,12 +106,6 @@ export default function OperationView({ operation, crumbs, previous, next }) {
       <aside className="operation-side">
         <CodePanel key={operation.url} operation={operation} />
       </aside>
-
-      <CopyButton
-        className="ai-button"
-        label="Copy instructions for your AI"
-        text={instructions(operation)}
-      />
     </div>
   );
 }

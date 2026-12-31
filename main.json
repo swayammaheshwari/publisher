@@ -6,33 +6,39 @@
   },
   "navbar": [
     {
-      "label": "Docs",
-      "folder": "docs"
+      "label": "Guides",
+      "folder": "docs",
+      "icon": "book"
     },
     {
-      "label": "Developers",
-      "folder": "developers"
+      "label": "API Reference",
+      "folder": "developers",
+      "icon": "code"
     },
     {
       "label": "Blogs",
-      "folder": "blogs"
+      "folder": "blogs",
+      "icon": "pen"
     },
     {
       "label": "Changelog",
-      "folder": "changelog"
+      "folder": "changelog",
+      "icon": "history"
     },
     {
       "label": "Help Center",
-      "folder": "help-center"
+      "folder": "help-center",
+      "icon": "help"
     },
     {
       "label": "FAQs",
-      "folder": "faqs"
+      "folder": "faqs",
+      "icon": "question"
     }
   ],
   "search": {
     "enabled": true,
-    "placeholder": "Search docs, blogs, APIs..."
+    "placeholder": "Ask anything"
   },
   "landing": [
     {
@@ -61,7 +67,7 @@
     }
   ],
   "theme": {
-    "mode": "dark",
+    "mode": "light",
     "accent": "#255ea8"
   },
   "sidebar": {
@@ -75,5 +81,12 @@
         "href": "/help-center"
       }
     ]
-  }
+  },
+  "actions": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/swayammaheshwari/publisher",
+      "style": "button"
+    }
+  ]
 }

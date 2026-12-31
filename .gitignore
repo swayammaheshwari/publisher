@@ -3,3 +3,4 @@ node_modules/
 .claude/
 .env*
 .DS_Store
+.embarko-base

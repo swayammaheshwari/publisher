@@ -47,7 +47,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid">
-              {section.items.slice(0, section.limit).map((item) =>
+              {(section.layout === 'api' ? section.tree : section.items).slice(0, section.limit).map((item) =>
                 section.layout === 'blog' && item.kind === 'page' ? (
                   <PostCard key={item.url} post={toPost(item)} />
                 ) : (
