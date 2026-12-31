@@ -66,18 +66,13 @@ With `"layout": "help"`, the folder's `main.json` also takes:
 
 The `.md` files in the folder are listed below as help articles. Folders become categories.
 
-## MSG91 APIs
+## MSG91 content
 
-`developers/` is built from [docs.msg91.com/llms.txt](https://docs.msg91.com/llms.txt): one folder per
-product, with its written page in `index.md` and one OpenAPI file per API. Run
-`node scripts/import-msg91.mjs` to refresh it. It replaces those folders, so hand edits are lost.
+`developers/` holds the APIs from [docs.msg91.com](https://docs.msg91.com/llms.txt), one folder per
+product, and `docs/` holds the articles from [msg91.com/help](https://msg91.com/help).
 
 In an API section a folder's `index.md` is its page, followed by the list of its APIs. The
 section opens on its first page, unless it has an `index.md` of its own.
-
-`docs/` also holds every article from [msg91.com/help](https://msg91.com/help), read through
-DocStar's public API. Run `node scripts/import-msg91-help.mjs` to refresh them. It replaces what
-it added before, so hand edits to those files are lost. Your own pages in `docs/` are kept.
 
 `"home": "help"` in `docs/main.json` turns the section into a help centre. Its front page has the
 `headline`, an "Ask anything" box, an optional `banner` and the topics. Its articles are one narrow
