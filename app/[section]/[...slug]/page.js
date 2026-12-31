@@ -100,7 +100,7 @@ export default async function ItemPage({ params }) {
   const headings = page ? getHeadings(page.body) : [];
 
   if (section.config.home === 'help') {
-    return (
+    return wrap(
       <HelpArticle
         {...{ section, node, page, trail, headings, previous, next }}
         name={getSiteConfig().site.name}

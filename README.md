@@ -75,7 +75,7 @@ section opens on its first page, unless it has an `index.md` of its own.
 
 `"home": "help"` in a docs folder's `main.json` turns it into a help centre. Its front page has the
 `headline`, an "Ask anything" box, an optional `banner` and the topics. Its articles are one narrow
-column, with every page behind a "Contents" button. `footer` and `support` add the links at the
+column beside the sidebar. `footer` and `support` add the links at the
 bottom and the floating support button.
 
 The box searches the site. To add AI answers, connect your service in `app/api/ask/route.js`.

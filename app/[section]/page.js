@@ -107,7 +107,7 @@ export default async function SectionPage({ params }) {
   if (section.layout === 'docs' && section.config.home === 'help') {
     const { site, search, sidebarLinks } = getSiteConfig();
     return (
-      <main className="help-panel">
+      <Shell section={section}>
         <HelpHome
           section={section}
           heading={section.config.headline ?? 'How can we help you?'}
@@ -115,7 +115,7 @@ export default async function SectionPage({ params }) {
           name={site.name}
           links={sidebarLinks}
         />
-      </main>
+      </Shell>
     );
   }
   if (section.layout === 'docs') {
