@@ -1,0 +1,14 @@
+{
+  "source": "msg91-help",
+  "title": "Integrate Communication Channels In Hello",
+  "description": "Integrate communication channels in Hello with MSG91 efficiently. Connect SMS, email, WhatsApp, and voice for seamless omnichannel support reliably.",
+  "order": [
+    "email-integration",
+    "whatsapp-integration",
+    "facebook-integration",
+    "instagram-integration",
+    "chat-widget-integration",
+    "voice-service-in-hello",
+    "rcs"
+  ]
+}

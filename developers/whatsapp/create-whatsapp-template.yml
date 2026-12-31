@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Create Template (Positional Variable)
+  description: >-
+    Creates a WhatsApp message template for an integrated number using positional variables ({{1}}, {{2}}, ...) in the
+    header, body and button URL. The request carries the integrated number, template name, language, category and the
+    template components (header, body, footer, buttons), with sample values in 'example' for each variable. Check the
+    template's status afterwards with Get Templates (template_status: approved, rejected or pending).
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/client-panel-template/:
+    post:
+      operationId: create-whatsapp-template
+      summary: Create Template (Positional Variable)
+      description: >-
+        Creates a WhatsApp message template for an integrated number using positional variables ({{1}}, {{2}}, ...) in
+        the header, body and button URL. The request carries the integrated number, template name, language, category
+        and the template components (header, body, footer, buttons), with sample values in 'example' for each variable.
+        Check the template's status afterwards with Get Templates (template_status: approved, rejected or pending).
+      parameters:
+        - name: authkey
+          in: header
+          description: Authkey of your MGS91 account
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                template_name:
+                  type: string
+                language:
+                  type: string
+                category:
+                  type: string
+                button_url:
+                  type: boolean
+                components:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      format:
+                        type: string
+                      text:
+                        type: string
+                      example:
+                        type: object
+                        properties:
+                          header_text:
+                            type: array
+                            items:
+                              type: string
+            example:
+              integrated_number: Integrated WhatsApp Number
+              template_name: Template Name
+              language: Template Language
+              category: Template Category
+              button_url: true
+              components:
+                - type: HEADER
+                  format: TEXT
+                  text: Content for Header
+                  example:
+                    header_text:
+                      - Sample content for Header
+                - type: BODY
+                  text: Template Body Content. Format to define variables {{1}}, {{2}}, {{3}} etc
+                  example:
+                    body_text:
+                      - - Sample value of first variable
+                        - Sample value of second variable
+                        - Sample value of third variable
+                - type: FOOTER
+                  text: Footer Content
+                - type: BUTTONS
+                  buttons:
+                    - type: QUICK_REPLY
+                      text: Unsubscribe from Promos
+                    - type: QUICK_REPLY
+                      text: Not Interested
+                    - type: URL
+                      text: visit_us
+                      url: https://google.com/{{4}}, URL can have variables like {{4}}
+                      example:
+                        - https://google.com
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                      template_id:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message: Template creation in process. Please wait till the template is being approved.
+                  template_id: <>
+                errors: null

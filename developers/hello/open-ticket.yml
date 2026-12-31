@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Open Ticket
+  description: >-
+    Reopens or closes a single mail ticket. Send is_closed: false to reopen a closed ticket (for example when the
+    customer replies again or an issue resurfaces) and is_closed: true to close it. Use State Change API instead when
+    you need spam or snooze, or when changing several tickets at once. Errors: 400 if is_closed is missing or not a
+    boolean, or the ticket id is invalid; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/mail-channel/{id}:
+    put:
+      operationId: open-ticket
+      summary: Open Ticket
+      description: >-
+        Reopens or closes a single mail ticket. Send is_closed: false to reopen a closed ticket (for example when the
+        customer replies again or an issue resurfaces) and is_closed: true to close it. Use State Change API instead
+        when you need spam or snooze, or when changing several tickets at once. Errors: 400 if is_closed is missing or
+        not a boolean, or the ticket id is invalid; 401 for an invalid authkey.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: Content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+            example: |-
+              {
+                  "is_closed": false // key check ; boolean only 
+              }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      channel:
+                        type: string
+                      assignee_type:
+                        type: string
+                      assignee_id:
+                        type: string
+                      customer_name:
+                        type: string
+                      customer_number:
+                        type: string
+                      customer_mail:
+                        type: string
+                      inbox_id:
+                        type: integer
+                      triggered_by_type:
+                        type: string
+              example:
+                success: true
+                message: Ticket reopened
+                data:
+                  id: 126598
+                  channel: ch-comp-278060.32c909a3164d4c6396c00d7f2b1fdf8c
+                  assignee_type: team
+                  assignee_id: '954'
+                  customer_name: Grey Frog
+                  customer_number: null
+                  customer_mail: user@example.com
+                  inbox_id: 1409
+                  triggered_by_type: auth-key
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Ticket not found
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal Server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

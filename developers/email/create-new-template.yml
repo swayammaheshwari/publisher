@@ -1,0 +1,205 @@
+openapi: 3.0.3
+info:
+  title: Create HTML Template
+  description: To register a new template in your account.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/email/templates:
+    post:
+      operationId: create-new-template
+      summary: Create HTML Template
+      description: To register a new template in your account.
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                slug:
+                  type: string
+                subject:
+                  type: string
+                body:
+                  type: string
+            example:
+              name: '[Your Template Name]'
+              slug: >-
+                [Your Unique Template ID. It is an optional field. If not passed then using the name field it will be
+                auto created and will be provided in success template creation API response. ]
+              subject: Welcome {{first_name}}  👋
+              body: >-
+                <!doctype html><html><body><h1>Hello {{first_name}},</h1><p>Thanks for joining us at {{company_name}}.
+                Click <a href='{{cta_url}}'>here</a> to get started.</p></body></html>
+      responses:
+        '200':
+          description: When a templarte is created successfully and is sent for approval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      slug:
+                        type: string
+                      user_id:
+                        type: integer
+                      updated_at:
+                        type: string
+                      created_at:
+                        type: string
+                      id:
+                        type: integer
+                      versions:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            template_id:
+                              type: integer
+                            name:
+                              type: string
+                            slug:
+                              type: string
+                            subject:
+                              type: string
+                            text_plain:
+                              type: string
+                            body:
+                              type: string
+                            amp_html:
+                              type: string
+                            preview_link:
+                              type: string
+                            variables:
+                              type: array
+                              items:
+                                type: string
+                            files:
+                              type: string
+                            meta:
+                              type: object
+                              properties:
+                                score:
+                                  type: integer
+                                matched_keywords:
+                                  type: object
+                                  properties:
+                                    body:
+                                      type: object
+                                      properties:
+                                        '1':
+                                          type: object
+                                          properties:
+                                            thanks for:
+                                              type: integer
+                            mail_type_id:
+                              type: integer
+                            status_id:
+                              type: integer
+                            is_active:
+                              type: boolean
+                            is_draft:
+                              type: integer
+                            editor_id:
+                              type: integer
+                            template_syntax:
+                              type: string
+                            description:
+                              type: string
+                            created_at:
+                              type: string
+                            updated_at:
+                              type: string
+                            deleted_at:
+                              type: string
+                            reason_id:
+                              type: string
+                  errors:
+                    type: object
+                    properties: {}
+                  hasError:
+                    type: boolean
+              example:
+                status: success
+                data:
+                  name: Welcome Template
+                  slug: welcome_template_28
+                  user_id: 18797
+                  updated_at: '2025-08-22T04:21:15.000000Z'
+                  created_at: '2025-08-22T04:21:15.000000Z'
+                  id: 30577
+                  versions:
+                    - id: 45460
+                      template_id: 30577
+                      name: v1.0
+                      slug: welcome_template_28
+                      subject: Welcome {{first_name}} 👋
+                      text_plain: null
+                      body: >-
+                        <!doctype html><html><body><h1>Hello {{first_name}},</h1><p>Thanks for joining us at
+                        {{company_name}}. Click <a href={{cta_url}}>here</a> to get started.</p></body></html>
+                      amp_html: null
+                      preview_link: >-
+                        https://mailer-prod-api-assets.s3.ap-southeast-2.amazonaws.com/templates/1693463812-outbound-9-template-placeholder.png
+                      variables:
+                        - first_name
+                        - company_name
+                        - cta_url
+                      files: null
+                      meta:
+                        score: 1
+                        matched_keywords:
+                          body:
+                            '1':
+                              thanks for: 1
+                      mail_type_id: 1
+                      status_id: 1
+                      is_active: true
+                      is_draft: 0
+                      editor_id: 1
+                      template_syntax: handlebars
+                      description: null
+                      created_at: '2025-08-22T04:21:15.000000Z'
+                      updated_at: '2025-08-22T04:21:15.000000Z'
+                      deleted_at: null
+                      reason_id: null
+                errors: {}
+                hasError: false
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

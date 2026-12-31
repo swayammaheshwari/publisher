@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: Get Group by Number
+  description: >-
+    Lists the WhatsApp groups of an integrated number. Pass integrated_number and a URL-encoded timezone (for example
+    %2B05%3A30) as query parameters.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/:
+    get:
+      operationId: get-group-by-number
+      summary: Get Group by Number
+      description: >-
+        Lists the WhatsApp groups of an integrated number. Pass integrated_number and a URL-encoded timezone (for
+        example %2B05%3A30) as query parameters.
+      parameters:
+        - name: integrated_number
+          in: query
+          description: WhatsApp Integrated Number
+          required: false
+          schema:
+            type: string
+            example: Integrated number
+        - name: timezone
+          in: query
+          description: Timezone in Encoded format
+          required: false
+          schema:
+            type: string
+            example: '%2B05%3A30'
+        - name: authkey
+          in: header
+          description: MSG91 Authkey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        subject:
+                          type: object
+                          properties:
+                            subject:
+                              type: string
+                            updated_at:
+                              type: string
+                        description:
+                          type: object
+                          properties:
+                            description:
+                              type: string
+                            updated_at:
+                              type: string
+                        join_approval_mode:
+                          type: string
+                        group_id:
+                          type: string
+                        invite_link:
+                          type: string
+                        status:
+                          type: string
+                        participants:
+                          type: array
+                          items: {}
+                        profile_picture:
+                          type: object
+                          properties:
+                            updated_at:
+                              type: string
+                        pinned_messages:
+                          type: array
+                          items: {}
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  - subject:
+                      subject: MSG91 TEAM
+                      updated_at: '2026-08-22 02:05:19'
+                    description:
+                      description: Group Description
+                      updated_at: '2026-08-22 02:05:19'
+                    join_approval_mode: approval_required
+                    group_id: Y2FwaV9ncm91XXXXXXXXXXXXXXXXXXXXXXXXXXQ6MTIwMzYzNDEwMDUwNDA0NTQ3
+                    invite_link: https://chat.whatsapp.XXXXXXXXXXXXXXXXXXXXXXlOD7E
+                    status: active
+                    participants: []
+                    profile_picture:
+                      updated_at: ''
+                    pinned_messages: []
+                errors: null

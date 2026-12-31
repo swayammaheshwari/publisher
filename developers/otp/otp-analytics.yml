@@ -1,0 +1,185 @@
+openapi: 3.0.3
+info:
+  title: OTP Analytics
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/analytics/p/otp:
+    get:
+      operationId: otp-analytics
+      summary: OTP Analytics
+      parameters:
+        - name: startDate
+          in: query
+          description: 'Description: Kindly use the Start Date from 1st Jan 2024. Supported format yyyy-mm-dd'
+          required: false
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: 'Description: Maximum duration supported - Last 31 days. Supported format yyyy-mm-dd'
+          required: false
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: 'Reports under allowed limit: 31 Days'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                        sent:
+                          type: integer
+                        balanceDeducted:
+                          type: number
+                        deliveredCredit:
+                          type: number
+                        failedCredit:
+                          type: integer
+                        rejectedCredit:
+                          type: integer
+                        deliveredLength:
+                          type: integer
+                        failedLength:
+                          type: integer
+                        ndncLength:
+                          type: integer
+                        missingLength:
+                          type: integer
+                        delivered:
+                          type: integer
+                        failed:
+                          type: integer
+                        ndnc:
+                          type: integer
+                        avgDeliveryTime:
+                          type: integer
+                        rejected:
+                          type: integer
+                        sentLength:
+                          type: integer
+                        rejectedLength:
+                          type: integer
+                  total:
+                    type: object
+                    properties:
+                      message:
+                        type: integer
+                      delivered:
+                        type: integer
+                      failed:
+                        type: integer
+                      messageLength:
+                        type: integer
+                      deliveredLength:
+                        type: integer
+                      failedLength:
+                        type: integer
+                      totalCredits:
+                        type: number
+                      failedCredits:
+                        type: integer
+                      rejectedCredits:
+                        type: integer
+                      deliveredCredits:
+                        type: number
+                      filtered:
+                        type: integer
+                      filteredLength:
+                        type: integer
+                      avgDeliveryTime:
+                        type: integer
+              example:
+                data:
+                  - date: '2024-06-01'
+                    sent: 1
+                    balanceDeducted: 0.25
+                    deliveredCredit: 0.25
+                    failedCredit: 0
+                    rejectedCredit: 0
+                    deliveredLength: 1
+                    failedLength: 0
+                    ndncLength: 0
+                    missingLength: 0
+                    delivered: 1
+                    failed: 0
+                    ndnc: 0
+                    avgDeliveryTime: 1
+                    rejected: 0
+                    sentLength: 1
+                    rejectedLength: 0
+                  - date: '2024-06-19'
+                    sent: 13
+                    balanceDeducted: 3.25
+                    deliveredCredit: 3.25
+                    failedCredit: 0
+                    rejectedCredit: 0
+                    deliveredLength: 13
+                    failedLength: 0
+                    ndncLength: 0
+                    missingLength: 0
+                    delivered: 13
+                    failed: 0
+                    ndnc: 0
+                    avgDeliveryTime: 1
+                    rejected: 0
+                    sentLength: 13
+                    rejectedLength: 0
+                total:
+                  message: 14
+                  delivered: 14
+                  failed: 0
+                  messageLength: 14
+                  deliveredLength: 14
+                  failedLength: 0
+                  totalCredits: 3.5
+                  failedCredits: 0
+                  rejectedCredits: 0
+                  deliveredCredits: 3.5
+                  filtered: 0
+                  filteredLength: 0
+                  avgDeliveryTime: 1
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+                  apiError:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'
+                apiError: null

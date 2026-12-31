@@ -1,0 +1,128 @@
+openapi: 3.0.3
+info:
+  title: Send Payment link via Whatsapp Payments
+  description: >-
+    Sends an interactive payment-link message (interactive.type 'payment_link') with a header, body text and order
+    details so the customer can pay through the link.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: '-send-payment-link-via-whatsapp-payments'
+      summary: Send Payment link via Whatsapp Payments
+      description: >-
+        Sends an interactive payment-link message (interactive.type 'payment_link') with a header, body text and order
+        details so the customer can pay through the link.
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_number:
+                  type: string
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    header:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        image:
+                          type: object
+                          properties:
+                            link:
+                              type: string
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    footer:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    items:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          amount:
+                            type: string
+                          quantity:
+                            type: string
+            example:
+              recipient_number: 9198XXXXXXXX
+              integrated_number: 91XXXXXXXXXX
+              content_type: interactive
+              interactive:
+                type: payment_link
+                header:
+                  type: image
+                  image:
+                    link: https://example.com/product-image.jpg
+                body:
+                  text: Hi! Please review your order and complete the payment below.
+                footer:
+                  text: Thank you for shopping with us!
+                items:
+                  - name: name of item
+                    amount: amount value
+                    quantity: '1'
+                  - name: name of item
+                    amount: amount value
+                    quantity: '1'
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  request_id:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data: Your request is in process, check delivery reports for status
+                errors: null
+                request_id: e03d9feXXXXXXXXXc97e7c95146

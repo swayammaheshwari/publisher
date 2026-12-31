@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: RCS Analytics
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/analytics/rcs:
+    get:
+      operationId: rcs-analytics
+      summary: RCS Analytics
+      parameters:
+        - name: startDate
+          in: query
+          description: Supported format YYYY-MM-DD
+          required: false
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: Maximum duration supported - Last 31 days. Supported format YYYY-MM-DD
+          required: false
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: When date is not entered or wrong format is entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Date must be provided in 'yyyy-MM-dd' format
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  apiError:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                code: '401'
+                errors: Unauthorized
+                status: fail
+                apiError: null
+                hasError: true

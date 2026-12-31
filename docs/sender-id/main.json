@@ -1,0 +1,13 @@
+{
+  "source": "msg91-help",
+  "title": "Sender ID",
+  "description": "Manage sender IDs in MSG91 efficiently. Add, update, or delete headers to control SMS identity and maintain compliance with messaging rules.",
+  "order": [
+    "what-is-a-sender-id",
+    "how-to-add-sender-id-in-msg91",
+    "country-wise-sms-and-sender-id-rules",
+    "what-is-the-supported-type-of-sender-id-for-different-countries",
+    "what-is-the-meaning-of-prefixes-like-dz-dm-iz-etc",
+    "why-am-i-getting-a-duplicate-status-while-adding-a-sender-id-on-msg91-"
+  ]
+}

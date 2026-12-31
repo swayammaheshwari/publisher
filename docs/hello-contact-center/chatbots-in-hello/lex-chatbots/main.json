@@ -1,0 +1,8 @@
+{
+  "source": "msg91-help",
+  "title": "Lex Bot",
+  "description": "Set up Lex bot in MSG91 effectively. Create automated flows, handle queries, and deliver intelligent interactions efficiently today.",
+  "order": [
+    "jump-to-condition-in-lex-bot"
+  ]
+}

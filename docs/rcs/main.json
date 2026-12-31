@@ -1,0 +1,26 @@
+{
+  "source": "msg91-help",
+  "title": "RCS",
+  "description": "Enable RCS messaging with MSG91 for rich conversations. Deliver interactive, branded messages that enhance customer communication experiences significantly.",
+  "order": [
+    "rcs-form-registration-guide",
+    "rcs-template-creation",
+    "rcs-template-creation-and-best-practices",
+    "rcs-create-template-with-validations",
+    "rcs-template-limitations-ios",
+    "webhook-set-for-the-rcs-inbound-webhook",
+    "webengage-rcs-integration",
+    "how-to-get-rcs-project-id-",
+    "rcs-prohibited-restricted-industries-and-content-msg91-help-guide",
+    "rcs-error-code---faq-s",
+    "how-to-set-opt-out-rules-in-rcs-",
+    "how-to-send-rcs-message",
+    "edit-duplicate-rcs-template-",
+    "how-to-set-opt-in-rules-in-rcs-channel",
+    "rcs---faqs",
+    "rcs-subcripition",
+    "how-to-update-rcs-registration-details",
+    "rcs-agent-marked-as-spam-by-google-rbm-rca-best-practices",
+    "what-are-the-transactional-rcs-template-best-practices-"
+  ]
+}

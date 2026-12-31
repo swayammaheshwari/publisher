@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Check RCS Prepaid Balance
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/subscriptions/fetchPrepaidBalance:
+    post:
+      operationId: check-rcs-prepaid-balance
+      summary: Check RCS Prepaid Balance
+      parameters:
+        - name: authkey
+          in: header
+          description: Your MSG91 authkey value
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                service:
+                  type: string
+            example:
+              service: rcs
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  plan_status:
+                    type: string
+                  number:
+                    type: string
+                  prepaid_balance:
+                    type: number
+              example:
+                status: success
+                plan_status: active
+                number: '+91999999999'
+                prepaid_balance: 250.75

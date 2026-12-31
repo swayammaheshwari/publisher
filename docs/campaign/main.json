@@ -1,0 +1,21 @@
+{
+  "source": "msg91-help",
+  "title": "Campaign",
+  "description": "Create and manage campaigns with MSG91 easily and efficiently. Plan, execute, and track SMS, WhatsApp, and email campaigns seamlessly for best results.",
+  "order": [
+    "how-to-create-a-campaign-flow",
+    "how-to-launch-campaign",
+    "where-to-find-the-campaign-slug",
+    "how-to-check-campaign-reports-",
+    "retry-feature-in-msg91-campaign",
+    "campaign-features",
+    "contact-limit-feature",
+    "how-to-create-script-in-editor-of-campaign",
+    "campaign-settings-in-msg91",
+    "map-variables-in-the-campaign",
+    "using-handlebar-email-templates-in-campaigns-msg91-",
+    "mark-complete-feature-excluding-converted-users-from-an-ongoing-campaign-",
+    "track-campaign-performance-with-export-logs",
+    "conditional-event-based-routing-in-campaign"
+  ]
+}

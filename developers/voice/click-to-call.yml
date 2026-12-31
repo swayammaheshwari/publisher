@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: Click To Call Or 2-way Call
+  description: >-
+    Initiates a voice call between two or more destinations using your MSG91 caller ID, which is visible on every
+    destination number. Use it for click-to-call buttons, sales or support callbacks, and bridging an agent with a
+    customer without exposing either person's number.
+
+
+    `caller_id` is your MSG91 voice number, `destination` is the first party that is called, and `destinationB` is the
+    list of other numbers that are connected once the first party answers. Numbers use international format without `+`.
+
+
+    Prerequisites: a caller ID and sufficient voice balance. The call is queued and the response carries the queued
+    request id, which you can look up in Voice Logs. Errors: 400 for invalid or missing numbers or caller ID; 401 for a
+    missing or invalid `authkey`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/call/ctc:
+    post:
+      operationId: click-to-call
+      summary: Click To Call Or 2-way Call
+      description: >-
+        Initiates a voice call between two or more destinations using your MSG91 caller ID, which is visible on every
+        destination number. Use it for click-to-call buttons, sales or support callbacks, and bridging an agent with a
+        customer without exposing either person's number.
+
+
+        `caller_id` is your MSG91 voice number, `destination` is the first party that is called, and `destinationB` is
+        the list of other numbers that are connected once the first party answers. Numbers use international format
+        without `+`.
+
+
+        Prerequisites: a caller ID and sufficient voice balance. The call is queued and the response carries the queued
+        request id, which you can look up in Voice Logs. Errors: 400 for invalid or missing numbers or caller ID; 401
+        for a missing or invalid `authkey`.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                caller_id:
+                  type: string
+                destination:
+                  type: string
+                destinationB:
+                  type: array
+                  items:
+                    type: string
+                expire_time:
+                  type: string
+            example:
+              caller_id: 91731xxx
+              destination: 91xxxxxxxxxx
+              destinationB:
+                - 91xxxxxxxxxx
+              expire_time: Expiry time value in seconds
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+              example:
+                success: true
+                message: Request queued
+                data:
+                  id: 07e9c87014d8412345d8d487c89cbee
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

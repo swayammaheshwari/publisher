@@ -1,0 +1,19 @@
+{
+  "title": "Voice",
+  "description": "Voice messages, IVR, click to call and recordings.",
+  "order": [
+    "send-voice-sms",
+    "execute-an-ivr-flow-to-a-number",
+    "click-to-call",
+    "get-company-agents",
+    "get-sip-credentials",
+    "get-vpn-credentials",
+    "voice-logs",
+    "get-template-1",
+    "create-template",
+    "get-voice-file",
+    "voice-logs-1",
+    "get-call-recording",
+    "voice-analytic"
+  ]
+}

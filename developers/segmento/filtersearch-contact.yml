@@ -1,0 +1,167 @@
+openapi: 3.0.3
+info:
+  title: Filter/search Contact
+  description: >-
+    Searches and filters the contacts of a phonebook. Combine a free-text `search` with structured `query` rules (for
+    example Name = Jane AND Email = jane@example.com), choose which `columns` to return, and page and sort the results.
+
+
+    `query` is a rule tree: `condition` is `and` or `or`, and `rules` is a list of either leaf rules (`field`,
+    `operator`, `type`, `value`) or nested groups with their own `condition` and `rules`. Use short names of custom
+    fields in the same way as built-in fields. Use `pageNo` and `itemsPerPage` for pagination and `sortBy` / `sortOrder`
+    (`asc` or `desc`) for ordering.
+
+
+    Prerequisites: a phonebook id and a valid `authkey`. Errors: 400 for a malformed query, 401 for a missing or invalid
+    authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/phonebooks/{phonebook_id}/contacts/filters:
+    post:
+      operationId: filtersearch-contact
+      summary: Filter/search Contact
+      description: >-
+        Searches and filters the contacts of a phonebook. Combine a free-text `search` with structured `query` rules
+        (for example Name = Jane AND Email = jane@example.com), choose which `columns` to return, and page and sort the
+        results.
+
+
+        `query` is a rule tree: `condition` is `and` or `or`, and `rules` is a list of either leaf rules (`field`,
+        `operator`, `type`, `value`) or nested groups with their own `condition` and `rules`. Use short names of custom
+        fields in the same way as built-in fields. Use `pageNo` and `itemsPerPage` for pagination and `sortBy` /
+        `sortOrder` (`asc` or `desc`) for ordering.
+
+
+        Prerequisites: a phonebook id and a valid `authkey`. Errors: 400 for a malformed query, 401 for a missing or
+        invalid authkey.
+      parameters:
+        - name: phonebook_id
+          in: path
+          description: Id of the Segmento phonebook to search.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          description: MSG91 AuthKey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/JSON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pageNo:
+                  type: integer
+                itemsPerPage:
+                  type: integer
+                search:
+                  type: string
+                columns:
+                  type: array
+                  items:
+                    type: string
+                query:
+                  type: object
+                  properties:
+                    condition:
+                      type: string
+                    rules:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          condition:
+                            type: string
+                          rules:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                field:
+                                  type: string
+                                operator:
+                                  type: string
+                                type:
+                                  type: string
+                                value:
+                                  type: string
+                sortBy:
+                  type: string
+                sortOrder:
+                  type: string
+            example:
+              pageNo: 1
+              itemsPerPage: 100
+              search: search
+              columns:
+                - Contact_id
+                - Name
+                - Email
+                - Phonenumber
+              query:
+                condition: and
+                rules:
+                  - condition: and
+                    rules:
+                      - field: Name
+                        operator: '='
+                        type: Text
+                        value: Prashant
+                      - field: Email
+                        operator: '='
+                        type: Email
+                        value: user@example.com
+              sortBy: Name
+              sortOrder: desc
+      responses:
+        '200':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                   "data":{
+                      "data":[
+                         {
+                            "_id":{
+                               "$oid":"62308525c14d6327c23b7192"
+                            },
+                            "fields":{
+                               "n":"testing name updated",
+                               "p":"23472347234",
+                               "e":"testing@gmail.com"
+                            },
+                            "id":"62308525c14d6327c23b7192"
+                         }
+                      ],
+                      "itemsPerPage":25,
+                      "pageNumber":1,
+                      "totalEntityCount":1,
+                      "totalPageCount":1,
+                      "totalEntityCountWithoutFilter":1
+                   },
+                   "status":"success",
+                   "hasError":false,
+                   "errors":[
+                      
+                   ]
+                }

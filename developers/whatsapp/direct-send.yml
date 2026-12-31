@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Direct Send (Utility Text)
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: direct-send
+      summary: Direct Send (Utility Text)
+      parameters:
+        - name: ttl_seconds
+          in: query
+          description: 'Utility: 30–43200'
+          required: false
+          schema:
+            type: string
+            example: 'Utility: 30–43200'
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter Authkey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                recipient_number:
+                  type: string
+                content_type:
+                  type: string
+                direct_send:
+                  type: boolean
+                category:
+                  type: string
+                hello_msg_id:
+                  type: string
+                text:
+                  type: string
+            example:
+              integrated_number: 91XXXXXXXXXX
+              recipient_number: 91XXXXXXXXXX
+              content_type: text
+              direct_send: true
+              category: utility
+              hello_msg_id: Reply context, same as a session reply (wamid… or our request_id).
+              text: Your order ORD-1001 is ready for pickup.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message_uuid:
+                        type: string
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message_uuid: 8803fexxxxxxxxxxxeebb18721
+                  message: Your request is in process, please check delivery report for status
+                errors: null

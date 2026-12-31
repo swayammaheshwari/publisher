@@ -1,0 +1,26 @@
+{
+  "title": "Hello",
+  "description": "Tickets, inboxes, drafts and bots in Hello.",
+  "order": [
+    "hello-mail-send-",
+    "assign-ticket",
+    "statechangeapi",
+    "email-inbox-list-1",
+    "get-agent-team-bot-",
+    "close-all-ticket",
+    "close-all-ticket-by-filter-id",
+    "mail-ticket-list",
+    "open-ticket",
+    "saved-filter-list",
+    "get-save-filter-list-by-filter-id",
+    "get-draft",
+    "create-update-",
+    "create-draft-email",
+    "update-draft-whatsapp",
+    "update-draft-email",
+    "delete-draft",
+    "delete-draft-email",
+    "get-tickets",
+    "bot-analytics"
+  ]
+}

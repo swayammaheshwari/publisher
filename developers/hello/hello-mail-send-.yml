@@ -1,0 +1,181 @@
+openapi: 3.0.3
+info:
+  title: Hello Mail Send API
+  description: >-
+    Sends an email from a Hello mail inbox. Use it to start a new email thread (compose: true) or to reply inside an
+    existing thread (compose: false). The message is delivered through the inbox identified by inbox_id and a ticket is
+    created or updated in Hello, so replies from the customer come back to the same ticket. The email can carry a
+    subject, plain text body, cc, bcc and attachments referenced by public URL. Prerequisites: a configured and active
+    mail inbox in Hello and a valid authkey. Errors: 400 for a missing or invalid field (for example type other than
+    'mail', an unknown inbox_id, or a missing recipient when composing a new thread); 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/send/:
+    post:
+      operationId: hello-mail-send-
+      summary: Hello Mail Send API
+      description: >-
+        Sends an email from a Hello mail inbox. Use it to start a new email thread (compose: true) or to reply inside an
+        existing thread (compose: false). The message is delivered through the inbox identified by inbox_id and a ticket
+        is created or updated in Hello, so replies from the customer come back to the same ticket. The email can carry a
+        subject, plain text body, cc, bcc and attachments referenced by public URL. Prerequisites: a configured and
+        active mail inbox in Hello and a valid authkey. Errors: 400 for a missing or invalid field (for example type
+        other than 'mail', an unknown inbox_id, or a missing recipient when composing a new thread); 401 for an invalid
+        authkey.
+      parameters:
+        - name: Authkey
+          in: header
+          description: Your MSG91 authentication key
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                message_type:
+                  type: string
+                compose:
+                  type: boolean
+                to:
+                  type: string
+                inbox_id:
+                  type: integer
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    cc:
+                      type: array
+                      items: {}
+                    bcc:
+                      type: array
+                      items: {}
+                    subject:
+                      type: string
+                    attachment:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          path:
+                            type: string
+                          name:
+                            type: string
+                          mime_type:
+                            type: string
+                          extension:
+                            type: string
+            example:
+              type: mail
+              message_type: text-attachment
+              compose: true
+              to: recipient1@example.com
+              inbox_id: 1234
+              content:
+                text: Email body content here
+                cc: []
+                bcc: []
+                subject: Email Subject
+                attachment:
+                  - path: https://share.google/Uk6xbNiUoZJ64xJHJ.png
+                    name: file.png
+                    mime_type: ''
+                    extension: ''
+      responses:
+        '200':
+          description: Mail sent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      ticket_id:
+                        type: integer
+                      chat_id:
+                        type: integer
+                      message_id:
+                        type: integer
+              example:
+                success: true
+                message: Mail Sent
+                data:
+                  ticket_id: 55116
+                  chat_id: 184621
+                  message_id: 277119
+        '400':
+          description: Invalid request (validation errors, missing fields, invalid data format)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '401':
+          description: Unauthorized (Invalid or missing authentication token)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden (permission denied, subscription issues, inbox not subscribed)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Not found (inbox deleted, resource not found)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '422':
+          description: Mail error (mail sending failed)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '504':
+          description: Internal service error (timeout, service unavailable)
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

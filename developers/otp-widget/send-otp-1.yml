@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Send OTP
+  description: >-
+    Sends an OTP to the specified identifier (email or mobile number) using your Widget. If you don't want to use the
+    authkey on the header you can pass the 'tokenAuth' in the body and to get the `tokenAuth` you will get from the
+    "Tokens" section from the widget menu.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/widget/sendOtp:
+    post:
+      operationId: send-otp-1
+      summary: Send OTP
+      description: >-
+        Sends an OTP to the specified identifier (email or mobile number) using your Widget. If you don't want to use
+        the authkey on the header you can pass the 'tokenAuth' in the body and to get the `tokenAuth` you will get from
+        the "Tokens" section from the widget menu.
+      parameters:
+        - name: content-type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter your MSG91 authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                widgetId:
+                  type: string
+                identifier:
+                  type: string
+            example:
+              widgetId: your widget id
+              identifier: email@gmail.com or mobile-no
+      responses:
+        '200':
+          description: User Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  code:
+                    type: integer
+              example:
+                message: User not found !!!
+                type: error
+                code: 404
+        '400':
+          description: Widget Not Found !
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Widget Not Found !
+        '403':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  hasError:
+                    type: boolean
+                  status:
+                    type: string
+              example:
+                message: Invalid request
+                type: error
+                hasError: true
+                status: fail

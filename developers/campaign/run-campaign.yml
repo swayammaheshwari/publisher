@@ -1,0 +1,285 @@
+openapi: 3.0.3
+info:
+  title: Launch Campaign
+  description: >-
+    Launches an existing Campaign by its slug and sends it to the recipients you pass in the request body. Use this when
+    your application decides who should receive the campaign at call time (for example, a transactional trigger such as
+    an order confirmation across SMS, Email and WhatsApp from a single call). To target contacts already stored in
+    Segmento, use "Launch Campaign (For specific Segment)" instead.
+
+
+    **Prerequisites**
+
+    - A campaign built and saved in the MSG91 dashboard (Campaign section), with templates linked to every channel node.
+    Copy its slug from the Campaign section.
+
+    - Your MSG91 authkey in the `authkey` header.
+
+
+    **Path variable**
+
+    - `campaign_slug` (required): unique slug of the campaign to run.
+
+
+    **Query parameters (all optional, for scheduling)**
+
+    - `schedule_for`: when to run, as `YYYY-MM-DD H:i`. Omit to run immediately.
+
+    - `timezone`: timezone used to read `schedule_for`. Default `Asia/Kolkata`.
+
+    - `timezone_by`: how the timezone is chosen: `company` (account timezone), `contact` (recipient's timezone) or
+    `manual` (the value in `timezone`).
+
+
+    **Body fields (`data`)**
+
+    - `sendTo` (array, required): list of recipient groups.
+      - `to` (array, required): primary recipients. Each has `name` (string), `email` (string, for email nodes), `mobiles` (string, with country code, for example `919XXXXXXXXX`, for SMS/WhatsApp/Voice nodes) and `variables` (object).
+      - `cc` (array, optional): carbon-copy recipients for email nodes, each with `name` and `email`.
+      - `bcc` (array, optional): blind-copy recipients for email nodes, each with `name` and `email`.
+      - `variables` (object, optional): variables shared by every recipient in this group. Each variable is `{ "type": ..., "value": ... }` and fills the placeholders of the linked templates.
+    - `attachments` (array, optional, email nodes): each item has `fileType` (`url` or `base64`), `fileName` and `file`
+    (the URL or base64 content).
+
+    - `reply_to` (array, optional, email nodes): each item has `name` and `email` for the Reply-To address.
+
+
+    **Responses**
+
+    - 200: the request was accepted and queued; the response contains a `request_id` to trace it.
+
+    - 401 Unauthorized: invalid or missing authkey (`Invalid jwt` / `No jwt`).
+
+
+    Sending is asynchronous: a 200 means the run was queued, not that every message was delivered. Check campaign
+    reports and each channel's logs for delivery status.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/campaign/api/campaigns/{campaign_slug}/run:
+    post:
+      operationId: run-campaign
+      summary: Launch Campaign
+      description: >-
+        Launches an existing Campaign by its slug and sends it to the recipients you pass in the request body. Use this
+        when your application decides who should receive the campaign at call time (for example, a transactional trigger
+        such as an order confirmation across SMS, Email and WhatsApp from a single call). To target contacts already
+        stored in Segmento, use "Launch Campaign (For specific Segment)" instead.
+
+
+        **Prerequisites**
+
+        - A campaign built and saved in the MSG91 dashboard (Campaign section), with templates linked to every channel
+        node. Copy its slug from the Campaign section.
+
+        - Your MSG91 authkey in the `authkey` header.
+
+
+        **Path variable**
+
+        - `campaign_slug` (required): unique slug of the campaign to run.
+
+
+        **Query parameters (all optional, for scheduling)**
+
+        - `schedule_for`: when to run, as `YYYY-MM-DD H:i`. Omit to run immediately.
+
+        - `timezone`: timezone used to read `schedule_for`. Default `Asia/Kolkata`.
+
+        - `timezone_by`: how the timezone is chosen: `company` (account timezone), `contact` (recipient's timezone) or
+        `manual` (the value in `timezone`).
+
+
+        **Body fields (`data`)**
+
+        - `sendTo` (array, required): list of recipient groups.
+          - `to` (array, required): primary recipients. Each has `name` (string), `email` (string, for email nodes), `mobiles` (string, with country code, for example `919XXXXXXXXX`, for SMS/WhatsApp/Voice nodes) and `variables` (object).
+          - `cc` (array, optional): carbon-copy recipients for email nodes, each with `name` and `email`.
+          - `bcc` (array, optional): blind-copy recipients for email nodes, each with `name` and `email`.
+          - `variables` (object, optional): variables shared by every recipient in this group. Each variable is `{ "type": ..., "value": ... }` and fills the placeholders of the linked templates.
+        - `attachments` (array, optional, email nodes): each item has `fileType` (`url` or `base64`), `fileName` and
+        `file` (the URL or base64 content).
+
+        - `reply_to` (array, optional, email nodes): each item has `name` and `email` for the Reply-To address.
+
+
+        **Responses**
+
+        - 200: the request was accepted and queued; the response contains a `request_id` to trace it.
+
+        - 401 Unauthorized: invalid or missing authkey (`Invalid jwt` / `No jwt`).
+
+
+        Sending is asynchronous: a 200 means the run was queued, not that every message was delivered. Check campaign
+        reports and each channel's logs for delivery status.
+      parameters:
+        - name: campaign_slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: schedule_for
+          in: query
+          required: false
+          schema:
+            type: string
+            example: YYYY-MM-DD H:i
+        - name: timezone
+          in: query
+          required: false
+          schema:
+            type: string
+            example: 'Default value: Asia/Kolkata'
+        - name: timezone_by
+          in: query
+          required: false
+          schema:
+            type: string
+            example: company or contact or manual
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    sendTo:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          to:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                                mobiles:
+                                  type: string
+                                variables:
+                                  type: object
+                                  properties:
+                                    name:
+                                      type: object
+                                      properties:
+                                        type:
+                                          type: string
+                                        value:
+                                          type: string
+                          cc:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                          bcc:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                          variables:
+                            type: object
+                            properties:
+                              name:
+                                type: object
+                                properties:
+                                  type:
+                                    type: string
+                                  value:
+                                    type: string
+                    attachments:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          fileType:
+                            type: string
+                          fileName:
+                            type: string
+                          file:
+                            type: string
+                    reply_to:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          email:
+                            type: string
+            example:
+              data:
+                sendTo:
+                  - to:
+                      - name: name
+                        email: name@email.com
+                        mobiles: 919XXXXXXXXX
+                        variables:
+                          name:
+                            type: your_type
+                            value: your_value
+                    cc:
+                      - name: name
+                        email: name@email.com
+                    bcc:
+                      - name: name
+                        email: name@email.com
+                    variables:
+                      name:
+                        type: your_type
+                        value: your_value
+                attachments:
+                  - fileType: url or base64
+                    fileName: your_fileName
+                    file: your_file
+                reply_to:
+                  - name: your_name
+                    email: your_email
+      responses:
+        '200':
+          description: Campaign launched successfully
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                    "data": {
+                        "message": "Your request has been queued successfully.",
+                        "request_id": "1660032158_90f7209b970601f9bb818beed1644dfc"
+                    },
+                    "status": "success",
+                    "hasError": false,
+                    "errors": []
+                }
+        '401':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

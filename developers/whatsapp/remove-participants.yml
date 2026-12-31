@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Remove participants
+  description: >-
+    Removes participants from a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+    send integrated_number and the numbers to remove in remove_participants in the JSON body. Use Get Group by ID to see
+    the current participants.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/:
+    delete:
+      operationId: remove-participants
+      summary: Remove participants
+      description: >-
+        Removes participants from a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+        send integrated_number and the numbers to remove in remove_participants in the JSON body. Use Get Group by ID to
+        see the current participants.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                remove_participants:
+                  type: array
+                  items:
+                    type: string
+            example:
+              integrated_number: 91xxxxx
+              remove_participants:
+                - participant_number
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: Participant delete request sent successfully
+                hasError: false
+                data: null
+                errors: null

@@ -1,0 +1,9 @@
+{
+  "source": "msg91-help",
+  "title": "Connections",
+  "description": "Set up connections in MSG91 efficiently. Integrate apps, APIs, and tools for seamless communication and workflow automation reliably.",
+  "order": [
+    "api-node-integration-guide",
+    "webhook-node"
+  ]
+}

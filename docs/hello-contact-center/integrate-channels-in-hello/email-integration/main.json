@@ -1,0 +1,11 @@
+{
+  "source": "msg91-help",
+  "title": "Email Integration",
+  "description": "Set up email integration with MSG91 easily. Connect inboxes, automate communication, and manage messages efficiently for all workflows.",
+  "order": [
+    "how-to-view-and-respond-to-all-email-replies-in-one-dashboard-with-hello-inbox",
+    "how-to-integrate-gmail-inbox",
+    "smtp-outlook-inbox-in-hello",
+    "how-to-integrate-zoho-mail-in-hello"
+  ]
+}

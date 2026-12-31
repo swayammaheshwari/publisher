@@ -1,0 +1,178 @@
+openapi: 3.0.3
+info:
+  title: Get Save Filter list by Filter ID
+  description: >-
+    Returns the details of one saved ticket filter by its id: name, colour, origin, inboxes, assignee conditions and
+    visibility. Use it to inspect what a filter matches before running a bulk action such as Assign Ticket or Close All
+    Ticket by Filter ID. Get the id from Get Saved Filter List by Agent ID. Errors: 400 for an invalid or missing filter
+    id; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/saved-filter/fitlerId:
+    get:
+      operationId: get-save-filter-list-by-filter-id
+      summary: Get Save Filter list by Filter ID
+      description: >-
+        Returns the details of one saved ticket filter by its id: name, colour, origin, inboxes, assignee conditions and
+        visibility. Use it to inspect what a filter matches before running a bulk action such as Assign Ticket or Close
+        All Ticket by Filter ID. Get the id from Get Saved Filter List by Agent ID. Errors: 400 for an invalid or
+        missing filter id; 401 for an invalid authkey.
+      parameters:
+        - name: Authkey
+          in: header
+          description: Your MSG91 authkey value
+          required: false
+          schema:
+            type: string
+        - name: Content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        color:
+                          type: string
+                        active:
+                          type: boolean
+                        origin:
+                          type: string
+                        channel:
+                          type: string
+                        inboxes:
+                          type: array
+                          items: {}
+                        visible:
+                          type: boolean
+                        assignees:
+                          type: object
+                          properties:
+                            all:
+                              type: boolean
+                            bot:
+                              type: boolean
+                            teams:
+                              type: array
+                              items: {}
+                            agents:
+                              type: array
+                              items: {}
+                            unassigned:
+                              type: boolean
+                        last_reply_by:
+                          type: array
+                          items:
+                            type: string
+                        last_modified_between:
+                          type: object
+                          properties:
+                            to_date:
+                              type: string
+                            from_date:
+                              type: string
+                            date_range_type:
+                              type: string
+                  message:
+                    type: string
+                  success:
+                    type: boolean
+              example:
+                data:
+                  - id: 698dd8ea43b161bddd15d6bc
+                    name: email_filter
+                    color: '#29a653'
+                    active: false
+                    origin: mail
+                    channel: ch-comp-278060-698dd8ea43b161bddd15d6bc-filter
+                    inboxes: []
+                    visible: true
+                    assignees:
+                      all: true
+                      bot: false
+                      teams: []
+                      agents: []
+                      unassigned: false
+                    last_reply_by:
+                      - agent
+                      - client
+                      - workflow
+                      - bot
+                    last_modified_between:
+                      to_date: ''
+                      from_date: ''
+                      date_range_type: custom
+                  - id: 699c4306ac400baabc7d5752
+                    name: newInbox_filter
+                    color: '#29a653'
+                    active: true
+                    origin: mail
+                    channel: ch-comp-278060-699c4306ac400baabc7d5752-filter
+                    inboxes:
+                      - 1631
+                      - 828
+                      - 1475
+                      - 143
+                    visible: true
+                    assignees:
+                      all: true
+                      bot: false
+                      teams: []
+                      agents: []
+                      unassigned: false
+                    last_reply_by:
+                      - agent
+                      - client
+                      - workflow
+                      - bot
+                    last_modified_between:
+                      to_date: 1771871399
+                      from_date: 1769106600
+                      date_range_type: custom
+                message: Filters fetched successfully
+                success: true
+        '400':
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing field
+        '401':
+          description: Unauthorized
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing authkey
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Permisson Denied
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

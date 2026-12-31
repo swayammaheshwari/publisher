@@ -1,0 +1,28 @@
+{
+  "source": "msg91-help",
+  "title": "Hello FAQs",
+  "description": "Check Hello FAQs with MSG91 guidance quickly and reliably. Resolve common issues, understand features, and improve chatbot workflows efficiently always.",
+  "order": [
+    "how-to-use-hello-for-ticketing-in-email",
+    "how-to-configure-vpn-in-hello-for-making-the-voice-calls",
+    "how-to-use-tags-in-email-inbox",
+    "how-to-send-message-from-agent-side-through-rcs",
+    "employee-hierarchy-in-hello",
+    "summarize-chats-in-hello",
+    "hello-filtering-of-the-last-re-16959663700486",
+    "what-are-the-notification-settings-in-hello",
+    "inbox-filtering-by-last-reply",
+    "filters-in-hello",
+    "paraphrase-the-reply-in-hello",
+    "how-to-integrate-smtp-service-in-hello-inbox",
+    "text-translation",
+    "how-to-use-identity-verification",
+    "interactive-message-in-hello",
+    "s3-bucket",
+    "getting-started-with-hello-quickstart-guide-1662616959333776",
+    "bulk-closure",
+    "keep-users-on-your-site-no-redirection-",
+    "event-tracking-with-chat-widget--1",
+    "hello-chat-widget-in-your-shopify-store"
+  ]
+}

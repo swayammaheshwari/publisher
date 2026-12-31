@@ -1,0 +1,12 @@
+{
+  "title": "OTP Widget",
+  "description": "Add OTP sign-in with the MSG91 widget.",
+  "order": [
+    "send-otp-1",
+    "retry-otp",
+    "verify-otp",
+    "verify-access-token",
+    "widget-logs",
+    "widget-analytic"
+  ]
+}

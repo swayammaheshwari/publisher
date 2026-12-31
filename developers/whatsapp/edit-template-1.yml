@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Edit Template
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/client-panel-template/template_id/:
+    put:
+      operationId: edit-template-1
+      summary: Edit Template
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                components:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      text:
+                        type: string
+                button_url:
+                  type: boolean
+            example:
+              integrated_number: 919xxxxxxxxx
+              components:
+                - type: BODY
+                  text: Hello{{1}}, your exclusive code is{{2}}!
+                - type: BUTTONS
+                  buttons:
+                    - type: URL
+                      text: Shop Now
+                      url: https://store.com/deal/{{1}}
+                      example:
+                        - discount50
+              button_url: true
+      responses:
+        '200':
+          description: template edited successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message: template edited successfully
+                errors: null

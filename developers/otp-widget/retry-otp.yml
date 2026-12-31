@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Retry OTP
+  description: Allows resending the OTP using the same or different channel (like SMS, Email, etc.) if the OTP was not received.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/widget/retryOtp:
+    post:
+      operationId: retry-otp
+      summary: Retry OTP
+      description: >-
+        Allows resending the OTP using the same or different channel (like SMS, Email, etc.) if the OTP was not
+        received.
+      parameters:
+        - name: content-type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter your MSG91 authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                widgetId:
+                  type: string
+                reqId:
+                  type: string
+                retryChannel:
+                  type: string
+            example:
+              widgetId: your widget id
+              reqId: message from send OTP response
+              retryChannel: channel_id (optional)
+      responses:
+        '200':
+          description: Invalid retryChannel
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  code:
+                    type: integer
+              example:
+                message: invalid retryChannel
+                type: error
+                code: 701

@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Send Message on Group
+  description: >-
+    Sends a text message to a WhatsApp group using the outbound-message endpoint. Set recipient_type to 'group' and pass
+    the group id as recipient_number, together with integrated_number, content_type 'text' and text. Use Get Group by
+    Number to find group ids.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: send-message-on-group
+      summary: Send Message on Group
+      description: >-
+        Sends a text message to a WhatsApp group using the outbound-message endpoint. Set recipient_type to 'group' and
+        pass the group id as recipient_number, together with integrated_number, content_type 'text' and text. Use Get
+        Group by Number to find group ids.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                recipient_number:
+                  type: string
+                content_type:
+                  type: string
+                text:
+                  type: string
+                recipient_type:
+                  type: string
+            example:
+              integrated_number: 91xxxxxxxxx
+              recipient_number: group_id
+              content_type: text
+              text: Hello Testing
+              recipient_type: group
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message_uuid:
+                        type: string
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message_uuid: 1a8975xxxxxxxxxxea52d87f7
+                  message: Your request is in process, please check delivery report for status
+                errors: null

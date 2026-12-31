@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Create Group
+  description: >-
+    Creates a WhatsApp group from an integrated number. Send integrated_number, subject, description and
+    join_approval_mode (for example approval_required) in the JSON body.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/:
+    post:
+      operationId: create-group
+      summary: Create Group
+      description: >-
+        Creates a WhatsApp group from an integrated number. Send integrated_number, subject, description and
+        join_approval_mode (for example approval_required) in the JSON body.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Authkey of your MGS91 account
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                subject:
+                  type: string
+                description:
+                  type: string
+                join_approval_mode:
+                  type: string
+            example:
+              integrated_number: 91XXXXXXXXX
+              subject: Group Name
+              description: Group Description
+              join_approval_mode: approval_required
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                      group_request_id:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message: Group creation request sent successfully, invite link will be visible once created
+                  group_request_id: 2F4666B30xxxxxxxx5F5071EFBB4
+                errors: null

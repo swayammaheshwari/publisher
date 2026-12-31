@@ -1,0 +1,227 @@
+openapi: 3.0.3
+info:
+  title: Voice Logs
+  description: >-
+    Returns the call logs of your voice account, one record per call. Each record includes the call `uuid`,
+    `start_time`, `end_time`, `source` (for example API), `caller_id`, `destination`, `destinationB`, the DID number
+    used, `connect_type`, `duration`, `bridge_duration`, `billing_duration`, `status`, `failureReason`,
+    `disconnected_by`, `charged`, `type`, `direction`, `recording` (whether a recording exists) and `ivr_inputs`.
+
+
+    Use it to verify that a call you triggered was connected, to investigate failures (for example `Network Congestion`)
+    and to reconcile charges. There is a second logs endpoint (Voice Logs under reports) that supports date filters and
+    field selection.
+
+
+    Prerequisites: a valid `authkey`. Errors: 401 for a missing or invalid `authkey`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/call-logs/:
+    get:
+      operationId: voice-logs
+      summary: Voice Logs
+      description: >-
+        Returns the call logs of your voice account, one record per call. Each record includes the call `uuid`,
+        `start_time`, `end_time`, `source` (for example API), `caller_id`, `destination`, `destinationB`, the DID number
+        used, `connect_type`, `duration`, `bridge_duration`, `billing_duration`, `status`, `failureReason`,
+        `disconnected_by`, `charged`, `type`, `direction`, `recording` (whether a recording exists) and `ivr_inputs`.
+
+
+        Use it to verify that a call you triggered was connected, to investigate failures (for example `Network
+        Congestion`) and to reconcile charges. There is a second logs endpoint (Voice Logs under reports) that supports
+        date filters and field selection.
+
+
+        Prerequisites: a valid `authkey`. Errors: 401 for a missing or invalid `authkey`.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Unique id a alphanumeric string
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            uuid:
+                              type: string
+                            start_time:
+                              type: string
+                            end_time:
+                              type: string
+                            source:
+                              type: string
+                            caller_id:
+                              type: string
+                            destination:
+                              type: string
+                            destinationB:
+                              type: string
+                            did_number_id:
+                              type: integer
+                            did_number:
+                              type: string
+                            agent_id:
+                              type: string
+                            connect_type:
+                              type: string
+                            connected_to:
+                              type: string
+                            duration:
+                              type: integer
+                            bridge_duration:
+                              type: integer
+                            billing_duration:
+                              type: integer
+                            status:
+                              type: string
+                            failureReason:
+                              type: string
+                            disconnected_by:
+                              type: string
+                            charged:
+                              type: string
+                            type:
+                              type: string
+                            direction:
+                              type: string
+                            recording:
+                              type: boolean
+                            ivr_inputs:
+                              type: string
+                            rate:
+                              type: string
+                            billing:
+                              type: string
+                            country:
+                              type: string
+                            network:
+                              type: string
+                      page_size:
+                        type: integer
+                      page_num:
+                        type: integer
+                      count:
+                        type: integer
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+              example:
+                status: success
+                data:
+                  data:
+                    - id: 49251406
+                      uuid: 188857d9-94cf-4fb0-b6f7-088bbd33b3e7
+                      start_time: '2024-11-14 05:43:11'
+                      end_time: '2024-11-14 05:43:28'
+                      source: API
+                      caller_id: 91731XXXXXXXX
+                      destination: 9179XXXXXX
+                      destinationB: None
+                      did_number_id: 213
+                      did_number: 9173XXXXXXX
+                      agent_id: null
+                      connect_type: tts
+                      connected_to: null
+                      duration: 0
+                      bridge_duration: 0
+                      billing_duration: 0
+                      status: failed
+                      failureReason: Network Congestion
+                      disconnected_by: destination
+                      charged: '0.000000'
+                      type: api
+                      direction: outbound
+                      recording: false
+                      ivr_inputs: null
+                      rate: '0.5000'
+                      billing: 60/60
+                      country: India
+                      network: landline
+                    - id: 49251344
+                      uuid: be40d5ed-be8c-4d99-946b-71b3763cf4af
+                      start_time: '2024-11-14 05:41:11'
+                      end_time: '2024-11-14 05:41:51'
+                      source: API
+                      caller_id: 91731XXXXXX
+                      destination: 9179XXXXXXXX
+                      destinationB: None
+                      did_number_id: 213
+                      did_number: 91731XXXXXXXX
+                      agent_id: null
+                      connect_type: tts
+                      connected_to: null
+                      duration: 33
+                      bridge_duration: 0
+                      billing_duration: 60
+                      status: completed
+                      failureReason: null
+                      disconnected_by: source
+                      charged: '0.500000'
+                      type: api
+                      direction: outbound
+                      recording: false
+                      ivr_inputs: null
+                      rate: '0.5000'
+                      billing: 60/60
+                      country: India
+                      network: landline
+                    - id: 49251328
+                      uuid: 0db9d3f8-3f98-40c7-b102-b69db6cad123
+                      start_time: '2024-11-14 05:40:36'
+                      end_time: '2024-11-14 05:40:36'
+                      source: API
+                      caller_id: 91731XXXXXXXX
+                      destination: 91XXXXXXXX
+                      destinationB: 9197XXXXXX
+                      did_number_id: 213
+                      did_number: 91731XXXXXXX
+                      agent_id: null
+                      connect_type: ctc
+                      connected_to: null
+                      duration: 0
+                      bridge_duration: 0
+                      billing_duration: 0
+                      status: failed
+                      failureReason: Network Failure
+                      disconnected_by: source
+                      charged: '0.000000'
+                      type: api
+                      direction: outbound
+                      recording: false
+                      ivr_inputs: null
+                      rate: '0.5000'
+                      billing: 60/60
+                      country: India
+                      network: landline
+                  page_size: 25
+                  page_num: 1
+                  count: 390
+                hasError: false
+                errors: null

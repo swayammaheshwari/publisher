@@ -1,0 +1,9 @@
+{
+  "source": "msg91-help",
+  "title": "Facebook Integration",
+  "description": "Set up Facebook integration with MSG91 effectively. Connect pages, manage messages, and provide seamless support efficiently across platforms.",
+  "order": [
+    "hello-facebook-inbox-error",
+    "how-to-do-facebook-integration-with-hello"
+  ]
+}

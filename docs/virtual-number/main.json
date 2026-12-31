@@ -1,0 +1,12 @@
+{
+  "source": "msg91-help",
+  "title": "Virtual Number",
+  "description": "Activate a virtual number in MSG91. Enable two-way messaging, manage campaigns, and send or receive SMS reliably for business communication effectively.",
+  "order": [
+    "what-is-a-virtual-number-or-longcode-what-is-keyword-and-inbox-balance",
+    "how-to-activate-a-long-code",
+    "how-to-send-custom-sms-using-longcode",
+    "is-it-possible-to-export-report-for-a-particular-keyword-165930182103989",
+    "i-am-not-able-to-receive-sms-when-someone-sends-it-on-my-keyword-why-is-that-so"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Email",
+  "description": "Send email, manage templates and validate addresses.",
+  "order": [
+    "email-validation",
+    "send-email",
+    "send-email-with-handlebars",
+    "create-new-template",
+    "template-css-inliner",
+    "list-of-all-email-templates",
+    "email-template-details",
+    "email-logs",
+    "email-analytics"
+  ]
+}

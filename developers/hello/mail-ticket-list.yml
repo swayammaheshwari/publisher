@@ -1,0 +1,240 @@
+openapi: 3.0.3
+info:
+  title: Mail Ticket List
+  description: >-
+    Retrieves the list of tickets (mail and chat channels) for an inbox with filtering and pagination. Tickets are
+    returned sorted by last message timestamp in descending order. Use it to build a ticket queue view, to check which
+    tickets a bulk action would touch, or to look up ticket and chat ids for State Change API and Open Ticket. Filter by
+    ticket state (open, close, snooze, spam) and inbox. Errors: 400 for invalid parameters; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/mail-channel/:
+    get:
+      operationId: mail-ticket-list
+      summary: Mail Ticket List
+      description: >-
+        Retrieves the list of tickets (mail and chat channels) for an inbox with filtering and pagination. Tickets are
+        returned sorted by last message timestamp in descending order. Use it to build a ticket queue view, to check
+        which tickets a bulk action would touch, or to look up ticket and chat ids for State Change API and Open Ticket.
+        Filter by ticket state (open, close, snooze, spam) and inbox. Errors: 400 for invalid parameters; 401 for an
+        invalid authkey.
+      parameters:
+        - name: type
+          in: query
+          description: 'Ticket state filter: Open, close, snooze, spam'
+          required: false
+          schema:
+            type: string
+            example: close
+        - name: inbox_id
+          in: query
+          description: MSG91 Inbox Id
+          required: false
+          schema:
+            type: string
+            example: '1234'
+        - name: start_from
+          in: query
+          description: 'Pagination offset (0-100, default: 0)'
+          required: false
+          schema:
+            type: string
+            example: '0'
+        - name: page_size
+          in: query
+          description: 'Page size (0-100, default: 30)'
+          required: false
+          schema:
+            type: string
+            example: '30'
+        - name: authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: Content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: Sucess
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chat_channels:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        channel:
+                          type: string
+                        client_id:
+                          type: string
+                        origin:
+                          type: string
+                        chat_enabled:
+                          type: boolean
+                        customer_name:
+                          type: string
+                        customer_number:
+                          type: string
+                        customer_mail:
+                          type: string
+                        cobrowse_url:
+                          type: string
+                        last_message:
+                          type: object
+                          properties:
+                            message:
+                              type: object
+                              properties:
+                                _id:
+                                  type: string
+                                type:
+                                  type: string
+                                message_type:
+                                  type: string
+                                content:
+                                  type: object
+                                  properties:
+                                    text:
+                                      type: string
+                                channel:
+                                  type: string
+                                sender_id:
+                                  type: string
+                                chat_id:
+                                  type: integer
+                                company_id:
+                                  type: integer
+                                timetoken:
+                                  type: integer
+                            timetoken:
+                              type: integer
+                        ticket_id:
+                          type: integer
+                        widget_unread_count:
+                          type: integer
+                        cc_unread_count:
+                          type: integer
+                        is_deleted:
+                          type: boolean
+                        created_at:
+                          type: string
+                        last_message_by:
+                          type: string
+                        draft_exist:
+                          type: boolean
+                        total_message_count:
+                          type: integer
+                        assignee_id:
+                          type: string
+                        assignee_type:
+                          type: string
+                        subject:
+                          type: string
+                        mark_unread:
+                          type: integer
+                        all_tickets_id:
+                          type: integer
+                        feedback:
+                          type: string
+                        tags:
+                          type: array
+                          items: {}
+                        uuid:
+                          type: string
+                        failed_mails:
+                          type: boolean
+                        inbox_id:
+                          type: integer
+                  total_ticket_count:
+                    type: integer
+              example:
+                chat_channels:
+                  - id: 184654
+                    channel: ch-comp-278060.2b374086f42f4957bbaef81dd68f404b
+                    client_id: 667fb70ffcaf8942ee9afe41
+                    origin: mail
+                    chat_enabled: false
+                    customer_name: Ivory Hippo
+                    customer_number: null
+                    customer_mail: user@example.com
+                    cobrowse_url: null
+                    last_message:
+                      message:
+                        _id: 69d4daf1ab6c01d75426b5d9
+                        type: mail
+                        message_type: activity
+                        content:
+                          text: auth-key closed this conversation
+                        channel: ch-comp-278060.2b374086f42f4957bbaef81dd68f404b
+                        sender_id: null
+                        chat_id: 184654
+                        company_id: 278060
+                        timetoken: 1775557361783
+                      timetoken: 1775557361783
+                    ticket_id: 55124
+                    widget_unread_count: 0
+                    cc_unread_count: 0
+                    is_deleted: false
+                    created_at: '2026-04-07 05:47:46'
+                    last_message_by: agent
+                    draft_exist: false
+                    total_message_count: 4
+                    assignee_id: null
+                    assignee_type: null
+                    subject: 'deployed on test 11: Xmen012345 member name'
+                    mark_unread: 0
+                    all_tickets_id: 1465393
+                    feedback: null
+                    tags: []
+                    uuid: 667fb70ffcaf8942ee9afe41
+                    failed_mails: false
+                    inbox_id: 1631
+                total_ticket_count: 380
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

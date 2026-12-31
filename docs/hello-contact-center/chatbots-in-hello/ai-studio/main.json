@@ -1,0 +1,11 @@
+{
+  "source": "msg91-help",
+  "title": "AI Studio",
+  "description": "AI Studio enables building, managing, and automating rule-based and AI-powered bots across chat, voice, and inbox channels. Features include My Bots, Templates, Automations, and Conversation Logs.",
+  "order": [
+    "managing-bots-",
+    "bot-templates",
+    "automations",
+    "conversation-logs"
+  ]
+}

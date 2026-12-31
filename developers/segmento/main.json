@@ -1,0 +1,11 @@
+{
+  "title": "Segmento",
+  "description": "Contacts, phonebooks, events and journeys.",
+  "order": [
+    "createupdate-contact",
+    "filtersearch-contact",
+    "delete-bulk-contacts",
+    "get-phonebook-fields",
+    "user-events"
+  ]
+}

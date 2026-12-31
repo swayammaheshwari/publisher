@@ -1,0 +1,10 @@
+{
+  "source": "msg91-help",
+  "title": "Template",
+  "description": "Manage templates in MSG91 efficiently. Create, edit, and approve templates for SMS campaigns while maintaining compliance and workflow reliability.",
+  "order": [
+    "does-template-in-flow-require-approval-how-many-templates-can-we-add",
+    "how-to-create-flow-id-to-send-sms-via-api",
+    "how-flow-can-be-stopped"
+  ]
+}

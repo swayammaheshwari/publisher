@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Widget Logs
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/logs/p/widget:
+    get:
+      operationId: widget-logs
+      summary: Widget Logs
+      parameters:
+        - name: startDate
+          in: query
+          description: Range for Start Date and End Date is 3 days (YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: Please ensure the Start Date is within the last 3 days(YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Enter your MSG91 authkey
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: wrong Date format entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Date must be provided in 'yyyy-MM-dd' format
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  apiError:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                code: '401'
+                errors: Unauthorized
+                status: fail
+                apiError: null
+                hasError: true

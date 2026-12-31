@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Edit OTP Template
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/otp/updateOtpTemplate:
+    post:
+      operationId: edit-otp-template
+      summary: Edit OTP Template
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/JSON
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                templateId:
+                  type: string
+                template:
+                  type: string
+                dltTemplateId:
+                  type: string
+                senderId:
+                  type: string
+            example:
+              templateId: EnterTemplateID
+              template: Updated Content
+              dltTemplateId: dltTemplateId
+              senderId: senderId
+      responses:
+        '200':
+          description: 'Enter ##OTP## as OTP variable'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {}
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: array
+                    items:
+                      type: string
+              example:
+                data: []
+                status: error
+                hasError: true
+                errors:
+                  - 'Template should have ##OTP## in it'
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'

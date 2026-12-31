@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: Get Call Recording
+  description: >-
+    Download the call recording audio file for the specified call. The generated download link will remain valid until
+    the provided expiry time. You need to pass the UUID value in the below API URL as well
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/call-recording/UUID:
+    get:
+      operationId: get-call-recording
+      summary: Get Call Recording
+      description: >-
+        Download the call recording audio file for the specified call. The generated download link will remain valid
+        until the provided expiry time. You need to pass the UUID value in the below API URL as well
+      parameters:
+        - name: expiry
+          in: query
+          description: Maximum 7 days (604800 in secs).
+          required: false
+          schema:
+            type: string
+            example: '20'
+        - name: authkey
+          in: header
+          description: MSG91 authentication key value
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      call_uuid:
+                        type: string
+                      company_id:
+                        type: string
+                      url:
+                        type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+              example:
+                status: success
+                data:
+                  call_uuid: 9170d7309XXXXXXXx02e0ae3687
+                  company_id: 397XXX
+                  url: URL Link
+                hasError: false
+                errors: null
+        '401':
+          description: If expiry time not given
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  hasError:
+                    type: boolean
+                  status:
+                    type: string
+              example:
+                data: null
+                errors: Expire Time Required
+                hasError: true
+                status: fail
+        '404':
+          description: File not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  hasError:
+                    type: boolean
+                  status:
+                    type: string
+              example:
+                data: null
+                errors: File not found
+                hasError: true
+                status: fail

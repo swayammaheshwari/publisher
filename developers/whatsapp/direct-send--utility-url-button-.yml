@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: Direct Send (Utility URL Button)
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: direct-send--utility-url-button-
+      summary: Direct Send (Utility URL Button)
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter Authkey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                recipient_number:
+                  type: string
+                content_type:
+                  type: string
+                direct_send:
+                  type: boolean
+                category:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    action:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        parameters:
+                          type: object
+                          properties:
+                            display_text:
+                              type: string
+                            url:
+                              type: string
+            example:
+              integrated_number: 91XXXXXXXXXX
+              recipient_number: 91XXXXXXXXX
+              content_type: interactive
+              direct_send: true
+              category: utility
+              interactive:
+                type: cta_url
+                body:
+                  text: Tap below to track your order.
+                action:
+                  name: cta_url
+                  parameters:
+                    display_text: Track order
+                    url: https://example.com/track/ORD-1001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message_uuid:
+                        type: string
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message_uuid: 15XXXXXXXXXXXXXXXXXef
+                  message: Your request is in process, please check delivery report for status
+                errors: null

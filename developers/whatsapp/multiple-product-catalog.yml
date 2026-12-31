@@ -1,0 +1,125 @@
+openapi: 3.0.3
+info:
+  title: Multiple Product Catalog
+  description: >-
+    Sends an interactive multi-product message (interactive.type 'product_list') with a header, body text and sections
+    of products from a catalog. Errors: 400 for an invalid request.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: multiple-product-catalog
+      summary: Multiple Product Catalog
+      description: >-
+        Sends an interactive multi-product message (interactive.type 'product_list') with a header, body text and
+        sections of products from a catalog. Errors: 400 for an invalid request.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_number:
+                  type: string
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    header:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        text:
+                          type: string
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    footer:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    action:
+                      type: object
+                      properties:
+                        catalog_id:
+                          type: string
+                        sections:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              product_items:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    product_retailer_id:
+                                      type: string
+            example:
+              recipient_number: receiver-number with country code
+              integrated_number: 129XXXXXXXXX
+              content_type: interactive
+              interactive:
+                type: product_list
+                header:
+                  type: text
+                  text: header-content
+                body:
+                  text: body-content
+                footer:
+                  text: footer-content
+                action:
+                  catalog_id: ''
+                  sections:
+                    - title: catalog_products
+                      product_items:
+                        - product_retailer_id: ''
+                        - product_retailer_id: ''
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

@@ -1,0 +1,122 @@
+openapi: 3.0.3
+info:
+  title: Send Voice SMS
+  description: >-
+    Places an outbound call to a customer and plays a pre-created voice template (text-to-speech with optional
+    variables). Use it for voice notifications such as order updates, payment reminders and spoken OTPs.
+
+
+    Provide the `template` name, your `caller_id` (the company's dedicated voice number) and the `client_number` to
+    call. Optional `variables` fill the placeholders in the template: `type` is the variable type (for example `number`
+    or `currency`), `as_digits` reads a number digit by digit, `currency_code` applies to currency values, and `value`
+    is the content. Optional `callback_url` receives status callbacks for the call.
+
+
+    Prerequisites: a template created with Create Template (or the dashboard), a caller ID and enough voice balance. The
+    response returns a request id (uuid) that you can look up in Voice Logs. Errors: 400 for a missing or unknown
+    template, caller ID or number; 401 for a missing or invalid `authkey`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/call/:
+    post:
+      operationId: send-voice-sms
+      summary: Send Voice SMS
+      description: >-
+        Places an outbound call to a customer and plays a pre-created voice template (text-to-speech with optional
+        variables). Use it for voice notifications such as order updates, payment reminders and spoken OTPs.
+
+
+        Provide the `template` name, your `caller_id` (the company's dedicated voice number) and the `client_number` to
+        call. Optional `variables` fill the placeholders in the template: `type` is the variable type (for example
+        `number` or `currency`), `as_digits` reads a number digit by digit, `currency_code` applies to currency values,
+        and `value` is the content. Optional `callback_url` receives status callbacks for the call.
+
+
+        Prerequisites: a template created with Create Template (or the dashboard), a caller ID and enough voice balance.
+        The response returns a request id (uuid) that you can look up in Voice Logs. Errors: 400 for a missing or
+        unknown template, caller ID or number; 401 for a missing or invalid `authkey`.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                template:
+                  type: string
+                caller_id:
+                  type: string
+                client_number:
+                  type: string
+                callback_url:
+                  type: string
+                variables:
+                  type: object
+                  properties:
+                    var1:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        as_digits:
+                          type: boolean
+                        value:
+                          type: string
+                    var2:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        currency_code:
+                          type: string
+                        value:
+                          type: string
+            example:
+              template: yourtemplate
+              caller_id: '91999999999'
+              client_number: '918888888888'
+              callback_url: https://status.callback.com
+              variables:
+                var1:
+                  type: number
+                  as_digits: true
+                  value: '1234'
+                var2:
+                  type: currency
+                  currency_code: USD
+                  value: '100'
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

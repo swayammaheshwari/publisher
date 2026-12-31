@@ -1,0 +1,17 @@
+{
+  "source": "msg91-help",
+  "title": "Phonebook",
+  "description": "Manage your Phonebook efficiently with MSG91 platform. Organize contacts, create groups, and maintain clean data to power targeted SMS and messaging campaigns.",
+  "order": [
+    "how-to-upload-contacts-to-a-group",
+    "how-to-add-a-group-for-phonebook-how-many-contacts-can-i-import-upload-at-once",
+    "how-can-i-send-sms-on-selected-numbers-in-phonebook",
+    "how-can-i-set-default-expiry-of-any-number-in-phonebook-1659610029570999",
+    "how-can-i-set-default-expiry-of-any-number-in-phonebook",
+    "how-to-delete-selected-contacts-from-a-phonebook-group",
+    "can-i-copy-or-move-contacts-from-one-group-to-the-other",
+    "how-to-export-existing-phonebook-data",
+    "how-to-delete-a-phonebook-group",
+    "how-can-i-export-contacts-from-a-single-group"
+  ]
+}

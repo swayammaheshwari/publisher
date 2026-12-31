@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: Rcs - View Location
+  description: >-
+    Sends an RCS message with a button that opens a location in the customer's maps app. Use it to share a store,
+    office, event venue or delivery point.
+
+
+    **Body fields**
+
+    | Field | Type | Required | Description |
+
+    | --- | --- | --- | --- |
+
+    | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`. |
+
+    | project_id | string | Yes | Your RCS project (agent) id. |
+
+    | function_name | string | Yes | Must be `view_location`. |
+
+    | location_query | string | Yes | Place name or address searched in maps. |
+
+    | text | string | Yes | Message text shown to the customer. |
+
+    | text_to_show | string | Yes | Label of the view-location button. |
+
+    | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+    **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized`, `Something went
+    wrong`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/send-rcs-message/bulk/:
+    post:
+      operationId: rcs-bulk-view-location
+      summary: Rcs - View Location
+      description: >-
+        Sends an RCS message with a button that opens a location in the customer's maps app. Use it to share a store,
+        office, event venue or delivery point.
+
+
+        **Body fields**
+
+        | Field | Type | Required | Description |
+
+        | --- | --- | --- | --- |
+
+        | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`. |
+
+        | project_id | string | Yes | Your RCS project (agent) id. |
+
+        | function_name | string | Yes | Must be `view_location`. |
+
+        | location_query | string | Yes | Place name or address searched in maps. |
+
+        | text | string | Yes | Message text shown to the customer. |
+
+        | text_to_show | string | Yes | Label of the view-location button. |
+
+        | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+        **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized`, `Something
+        went wrong`.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_numbers:
+                  type: array
+                  items:
+                    type: string
+                project_id:
+                  type: string
+                function_name:
+                  type: string
+                location_query:
+                  type: string
+                text:
+                  type: string
+                text_to_show:
+                  type: string
+                ttl:
+                  type: string
+            example:
+              customer_numbers:
+                - 919XXXXXXXXX
+              project_id: Enter Project_id
+              function_name: view_location
+              location_query: location
+              text: RCS location text
+              text_to_show: sample text_to_show
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+      responses:
+        '200':
+          description: Successful response

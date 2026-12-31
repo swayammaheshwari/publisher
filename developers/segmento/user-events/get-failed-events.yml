@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Get failed Events
+  description: >-
+    Lists the user events of a phonebook that failed validation, together with an error explaining why. An event fails
+    when general validations fail, when its `visitor_id` does not exist in the phonebook, or when a default event has
+    keys in an invalid format (for example `product_id` sent as an array instead of a string). Use it to find and fix
+    problems in your event integration so your data stays accurate.
+
+
+    Filter by `start_date` and `end_date` (`YYYY-MM-DD`) and page through results with `pageNo` and `itemsPerPage`.
+
+
+    Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or invalid
+    authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/failedEvents/{phoneBookId}:
+    post:
+      operationId: get-failed-events
+      summary: Get failed Events
+      description: >-
+        Lists the user events of a phonebook that failed validation, together with an error explaining why. An event
+        fails when general validations fail, when its `visitor_id` does not exist in the phonebook, or when a default
+        event has keys in an invalid format (for example `product_id` sent as an array instead of a string). Use it to
+        find and fix problems in your event integration so your data stays accurate.
+
+
+        Filter by `start_date` and `end_date` (`YYYY-MM-DD`) and page through results with `pageNo` and `itemsPerPage`.
+
+
+        Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or
+        invalid authkey.
+      parameters:
+        - name: phoneBookId
+          in: path
+          description: Id of the Segmento phonebook.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                itemsPerPage:
+                  type: integer
+                pageNo:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+            example:
+              itemsPerPage: 100
+              pageNo: 1
+              start_date: '2020-09-01'
+              end_date: '2024-09-09'
+      responses:
+        '200':
+          description: Successful response

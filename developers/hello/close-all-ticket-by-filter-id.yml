@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Close All Ticket by Filter ID
+  description: >-
+    Closes every ticket that matches an existing saved filter. Use it when you already have a saved filter in Hello and
+    want to close all of its tickets in one call, instead of describing the filter again as in Close All Ticket. Find
+    the filter id with Get Saved Filter List by Agent ID. This acts on many tickets at once, so check the filter's
+    content first with Get Save Filter list by Filter ID. Errors: 400 for validation errors, missing required fields or
+    an unsupported state; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/mail-channel/:
+    delete:
+      operationId: close-all-ticket-by-filter-id
+      summary: Close All Ticket by Filter ID
+      description: >-
+        Closes every ticket that matches an existing saved filter. Use it when you already have a saved filter in Hello
+        and want to close all of its tickets in one call, instead of describing the filter again as in Close All Ticket.
+        Find the filter id with Get Saved Filter List by Agent ID. This acts on many tickets at once, so check the
+        filter's content first with Get Save Filter list by Filter ID. Errors: 400 for validation errors, missing
+        required fields or an unsupported state; 401 for an invalid authkey.
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication key value
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                new_state:
+                  type: string
+                close_all:
+                  type: boolean
+                filter_id:
+                  type: string
+                agent_id:
+                  type: integer
+            example:
+              new_state: close
+              close_all: true
+              filter_id: 699c4306acXXXXXXXXX752
+              agent_id: 1234
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '400':
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Validation errors, missing required fields, unsupported state
+        '401':
+          description: Unauthorized
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing Authkey token
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Insufficient permissions or inactive subscription
+        '404':
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: No tickets found matching the criteria
+        '500':
+          description: Internal Server Error
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Server error during processing

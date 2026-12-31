@@ -1,0 +1,12 @@
+{
+  "title": "OTP",
+  "description": "Send, verify and resend one-time passwords.",
+  "order": [
+    "sendotp",
+    "verify-otp",
+    "resend-otp",
+    "edit-otp-template",
+    "otp-logs",
+    "otp-analytics"
+  ]
+}

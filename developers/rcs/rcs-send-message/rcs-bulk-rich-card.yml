@@ -1,0 +1,192 @@
+openapi: 3.0.3
+info:
+  title: Rcs - Rich Card
+  description: >-
+    Sends an RCS rich card: an image with a title, description, optional quick-reply chips and up to several action
+    buttons (dial, view location, calendar event, open URL). Use it for product showcases, offers, appointment reminders
+    and announcements.
+
+
+    **Body fields**
+
+    | Field | Type | Required | Description |
+
+    | --- | --- | --- | --- |
+
+    | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`. |
+
+    | project_id | string | Yes | Your RCS project (agent) id. |
+
+    | function_name | string | Yes | Must be `rich_card`. |
+
+    | media_url | string | Yes | Public URL of the card image. |
+
+    | title | string | Yes | Card title. |
+
+    | description | string | Yes | Card body text. |
+
+    | replies_list | array of strings | No | Quick-reply chips shown under the card. Send `[]` for none. |
+
+    | actions | array of objects | No | Action buttons, see below. |
+
+    | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+    **Action objects** (`actions[]`): `type` is one of `dial`, `view_location`, `calendar_event`, `open_url`, and
+    `text_to_show` is the button label.
+
+    - `dial`: `dial_number`.
+
+    - `view_location`: `location_query`.
+
+    - `calendar_event`: `location_query`, `start_time` and `end_time` (ISO 8601), `title` (max 100 chars), `description`
+    (max 500 chars).
+
+    - `open_url`: `url`.
+
+
+    **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized`, `Something went
+    wrong`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/send-rcs-message/bulk/:
+    post:
+      operationId: rcs-bulk-rich-card
+      summary: Rcs - Rich Card
+      description: >-
+        Sends an RCS rich card: an image with a title, description, optional quick-reply chips and up to several action
+        buttons (dial, view location, calendar event, open URL). Use it for product showcases, offers, appointment
+        reminders and announcements.
+
+
+        **Body fields**
+
+        | Field | Type | Required | Description |
+
+        | --- | --- | --- | --- |
+
+        | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`. |
+
+        | project_id | string | Yes | Your RCS project (agent) id. |
+
+        | function_name | string | Yes | Must be `rich_card`. |
+
+        | media_url | string | Yes | Public URL of the card image. |
+
+        | title | string | Yes | Card title. |
+
+        | description | string | Yes | Card body text. |
+
+        | replies_list | array of strings | No | Quick-reply chips shown under the card. Send `[]` for none. |
+
+        | actions | array of objects | No | Action buttons, see below. |
+
+        | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+        **Action objects** (`actions[]`): `type` is one of `dial`, `view_location`, `calendar_event`, `open_url`, and
+        `text_to_show` is the button label.
+
+        - `dial`: `dial_number`.
+
+        - `view_location`: `location_query`.
+
+        - `calendar_event`: `location_query`, `start_time` and `end_time` (ISO 8601), `title` (max 100 chars),
+        `description` (max 500 chars).
+
+        - `open_url`: `url`.
+
+
+        **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized`, `Something
+        went wrong`.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_numbers:
+                  type: array
+                  items:
+                    type: string
+                project_id:
+                  type: string
+                function_name:
+                  type: string
+                media_url:
+                  type: string
+                title:
+                  type: string
+                description:
+                  type: string
+                ttl:
+                  type: string
+                replies_list:
+                  type: array
+                  items: {}
+                actions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      text_to_show:
+                        type: string
+                      dial_number:
+                        type: string
+            example:
+              customer_numbers:
+                - 91xxxxxxxxxx
+              project_id: Enter_project_id
+              function_name: rich_card
+              media_url: Enter image url
+              title: Enter title
+              description: This is the description section of the rich card
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              replies_list: []
+              actions:
+                - type: dial
+                  text_to_show: Call now
+                  dial_number: Enter dial number
+                - type: view_location
+                  text_to_show: sample text
+                  location_query: Enter location
+                - type: calendar_event
+                  text_to_show: Enter text
+                  location_query: Enter location
+                  start_time: '2021-11-01T09:35:43.450Z'
+                  end_time: '2021-11-03T09:35:47.000Z'
+                  title: title can be at most 100 chars title can be at most 100 chars
+                  description: description can be at most 500 chars
+                - type: open_url
+                  text_to_show: open web
+                  url: Enter url
+      responses:
+        '200':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                   "status": "success",
+                   "hasError": false,
+                   "data": "Your request is in process, check delivery reports for status",
+                   "errors": null
+                }

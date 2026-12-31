@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: Get company Agents
+  description: >-
+    Lists the voice agents of your company, with each agent's `id` and `username`. Call it first when you need an agent
+    id or username, for example before requesting SIP or VPN credentials with Get sip-credentials and Get VPN
+    credentials, or to map agents in call logs.
+
+
+    Prerequisites: a valid `authkey`. Errors: 401 for a missing or invalid `authkey`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/company-agent-list/:
+    get:
+      operationId: get-company-agents
+      summary: Get company Agents
+      description: >-
+        Lists the voice agents of your company, with each agent's `id` and `username`. Call it first when you need an
+        agent id or username, for example before requesting SIP or VPN credentials with Get sip-credentials and Get VPN
+        credentials, or to map agents in call logs.
+
+
+        Prerequisites: a valid `authkey`. Errors: 401 for a missing or invalid `authkey`.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    username:
+                      type: string
+              example:
+                - id: '275326'
+                  username: don@domain.in
+                - id: '278752'
+                  username: monika@domain.in

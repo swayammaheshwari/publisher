@@ -1,0 +1,12 @@
+{
+  "source": "msg91-help",
+  "title": "ChatGPT Bot",
+  "description": "Use ChatGPT bot in MSG91 for smarter automation. Provide conversational AI support and streamline workflows efficiently for users.",
+  "order": [
+    "untitlsales-implementation-guide-variable-support-in-ai-chatbot-hello-widget-ed",
+    "api-call-using-agentic-ai-bot",
+    "building-a-multilingual-voice-bot-step-by-step-guide",
+    "view-sources-used-by-ai-bot-responses",
+    "how-to-export-import-agentic-ai-bot"
+  ]
+}

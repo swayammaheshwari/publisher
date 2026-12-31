@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Send Message (once Session Started)
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: send-message-in-text
+      summary: Send Message (once Session Started)
+      parameters:
+        - name: integrated_number
+          in: query
+          description: Integrated WhatsApp Number, with country code
+          required: false
+          schema:
+            type: string
+        - name: recipient_number
+          in: query
+          description: Mobile Number with country code
+          required: false
+          schema:
+            type: string
+        - name: content_type
+          in: query
+          description: text, image , video , reaction , location
+          required: false
+          schema:
+            type: string
+        - name: text
+          in: query
+          description: Message content
+          required: false
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          description: Enter authkey
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

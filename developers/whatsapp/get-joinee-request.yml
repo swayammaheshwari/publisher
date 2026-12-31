@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Get Join Request
+  description: >-
+    Lists join requests for a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and pass
+    integrated_number, a URL-encoded timezone and the authkey as query parameters (this endpoint takes the authkey in
+    the query string). Use the request ids with Approve Join Requests or Reject Join Requests.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/join_req:
+    get:
+      operationId: get-joinee-request
+      summary: Get Join Request
+      description: >-
+        Lists join requests for a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+        pass integrated_number, a URL-encoded timezone and the authkey as query parameters (this endpoint takes the
+        authkey in the query string). Use the request ids with Approve Join Requests or Reject Join Requests.
+      parameters:
+        - name: integrated_number
+          in: query
+          description: WhatsApp Integrated Number
+          required: false
+          schema:
+            type: string
+            example: 91XXXXXXXXX
+        - name: timezone
+          in: query
+          description: Timezone in Encoded format
+          required: false
+          schema:
+            type: string
+            example: '%2B05%3A30'
+        - name: authkey
+          in: query
+          description: MSG91 authentication key value
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: sucess
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            join_request_id:
+                              type: string
+                            wa_id:
+                              type: string
+                            creation_timestamp:
+                              type: string
+                      paging:
+                        type: object
+                        properties:
+                          cursors:
+                            type: object
+                            properties:
+                              before:
+                                type: string
+                              after:
+                                type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status:
+                  data:
+                    - join_request_id: OTE3OTk5MxxxxxxxxxxxxxxxxxxYwMQZDZD
+                      wa_id: 91xxxxx0858
+                      creation_timestamp: '2026-08-22 03:02:51'
+                  paging:
+                    cursors:
+                      before: eyJvZAmZAzZXXXXXXXXXXXxxxxxxxxxxb25JZACI6IjE3ODczNDg0NDQ1ODk5NzgzNDYifQZDZD
+                      after: eyJvZAmZAzZAXQixxxxxxxxxxxxnNpb25JZACI6IjE3ODczNDg0NDQ1ODk5NzgzNDYifQZDZD
+                hasError: false
+                data: null
+                errors: null

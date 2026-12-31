@@ -1,0 +1,24 @@
+{
+  "source": "msg91-help",
+  "title": "Hello Contact Center",
+  "description": "Use Hello Contact Center with MSG91 effectively. Manage inbound and outbound communications, track interactions, and improve customer support easily.",
+  "order": [
+    "getting-started-with-hello",
+    "hello-home-page-overview",
+    "tickets-in-hello",
+    "integrate-channels-in-hello",
+    "inbox-settings",
+    "chatbots-in-hello",
+    "voice-bot",
+    "teams",
+    "hello-faqs",
+    "analytics-dashboard",
+    "delay-response",
+    "unread-chat-notifications-via-email",
+    "hello-chat-widget-free-website-plan",
+    "how-to-get-widget-token-from-hello",
+    "is-segmento-microservice-and-hello-microservice-linked-",
+    "hello-bot-subsc",
+    "how-to-set-up-hello-webhook"
+  ]
+}

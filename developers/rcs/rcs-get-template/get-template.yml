@@ -1,0 +1,238 @@
+openapi: 3.0.3
+info:
+  title: Get Template
+  description: >-
+    Lists the RCS templates of a project filtered by approval status. Use it to find a template's `name` and `namespace`
+    (required by Rcs - Template) and to confirm a template created with RCS Create Template has been approved.
+
+
+    **Query parameters**
+
+    | Parameter | Required | Description |
+
+    | --- | --- | --- |
+
+    | status | Yes | Template status to filter by, e.g. `approved`. |
+
+    | project_id | Yes | Your RCS project (agent) id. |
+
+
+    **Response**: `data.template_data` is an array of templates. Each has `id`, `project_id`, `project_name`, `name`,
+    `namespace`, `status`, `function_name` (message type), `content` (the template body), `reason` (rejection reason, if
+    any), `payload` (ready-to-use send payload with `variables`), `vendor` and `created_at`.
+
+
+    **Notes**: Requires an `authkey` header. Errors: `Unauthorized` for a missing or invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    get:
+      operationId: get-template
+      summary: Get Template
+      description: >-
+        Lists the RCS templates of a project filtered by approval status. Use it to find a template's `name` and
+        `namespace` (required by Rcs - Template) and to confirm a template created with RCS Create Template has been
+        approved.
+
+
+        **Query parameters**
+
+        | Parameter | Required | Description |
+
+        | --- | --- | --- |
+
+        | status | Yes | Template status to filter by, e.g. `approved`. |
+
+        | project_id | Yes | Your RCS project (agent) id. |
+
+
+        **Response**: `data.template_data` is an array of templates. Each has `id`, `project_id`, `project_name`,
+        `name`, `namespace`, `status`, `function_name` (message type), `content` (the template body), `reason`
+        (rejection reason, if any), `payload` (ready-to-use send payload with `variables`), `vendor` and `created_at`.
+
+
+        **Notes**: Requires an `authkey` header. Errors: `Unauthorized` for a missing or invalid authkey.
+      parameters:
+        - name: status
+          in: query
+          description: Template status to filter by, e.g. approved
+          required: false
+          schema:
+            type: string
+            example: approved
+        - name: project_id
+          in: query
+          description: Your RCS project (agent) id
+          required: false
+          schema:
+            type: string
+            example: 1a6caf23-0c6c-4b41-8fe2-1c28bb694335
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/x-www-form-urlencoded
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      template_data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            project_id:
+                              type: string
+                            project_name:
+                              type: string
+                            name:
+                              type: string
+                            namespace:
+                              type: string
+                            status:
+                              type: string
+                            function_name:
+                              type: string
+                            content:
+                              type: object
+                              properties:
+                                text:
+                                  type: string
+                            reason:
+                              type: string
+                            payload:
+                              type: object
+                              properties:
+                                customer_number:
+                                  type: string
+                                project_id:
+                                  type: string
+                                function_name:
+                                  type: string
+                                name:
+                                  type: string
+                                namespace:
+                                  type: string
+                                variables:
+                                  type: array
+                                  items:
+                                    type: string
+                            vendor:
+                              type: string
+                            created_at:
+                              type: string
+                      template_count:
+                        type: integer
+                      total_template_count:
+                        type: integer
+                      page_size:
+                        type: integer
+                      page_number:
+                        type: integer
+                      total_page_count:
+                        type: integer
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  template_data:
+                    - id: 1001
+                      project_id: test-project-id-001
+                      project_name: Test_Project
+                      name: test_template_1
+                      namespace: test_namespace_1
+                      status: approved
+                      function_name: text_message
+                      content:
+                        text: This is {{1}} from {{2}}. My number is {{3}}. Visit us at {{4}}
+                      reason: null
+                      payload:
+                        customer_number: <test_number>
+                        project_id: test-project-id-001
+                        function_name: template
+                        name: test_template_1
+                        namespace: test_namespace_1
+                        variables:
+                          - '1'
+                          - '2'
+                          - '3'
+                          - '4'
+                      vendor: test_vendor
+                      created_at: '2025-01-01T00:00:00.000Z'
+                    - id: 1002
+                      project_id: test-project-id-001
+                      project_name: Test_Project
+                      name: test_template_2
+                      namespace: test_namespace_2
+                      status: approved
+                      function_name: calendar_event
+                      content:
+                        text: Sample text with {{1}} and {{2}}
+                        title: Sample Calendar Title
+                        end_time: '2025-02-01T10:00:00.000Z'
+                        start_time: '2025-02-01T09:00:00.000Z'
+                        description: This is a test calendar description
+                        text_to_show: Sample event
+                      reason: null
+                      payload:
+                        customer_number: <test_number>
+                        project_id: test-project-id-001
+                        function_name: template
+                        name: test_template_2
+                        namespace: test_namespace_2
+                        variables:
+                          - '1'
+                          - '2'
+                      vendor: test_vendor
+                      created_at: '2025-01-02T00:00:00.000Z'
+                    - id: 1003
+                      project_id: test-project-id-001
+                      project_name: Test_Project
+                      name: test_template_3
+                      namespace: test_namespace_3
+                      status: approved
+                      function_name: rich_card
+                      content:
+                        title: Test Rich Card
+                        actions: []
+                        media_url: https://example.com/test-image.png
+                        description: Test description
+                        replies_list: []
+                      reason: null
+                      payload:
+                        customer_number: <test_number>
+                        project_id: test-project-id-001
+                        function_name: template
+                        name: test_template_3
+                        namespace: test_namespace_3
+                      vendor: test_vendor
+                      created_at: '2025-01-03T00:00:00.000Z'
+                  template_count: 3
+                  total_template_count: 3
+                  page_size: 3
+                  page_number: 1
+                  total_page_count: 1
+                errors: null

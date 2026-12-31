@@ -1,0 +1,149 @@
+openapi: 3.0.3
+info:
+  title: Suggested Replies
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    post:
+      operationId: suggested-replies
+      summary: Suggested Replies
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                function_name:
+                  type: string
+                template_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    replies_list:
+                      type: array
+                      items:
+                        type: string
+                    actions:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                          text_to_show:
+                            type: string
+                          dial_number:
+                            type: string
+            example:
+              project_id: Project ID
+              function_name: suggested_replies
+              template_name: Your template Name
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                text: hello
+                replies_list:
+                  - Reply
+                  - Reply
+                  - Reply
+                  - Reply
+                  - Reply
+                actions:
+                  - type: dial
+                    text_to_show: sample {{1}}
+                    dial_number: '*123#'
+                  - type: view_location
+                    text_to_show: '{{3}} tts2'
+                    location_query: Test Location
+                  - type: share_location
+                    text_to_show: sample tts2
+                  - type: calender_event
+                    text_to_show: sample tts2
+                    start_time: '2021-11-01T09:35:43.450Z'
+                    end_time: '2021-11-03T09:35:47.000Z'
+                    title: title can be at most {{4}} chars title can be at most 100 chars
+                    description: '{{5}} can be at most 500 chars'
+                  - type: open_url
+                    text_to_show: sample tts2
+                    url: http://www.google.com/
+      responses:
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong
+        default:
+          description: '201'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                data: Template saved successfully
+                errors: null
+                status: success
+                hasError: false

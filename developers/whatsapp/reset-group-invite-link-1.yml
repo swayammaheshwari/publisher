@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Reset Group Invite Link
+  description: >-
+    Resets the invite link of a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+    pass reset_group_link=true and integrated_number as query parameters. Fetch the new link with Get Group by ID.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/:
+    patch:
+      operationId: reset-group-invite-link-1
+      summary: Reset Group Invite Link
+      description: >-
+        Resets the invite link of a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+        pass reset_group_link=true and integrated_number as query parameters. Fetch the new link with Get Group by ID.
+      parameters:
+        - name: reset_group_link
+          in: query
+          description: Set to true to reset the group's invite link.
+          required: false
+          schema:
+            type: string
+            example: 'true'
+        - name: integrated_number
+          in: query
+          description: WhatsApp integrated number that owns the group.
+          required: false
+          schema:
+            type: string
+            example: 91xxxxxxxxx
+        - name: authkey
+          in: header
+          description: MSG91 Authkey
+          required: false
+          schema:
+            type: string
+        - name: content_type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message: Group settings updated successfully
+                errors: null

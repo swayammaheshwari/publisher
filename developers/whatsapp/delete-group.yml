@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Delete Group
+  description: >-
+    Deletes a WhatsApp group. Replace the group id placeholder in the URL with the group's id and pass the owning
+    integrated_number in the JSON body.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/:
+    delete:
+      operationId: delete-group
+      summary: Delete Group
+      description: >-
+        Deletes a WhatsApp group. Replace the group id placeholder in the URL with the group's id and pass the owning
+        integrated_number in the JSON body.
+      parameters:
+        - name: content-type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+            example:
+              integrated_number: 91xxxxxxxxx
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: Group delete request sent successfully
+                hasError: false
+                data: null
+                errors: null

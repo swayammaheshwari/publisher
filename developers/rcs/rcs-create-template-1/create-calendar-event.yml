@@ -1,0 +1,130 @@
+openapi: 3.0.3
+info:
+  title: Create Calendar Event
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    post:
+      operationId: create-calendar-event
+      summary: Create Calendar Event
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Your MSG91 authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                template_name:
+                  type: string
+                function_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    text_to_show:
+                      type: string
+                    start_time:
+                      type: string
+                    end_time:
+                      type: string
+                    title:
+                      type: string
+                    description:
+                      type: string
+            example:
+              project_id: 1a6caf23-0c6c-4b41-8fe2-XXXXXXXX
+              template_name: Your Template Name
+              function_name: calendar_event
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                text: >-
+                  It is a long {{1}} established fact that a reader will be distracted by the readable content of a page
+                  when looking at its layout. {{2}}
+                text_to_show: It is a long established
+                start_time: '2025-11-01T09:35:43.450Z'
+                end_time: '2025-11-03T09:35:47.000Z'
+                title: It is a long established fact that a reader will be distracted by the readable content of a page kid
+                description: >-
+                  It is a long established fact that a reader will be distracted by the readable content of a page when
+                  looking at its layout.
+      responses:
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong
+        default:
+          description: '201'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data: Template saved successfully
+                errors: null

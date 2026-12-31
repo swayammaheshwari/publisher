@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Get Phonebook Fields
+  description: >-
+    Returns the fields defined on a phonebook, both built-in fields (name, email, phone number, contact id) and any
+    custom fields created earlier. Call it before creating or filtering contacts so you use the right field names and
+    types, and to check which dynamic fields were created by earlier upserts.
+
+
+    Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an unknown phonebook, 401 for a missing or
+    invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/phonebooks/{phonebook_id}/fields:
+    get:
+      operationId: get-phonebook-fields
+      summary: Get Phonebook Fields
+      description: >-
+        Returns the fields defined on a phonebook, both built-in fields (name, email, phone number, contact id) and any
+        custom fields created earlier. Call it before creating or filtering contacts so you use the right field names
+        and types, and to check which dynamic fields were created by earlier upserts.
+
+
+        Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an unknown phonebook, 401 for a missing
+        or invalid authkey.
+      parameters:
+        - name: phonebook_id
+          in: path
+          description: Id of the Segmento phonebook whose fields you want.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

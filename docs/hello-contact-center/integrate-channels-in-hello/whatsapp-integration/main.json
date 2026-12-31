@@ -1,0 +1,8 @@
+{
+  "source": "msg91-help",
+  "title": "WhatsApp Integration",
+  "description": "Set up WhatsApp integration with MSG91 effectively. Enable notifications, automate messaging, and enhance customer engagement reliably.",
+  "order": [
+    "emoji-reactions-for-whatsapp-messages-visible-in-hello"
+  ]
+}

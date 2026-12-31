@@ -1,0 +1,12 @@
+{
+  "source": "msg91-help",
+  "title": "Webhooks",
+  "description": "Use Webhooks in MSG91 to automate delivery reporting. Receive updates for SMS, voice, email, and WhatsApp efficiently on your desired URL.",
+  "order": [
+    "what-are-webhooks-how-does-it-work",
+    "how-does-the-request-bin-works-how-to-check-if-the-webhook-for-dlr-is-working",
+    "how-can-i-get-the-delivery-reports-on-my-webhook-url",
+    "webhook-auto-pause-simple-explanation",
+    "webhook-logs"
+  ]
+}

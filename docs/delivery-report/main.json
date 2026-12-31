@@ -1,0 +1,17 @@
+{
+  "source": "msg91-help",
+  "title": "Delivery Report",
+  "description": "Generate delivery reports in MSG91 accurately and quickly today. Track message status, failures, and successes for detailed performance insights effectively.",
+  "order": [
+    "what-is-the-meaning-of-different-status-in-the-delivery-reports",
+    "-p-how-to-export-download-the-delivery-reports-p",
+    "how-can-i-get-report-for-particular-number",
+    "how-to-automate-your-reports-via-dashboard",
+    "what-are-the-reasons-behind-a-failed-message",
+    "what-is-absent-subscriber",
+    "how-to-export-the-dlt-failed-report",
+    "billable-logs",
+    "dlt-related-failure-reasons",
+    "how-can-i-export-reports-older-than-100-days-"
+  ]
+}

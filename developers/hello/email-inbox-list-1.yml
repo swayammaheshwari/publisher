@@ -1,0 +1,141 @@
+openapi: 3.0.3
+info:
+  title: Email Inbox List
+  description: >-
+    Returns the inboxes of your Hello workspace with their id, name, type and email address. Use it to discover the
+    inbox_id values that other Hello APIs (Hello Mail Send API, Mail Ticket List, Close All Ticket) require. Results can
+    be filtered by name and paginated, and disabled or deleted inboxes can be included. Errors: 400 for invalid query
+    parameters; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/inbox/all/:
+    get:
+      operationId: email-inbox-list-1
+      summary: Email Inbox List
+      description: >-
+        Returns the inboxes of your Hello workspace with their id, name, type and email address. Use it to discover the
+        inbox_id values that other Hello APIs (Hello Mail Send API, Mail Ticket List, Close All Ticket) require. Results
+        can be filtered by name and paginated, and disabled or deleted inboxes can be included. Errors: 400 for invalid
+        query parameters; 401 for an invalid authkey.
+      parameters:
+        - name: start_from
+          in: query
+          description: Pagination offset (default 0)
+          required: false
+          schema:
+            type: string
+            example: '1'
+        - name: page_size
+          in: query
+          description: Number of records per page (default 30)
+          required: false
+          schema:
+            type: string
+            example: '100'
+        - name: search
+          in: query
+          description: Filter inboxes by name
+          required: false
+          schema:
+            type: string
+        - name: inbox_list
+          in: query
+          description: Array of email inbox objects
+          required: false
+          schema:
+            type: string
+            example: mail
+        - name: show_disabled
+          in: query
+          description: Include disabled/deleted inboxes (true/false, default false)
+          required: false
+          schema:
+            type: string
+            example: 'false'
+        - name: AuthKey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      inboxes_list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            type:
+                              type: string
+                            email:
+                              type: string
+                            is_subscribed:
+                              type: boolean
+                            is_deleted:
+                              type: boolean
+                      total_count:
+                        type: integer
+              example:
+                success: true
+                message: All inboxes returned
+                data:
+                  inboxes_list:
+                    - id: 1234
+                      name: Inbox Name
+                      type: mail
+                      email: support@example.com
+                      is_subscribed: true
+                      is_deleted: false
+                  total_count: 1
+        '400':
+          description: Bad request — invalid query parameter
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '401':
+          description: Unauthorized — invalid or missing Authkey-jwt
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden — insufficient permissions
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

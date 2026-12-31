@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Reject Join Requests
+  description: >-
+    Rejects join requests for a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+    send integrated_number and the request ids in join_requests (get them from Get Join Request).
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/join_requests:
+    delete:
+      operationId: reject-join-requests-1
+      summary: Reject Join Requests
+      description: >-
+        Rejects join requests for a WhatsApp group. Replace the group id placeholder in the URL with the group's id, and
+        send integrated_number and the request ids in join_requests (get them from Get Join Request).
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                join_requests:
+                  type: array
+                  items:
+                    type: string
+            example:
+              integrated_number: 91XXXXXXX
+              join_requests:
+                - request_id
+      responses:
+        '200':
+          description: Successful response

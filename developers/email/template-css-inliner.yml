@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Template Css Inliner
+  description: To make the template html mail friendly.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/email/services/inline-css:
+    post:
+      operationId: template-css-inliner
+      summary: Template Css Inliner
+      description: To make the template html mail friendly.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+            example: |-
+              {
+                  html:""
+              }
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

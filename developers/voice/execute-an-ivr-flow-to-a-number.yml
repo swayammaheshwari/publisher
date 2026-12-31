@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Execute An Ivr/flow To A Number
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/call/:
+    post:
+      operationId: execute-an-ivr-flow-to-a-number
+      summary: Execute An Ivr/flow To A Number
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                flow:
+                  type: string
+                caller_id:
+                  type: string
+                client_number:
+                  type: string
+                callback_url:
+                  type: string
+                variables:
+                  type: object
+                  properties:
+                    var1:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        as_digits:
+                          type: boolean
+                        value:
+                          type: string
+                    var2:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        currency_code:
+                          type: string
+                        value:
+                          type: string
+            example:
+              flow: Flow name from MSG91 account
+              caller_id: Company's caller_id (company's dedicated number)
+              client_number: Number, to whom you wish to send this Flow call
+              callback_url: Optional
+              variables:
+                var1:
+                  type: number
+                  as_digits: true
+                  value: '1234'
+                var2:
+                  type: currency
+                  currency_code: USD
+                  value: '100'
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

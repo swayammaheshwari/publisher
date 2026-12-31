@@ -29,7 +29,8 @@ Optional front matter: `title`, `description`, `date`, `author`, `tags`.
 Root `main.json`:
 
 - `site`: name, tagline, description, and optional `logo` and `favicon` (files in `public/`, such as `/logo.svg`)
-- `navbar`: links in order (`folder`, or `href` for an outside link)
+- `navbar`: the tabs under the top bar, in order (`folder`, or `href` for an outside link), with an optional `icon`
+- `actions`: your own links on the top bar, such as Login. Add `"style": "button"` for a filled button
 - `search`: `enabled` and `placeholder`
 - `landing`: sections on the home page, each with an optional `title` and `limit`
 - `theme`: default `mode` (`dark` or `light`) and `accent` colour. Visitors can switch with the navbar button
@@ -43,6 +44,18 @@ Folder `main.json`:
 - `order`: file (without extension) and folder names to show first
 - `sort`: `date` to show newest first
 
+To add a button to the top bar:
+
+```json
+"actions": [
+  { "label": "Login", "href": "https://example.com/login" },
+  { "label": "Get Started", "href": "https://example.com/signup", "style": "button" }
+]
+```
+
+`site.logoLight` sets a second logo for the light theme. In a guide page, `icon` in the
+front matter picks its sidebar icon.
+
 ## Help center
 
 With `"layout": "help"`, the folder's `main.json` also takes:
@@ -52,6 +65,25 @@ With `"layout": "help"`, the folder's `main.json` also takes:
 - `chat`: `title`, `text`, `status` and a `whatsapp` number, shown with a QR code
 
 The `.md` files in the folder are listed below as help articles. Folders become categories.
+
+## MSG91 APIs
+
+`developers/` is built from [docs.msg91.com/llms.txt](https://docs.msg91.com/llms.txt): one folder per
+product, with its written page in `index.md` and one OpenAPI file per API. Run
+`node scripts/import-msg91.mjs` to refresh it. It replaces those folders, so hand edits are lost.
+
+In an API section a folder's `index.md` is its page, followed by the list of its APIs. The
+section opens on its first page, unless it has an `index.md` of its own.
+
+`docs/` also holds every article from [msg91.com/help](https://msg91.com/help), read through
+DocStar's public API. Run `node scripts/import-msg91-help.mjs` to refresh them. It replaces what
+it added before, so hand edits to those files are lost. Your own pages in `docs/` are kept.
+
+`"home": "help"` in `docs/main.json` turns the section into a help centre. Its front page has the
+`headline`, an "Ask anything" box, an optional `banner` and the topics. Its articles are one narrow
+column, with every page in `order` behind a "Contents" button. `footer` and `support` add the links
+at the bottom and the floating support button. The box searches the site. To add AI answers, connect your service in
+`app/api/ask/route.js`.
 
 ## Blog
 

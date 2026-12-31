@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Add Template Version
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/sms/addTemplateVersion:
+    post:
+      operationId: add-template-version
+      summary: Add Template Version
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: multipart/form-data
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                template_id:
+                  type: string
+                  description: Existing Template ID whose version is being created
+                sender_id:
+                  type: string
+                template:
+                  type: string
+                  example: Updated Content
+                dlt_template_id:
+                  type: string
+                  description: If you fall in the DLT criteria of India, enter your DLT Template ID.
+      responses:
+        '200':
+          description: Invalid Authkey Entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {}
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+              example:
+                data: []
+                status: error
+                hasError: true
+                errors: You can not add versions for this template
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'

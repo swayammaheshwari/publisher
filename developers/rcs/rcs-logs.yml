@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: RCS Logs
+  description: >-
+    Returns per-message RCS delivery logs: status, failure reason, template, price, delivery and read times, and click
+    counts. Use it to confirm delivery of messages sent with the RCS Send Message calls, or to look up a single request
+    by `requestId`.
+
+
+    **Query parameters**
+
+    | Parameter | Required | Description |
+
+    | --- | --- | --- |
+
+    | startDate | Yes | Start date, `YYYY-MM-DD`. Must be within the last 3 days. |
+
+    | endDate | Yes | End date, `YYYY-MM-DD`. The range between startDate and endDate can be at most 3 days. |
+
+    | requestId | No | Unique request id of an RCS submission. |
+
+    | fields | No | Comma-separated list (no spaces) of fields to return: submittedAt, status, projectId, clientName,
+    customerNumber, messageType, direction, failureReason, templateName, requestId, uuid, timestamp, deliveryTime, type,
+    price, campaignRequestId, webengageMsgId, totalClicked, CRQID, referenceId. |
+
+    | limit | No | Maximum rows returned. Defaults to 1000; increase for larger exports. |
+
+
+    **Notes**: Requires an `authkey` header. Date problems return HTTP 200 with an `error` field: `Duration exceeds,
+    allowed limit is 3 days` or `Date must be provided in 'yyyy-MM-dd' format`. A missing authkey returns 401
+    `Unauthorized`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/logs/p/rcs:
+    get:
+      operationId: rcs-logs
+      summary: RCS Logs
+      description: >-
+        Returns per-message RCS delivery logs: status, failure reason, template, price, delivery and read times, and
+        click counts. Use it to confirm delivery of messages sent with the RCS Send Message calls, or to look up a
+        single request by `requestId`.
+
+
+        **Query parameters**
+
+        | Parameter | Required | Description |
+
+        | --- | --- | --- |
+
+        | startDate | Yes | Start date, `YYYY-MM-DD`. Must be within the last 3 days. |
+
+        | endDate | Yes | End date, `YYYY-MM-DD`. The range between startDate and endDate can be at most 3 days. |
+
+        | requestId | No | Unique request id of an RCS submission. |
+
+        | fields | No | Comma-separated list (no spaces) of fields to return: submittedAt, status, projectId,
+        clientName, customerNumber, messageType, direction, failureReason, templateName, requestId, uuid, timestamp,
+        deliveryTime, type, price, campaignRequestId, webengageMsgId, totalClicked, CRQID, referenceId. |
+
+        | limit | No | Maximum rows returned. Defaults to 1000; increase for larger exports. |
+
+
+        **Notes**: Requires an `authkey` header. Date problems return HTTP 200 with an `error` field: `Duration exceeds,
+        allowed limit is 3 days` or `Date must be provided in 'yyyy-MM-dd' format`. A missing authkey returns 401
+        `Unauthorized`.
+      parameters:
+        - name: startDate
+          in: query
+          description: Please ensure the Start Date is within the last 3 days(YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: Range for Start Date and End Date is 3 days (YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Follow date format: YYYY-MM-DD'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Date must be provided in 'yyyy-MM-dd' format
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+                  apiError:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'
+                apiError: null

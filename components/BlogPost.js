@@ -6,7 +6,7 @@ import { Contents, CopyLink, ReadingProgress } from './ReadingTools';
 
 export default function BlogPost({ section, post, body, dir, headings, related }) {
   return (
-    <main className="post">
+    <main className="blog-article">
       <ReadingProgress key={post.url} />
 
       <header className="post-head">

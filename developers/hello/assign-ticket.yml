@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Assign Ticket
+  description: >-
+    Assigns or unassigns tickets in bulk. Tickets that match the given channel, saved filter, type and state are
+    assigned to an agent, a team or a bot. Use it to route a queue of tickets (for example all open chats from a saved
+    filter) to a person or team without opening each ticket. The filter_id selects which tickets are affected, and
+    start_from and page_size control the batch of tickets processed. Prerequisites: a saved filter (see Get Saved Filter
+    List by Agent ID) and a valid assignee id. Errors: 400 when a required field is missing or an id is invalid; 401 for
+    an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/ticket-assign/:
+    put:
+      operationId: assign-ticket
+      summary: Assign Ticket
+      description: >-
+        Assigns or unassigns tickets in bulk. Tickets that match the given channel, saved filter, type and state are
+        assigned to an agent, a team or a bot. Use it to route a queue of tickets (for example all open chats from a
+        saved filter) to a person or team without opening each ticket. The filter_id selects which tickets are affected,
+        and start_from and page_size control the batch of tickets processed. Prerequisites: a saved filter (see Get
+        Saved Filter List by Agent ID) and a valid assignee id. Errors: 400 when a required field is missing or an id is
+        invalid; 401 for an invalid authkey.
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Your msg91 authentication key
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                channel:
+                  type: integer
+                filter_id:
+                  type: integer
+                assignee_id:
+                  type: integer
+                assignee_type:
+                  type: string
+                type:
+                  type: string
+                state:
+                  type: string
+                start_from:
+                  type: integer
+                page_size:
+                  type: integer
+            example:
+              channel: 4551512
+              filter_id: 12343
+              assignee_id: 415392
+              assignee_type: agent
+              type: chat
+              state: open
+              start_from: 1
+              page_size: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+              example:
+                message: Ticket Assigned
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

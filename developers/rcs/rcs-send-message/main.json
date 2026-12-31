@@ -1,0 +1,17 @@
+{
+  "title": "RCS Send Message",
+  "description": "",
+  "order": [
+    "rcs-bulk-dial",
+    "rcs-bulk-media",
+    "rcs-bulk-open-url",
+    "rcs-bulk-rich-card",
+    "rcs-bulk-share-location",
+    "rcs-bulk-suggested-replies",
+    "rcs-bulk-template",
+    "rcs-bulk-text",
+    "rcs-bulk-view-location",
+    "rcs-bulk-calendar-event",
+    "rcs-bulk-carousel"
+  ]
+}

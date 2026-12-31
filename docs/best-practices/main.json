@@ -1,0 +1,21 @@
+{
+  "source": "msg91-help",
+  "title": "Best Practices",
+  "description": "Follow MSG91 best practices for SMS, OTP, and API usage carefully. Ensure compliance, high deliverability, and reliable customer engagement always.",
+  "order": [
+    "how-to-allow-and-block-specific-country-from-sending-sms",
+    "how-to-check-active-login-session",
+    "how-to-protect-your-sms-api-from-bot-attack",
+    "what-is-token-and-how-to-use-it",
+    "what-best-practices-need-to-be-performed-for-bulk-sms-service",
+    "how-to-block-countries-above-a-set-sms-price",
+    "login-using-whitelisted-ip-address",
+    "how-to-change-company-name-in-msg91-user-account",
+    "how-to-remove-my-number-from-whatsapp-from-msg91-",
+    "extra-dedcution",
+    "common-reason-of-kyc-rejection",
+    "-how-to-get-a-dedicated-account-manager-poc-for-your-msg91-account",
+    "global-search-in-msg91",
+    "how-can-i-transfer-fund-"
+  ]
+}

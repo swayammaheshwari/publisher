@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: SMS Analytics
+  description: >-
+    Returns aggregated SMS statistics for a date range: total messages, delivered, failed, rejected, NDNC-filtered,
+    message lengths and credits (total, delivered, failed, rejected). Use it for dashboards, cost reconciliation and
+    delivery-rate monitoring, rather than per-message detail (see SMS Logs for that).
+
+
+    `startDate` can be any date from 1 Jan 2024 onward and the range between `startDate` and `endDate` can be at most 31
+    days, both in yyyy-mm-dd format.
+
+
+    Errors: 401 when the authkey is missing; a 200 response with `error` when the duration exceeds 31 days or a date is
+    missing or malformed.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/analytics/p/sms:
+    get:
+      operationId: sms-analytics
+      summary: SMS Analytics
+      description: >-
+        Returns aggregated SMS statistics for a date range: total messages, delivered, failed, rejected, NDNC-filtered,
+        message lengths and credits (total, delivered, failed, rejected). Use it for dashboards, cost reconciliation and
+        delivery-rate monitoring, rather than per-message detail (see SMS Logs for that).
+
+
+        `startDate` can be any date from 1 Jan 2024 onward and the range between `startDate` and `endDate` can be at
+        most 31 days, both in yyyy-mm-dd format.
+
+
+        Errors: 401 when the authkey is missing; a 200 response with `error` when the duration exceeds 31 days or a date
+        is missing or malformed.
+      parameters:
+        - name: startDate
+          in: query
+          description: Kindly use the Start Date from 1st Jan 2024. Supported format yyyy-mm-dd
+          required: false
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: Maximum duration supported - Last 31 days. Supported format yyyy-mm-dd
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: When date is not entered or wrong format is entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Date must be provided in 'yyyy-MM-dd' format
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+                  apiError:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'
+                apiError: null

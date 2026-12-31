@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: Send WhatsApp Template
+  description: >-
+    Sends a WhatsApp template message to one or many recipients in a single call. Set integrated_number to your sender
+    number, then provide the template name, the language code and one or more entries in to_and_components, each with
+    the recipient numbers and the variable values for that group. The template must already exist for the integrated
+    number (see Get Templates for names, languages and status). Errors: 400 for an invalid request.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/bulk/:
+    post:
+      operationId: template-bulk
+      summary: Send WhatsApp Template
+      description: >-
+        Sends a WhatsApp template message to one or many recipients in a single call. Set integrated_number to your
+        sender number, then provide the template name, the language code and one or more entries in to_and_components,
+        each with the recipient numbers and the variable values for that group. The template must already exist for the
+        integrated number (see Get Templates for names, languages and status). Errors: 400 for an invalid request.
+      parameters:
+        - name: authkey
+          in: header
+          description: Enter Authkey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                payload:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    template:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        language:
+                          type: object
+                          properties:
+                            code:
+                              type: string
+                            policy:
+                              type: string
+                        to_and_components:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              to:
+                                type: array
+                                items:
+                                  type: string
+                              components:
+                                type: object
+                                properties:
+                                  header_1:
+                                    type: object
+                                    properties:
+                                      type:
+                                        type: string
+                                      value:
+                                        type: string
+                                  body_1:
+                                    type: object
+                                    properties:
+                                      type:
+                                        type: string
+                                      value:
+                                        type: string
+                                  body_2:
+                                    type: object
+                                    properties:
+                                      type:
+                                        type: string
+                                      value:
+                                        type: string
+                    messaging_product:
+                      type: string
+            example:
+              integrated_number: from-number
+              content_type: template
+              payload:
+                type: template
+                template:
+                  name: template-name
+                  language:
+                    code: language-code
+                    policy: deterministic
+                  to_and_components:
+                    - to:
+                        - receiver-number with country code
+                      components:
+                        header_1:
+                          type: component type
+                          value: component-url-link
+                        body_1:
+                          type: text
+                          value: '1'
+                        body_2:
+                          type: text
+                          value: '2'
+                    - to:
+                        - receiver number
+                      components:
+                        header_1:
+                          type: component-type
+                          value: component-url-link
+                        body_1:
+                          type: text
+                          value: '1'
+                        body_2:
+                          type: text
+                          value: '2'
+                messaging_product: whatsapp
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  request_id:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data: Your request is in process, check delivery reports for status
+                errors: null
+                request_id: e03d9feXXXXXXXXXc97e7c95146
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

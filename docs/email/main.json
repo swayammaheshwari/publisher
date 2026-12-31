@@ -1,0 +1,32 @@
+{
+  "source": "msg91-help",
+  "title": "Email",
+  "description": "Manage email communication with MSG91 efficiently and reliably. Configure, send, and track emails smoothly from a single platform.",
+  "order": [
+    "how-to-set-up-start-using-msg91-email-service",
+    "warm-up-in-email-sending",
+    "how-to-personalize-emails-with-variable-mapping",
+    "webhook-for-email-activities",
+    "email-master-article",
+    "how-to-increase-domain-limit",
+    "email-connections",
+    "why-mx-records-are-mandatory",
+    "how-to-view-and-respond-to-all-email-replies-in-one-dashboard-with-hello-inbox",
+    "what-is-gmail-markup-and-how-to-use-it-",
+    "intellisend-ai-powered-smart-email-sending",
+    "create-ai-powered-email-template-using-generate-via-ai",
+    "personalize-emails-with-handlebars-in-msg91",
+    "why-emails-go-to-spam-and-how-to-prevent-it-",
+    "email-rejection-types-and-error-codes",
+    "how-to-archive-an-email-template-in-msg91",
+    "why-do-my-emails-show-rejected-by-msg91-due-to-long-delay-",
+    "how-to-get-domain-unblocked-",
+    "how-to-do-editing-in-email-templates",
+    "why-some-fonts-may-not-appear-the-same-everywhere",
+    "email-validation-for-failure-control-overview-limitations-and-best-practices",
+    "how-to-send-the-crqid-via-email-api",
+    "email-delivery-issue-on-hotmail-outlook-live-email-addresses",
+    "bimi-image-",
+    "how-to-cancel-or-renew-your-email-subscription-in-msg91"
+  ]
+}

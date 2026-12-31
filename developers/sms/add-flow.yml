@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Add Template
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/sms/addTemplate:
+    post:
+      operationId: add-flow
+      summary: Add Template
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: multipart/form-data
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                template:
+                  type: string
+                  example: Type your SMS content here.
+                sender_id:
+                  type: string
+                  description: Sender ID for your SMS content
+                  example: Sender ID
+                template_name:
+                  type: string
+                  example: Type Template Name
+                dlt_template_id:
+                  type: string
+                  description: If you fall in the DLT criteria of India, enter your DLT Template ID.
+                smsType:
+                  type: string
+                  description: For English - NORMAL; For unicode content - UNICODE
+                  example: NORMAL
+      responses:
+        '200':
+          description: Template added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      msg:
+                        type: string
+                      template_id:
+                        type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: array
+                    items: {}
+              example:
+                data:
+                  msg: Template created successfully
+                  template_id: 669a29fbd6fc053066739b42
+                status: success
+                hasError: false
+                errors: []
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'

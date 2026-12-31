@@ -1,0 +1,200 @@
+openapi: 3.0.3
+info:
+  title: Update Draft/Email
+  description: >-
+    Updates an existing draft on an email thread (or creates it if it does not exist yet). Use it when an agent edits an
+    unsent email reply: body, recipients, subject, attachments or mentioned agents. Find the draft_id with Get Draft.
+    Origin values used by the draft APIs are chat, mail, whatsapp, facebook, instagram, rcs and numbers; this endpoint
+    is the email variant. Errors: 400 for validation errors, an invalid draft_id (must be a 24-character hex id) or
+    invalid parameters; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/draft/mail/{chat_id}/{draft_id}/:
+    put:
+      operationId: update-draft-email
+      summary: Update Draft/Email
+      description: >-
+        Updates an existing draft on an email thread (or creates it if it does not exist yet). Use it when an agent
+        edits an unsent email reply: body, recipients, subject, attachments or mentioned agents. Find the draft_id with
+        Get Draft. Origin values used by the draft APIs are chat, mail, whatsapp, facebook, instagram, rcs and numbers;
+        this endpoint is the email variant. Errors: 400 for validation errors, an invalid draft_id (must be a
+        24-character hex id) or invalid parameters; 401 for an invalid authkey.
+      parameters:
+        - name: chat_id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: draft_id
+          in: path
+          description: Draft ID - MongoDB ObjectId (exactly 24 hex characters)
+          required: true
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                agent_id:
+                  type: integer
+                content:
+                  type: object
+                  properties:
+                    message_id:
+                      type: integer
+                    formValue:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                        cc:
+                          type: array
+                          items: {}
+                        bcc:
+                          type: array
+                          items: {}
+                        to:
+                          type: array
+                          items: {}
+                    attachment:
+                      type: array
+                      items: {}
+                    subject:
+                      type: string
+                    mentioned_agent_id:
+                      type: array
+                      items: {}
+            example:
+              message_type: text-attachment
+              agent_id: 1234
+              content:
+                message_id: 4321
+                formValue:
+                  text: 'update the values for the Drafts : II  Draft for mail cases6'
+                  cc: []
+                  bcc: []
+                  to: []
+                attachment: []
+                subject: Email subject line
+                mentioned_agent_id: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      content:
+                        type: object
+                        properties:
+                          formValue:
+                            type: object
+                            properties:
+                              text:
+                                type: string
+                              cc:
+                                type: array
+                                items: {}
+                              bcc:
+                                type: array
+                                items: {}
+                              to:
+                                type: array
+                                items: {}
+                          attachment:
+                            type: array
+                            items: {}
+                          subject:
+                            type: string
+                          mentioned_agent_id:
+                            type: array
+                            items: {}
+                      agent_id:
+                        type: integer
+                      company_id:
+                        type: integer
+                      type:
+                        type: string
+                      chat_id:
+                        type: integer
+                      message_type:
+                        type: string
+                      timetoken:
+                        type: integer
+              example:
+                success: true
+                message: Draft updated successfully
+                data:
+                  _id: 69d49e98a818c36d00b9bc00
+                  content:
+                    formValue:
+                      text: 'update the values for the Drafts : II  Draft for mail cases6'
+                      cc: []
+                      bcc: []
+                      to: []
+                    attachment: []
+                    subject: 'deployed on test 11: Xmen012345 member name'
+                    mentioned_agent_id: []
+                  agent_id: 89867
+                  company_id: 278060
+                  type: mail
+                  chat_id: 184621
+                  message_type: text-attachment
+                  timetoken: 1775543240970
+        '400':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Draft Not Found
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

@@ -1,0 +1,8 @@
+{
+  "source": "msg91-help",
+  "title": "Action",
+  "description": "Configure actions in MSG91 chatbots effectively. Trigger messages, workflows, and integrations to enhance automated interactions reliably.",
+  "order": [
+    "jump-to-node-"
+  ]
+}

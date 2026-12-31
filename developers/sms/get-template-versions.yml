@@ -1,0 +1,78 @@
+openapi: 3.0.3
+info:
+  title: Get Template Details
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/sms/getTemplateVersions:
+    post:
+      operationId: get-template-versions
+      summary: Get Template Details
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                template_id:
+                  type: string
+            example:
+              template_id: SMS Template ID from MSG91
+      responses:
+        '200':
+          description: Template Id Missing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {}
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: array
+                    items:
+                      type: string
+              example:
+                data: []
+                status: error
+                hasError: true
+                errors:
+                  - Template Id Missing or Invalid
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'

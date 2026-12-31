@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: WhatsApp Voice Call
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/integrated-number/call-settings/:
+    post:
+      operationId: whatsapp-voice-call
+      summary: WhatsApp Voice Call
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                call_hours:
+                  type: object
+                  properties:
+                    status:
+                      type: string
+                    timezone_id:
+                      type: string
+                    weekly_operating_hours:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          day_of_week:
+                            type: string
+                          open_time:
+                            type: string
+                          close_time:
+                            type: string
+                    holiday_schedule:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          date:
+                            type: string
+                          start_time:
+                            type: string
+                          end_time:
+                            type: string
+            example:
+              status: ENABLED
+              call_hours:
+                status: DISABLED
+                timezone_id: America/Manaus
+                weekly_operating_hours:
+                  - day_of_week: TUESDAY
+                    open_time: '0400'
+                    close_time: '1020'
+                  - day_of_week: MONDAY
+                    open_time: '1420'
+                    close_time: '1820'
+                holiday_schedule:
+                  - date: '2026-07-05'
+                    start_time: '1800'
+                    end_time: '2359'
+      responses:
+        '200':
+          description: Call Settings Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+              example:
+                message: Call settings updated successfully
+        '400':
+          description: Integrated number missing,  invalid vendor,  invalid payload
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '502':
+          description: Meta API failure or unreachable.
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

@@ -1,0 +1,153 @@
+openapi: 3.0.3
+info:
+  title: Get Draft
+  description: >-
+    Retrieves the saved draft messages for a specific chat or email thread. Supported origins: chat, mail, whatsapp,
+    facebook, instagram, rcs, apple_message and note. Use it to show an agent's unsent reply or to get a draft_id for
+    Update Draft and Delete Draft. Errors: 400 for an invalid origin, chat_id or agent_id; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/draft/{origin}/{chat_id}/:
+    get:
+      operationId: get-draft
+      summary: Get Draft
+      description: >-
+        Retrieves the saved draft messages for a specific chat or email thread. Supported origins: chat, mail, whatsapp,
+        facebook, instagram, rcs, apple_message and note. Use it to show an agent's unsent reply or to get a draft_id
+        for Update Draft and Delete Draft. Errors: 400 for an invalid origin, chat_id or agent_id; 401 for an invalid
+        authkey.
+      parameters:
+        - name: origin
+          in: path
+          description: >-
+            Channel type - "chat", "mail", "whatsapp", "facebook", "instagram", "rcs", "numbers", "apple_message",
+            "note"
+          required: true
+          schema:
+            type: string
+        - name: chat_id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: agent_id
+          in: query
+          description: Agent Id of MSG91 user
+          required: false
+          schema:
+            type: string
+            example: '1234'
+        - name: Content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      chat:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            _id:
+                              type: string
+                            company_id:
+                              type: integer
+                            agent_id:
+                              type: string
+                            triggered_by:
+                              type: string
+                            chat_id:
+                              type: integer
+                            type:
+                              type: string
+                            message_type:
+                              type: string
+                            content:
+                              type: object
+                              properties:
+                                text:
+                                  type: string
+                                attachment:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      path:
+                                        type: string
+                                      name:
+                                        type: string
+                                      mime_type:
+                                        type: string
+                                      extension:
+                                        type: string
+              example:
+                success: true
+                message: Drafts fetched successfully
+                data:
+                  chat:
+                    - _id: 69c13b4477e44ee73c403a97
+                      company_id: 278060
+                      agent_id: null
+                      triggered_by: authkey
+                      chat_id: 962279
+                      type: chat
+                      message_type: text-attachment
+                      content:
+                        text: Draft message content
+                        attachment:
+                          - path: https://test.phone91.com/file.png
+                            name: file.png
+                            mime_type: image/png
+                            extension: png
+        '400':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

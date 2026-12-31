@@ -1,0 +1,9 @@
+{
+  "source": "msg91-help",
+  "title": "Analytics Dashboard",
+  "description": "Explore the analytics dashboard in MSG91 efficiently. Track performance metrics, campaign results, and insights quickly for better decision-making.",
+  "order": [
+    "-feedback-setting-in-hello-inbox",
+    "how-to-check-analytics-in-hello"
+  ]
+}

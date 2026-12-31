@@ -1,0 +1,8 @@
+{
+  "title": "Campaign",
+  "description": "Launch multi-channel campaigns.",
+  "order": [
+    "run-campaign",
+    "launch-campaign--for-specific-segment-"
+  ]
+}

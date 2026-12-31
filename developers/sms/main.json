@@ -1,0 +1,14 @@
+{
+  "title": "SMS",
+  "description": "Send SMS, manage templates, and read logs and analytics.",
+  "order": [
+    "send-sms",
+    "add-flow",
+    "add-template-version",
+    "list-sms-templates",
+    "get-template-versions",
+    "mark-default",
+    "sms-logs",
+    "sms-analytics"
+  ]
+}

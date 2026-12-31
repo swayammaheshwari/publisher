@@ -1,0 +1,172 @@
+openapi: 3.0.3
+info:
+  title: Update Draft/Whatsapp
+  description: >-
+    Updates an existing draft on a WhatsApp conversation thread (or creates it if the draft does not exist yet). Use it
+    when an agent edits an unsent reply. Find the draft_id with Get Draft. Origin values used by the draft APIs are
+    chat, mail, whatsapp, facebook, instagram, rcs and numbers; this endpoint is the WhatsApp variant. Errors: 400 for
+    validation errors, an invalid draft_id (must be a 24-character hex id) or invalid parameters; 401 for an invalid
+    authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/draft/whatsapp/{chat_id}/{draft_id}/:
+    put:
+      operationId: update-draft-whatsapp
+      summary: Update Draft/Whatsapp
+      description: >-
+        Updates an existing draft on a WhatsApp conversation thread (or creates it if the draft does not exist yet). Use
+        it when an agent edits an unsent reply. Find the draft_id with Get Draft. Origin values used by the draft APIs
+        are chat, mail, whatsapp, facebook, instagram, rcs and numbers; this endpoint is the WhatsApp variant. Errors:
+        400 for validation errors, an invalid draft_id (must be a 24-character hex id) or invalid parameters; 401 for an
+        invalid authkey.
+      parameters:
+        - name: chat_id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: draft_id
+          in: path
+          description: Draft ID - MongoDB ObjectId (exactly 24 hex characters)
+          required: true
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                agent_id:
+                  type: integer
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    attachment:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          path:
+                            type: string
+                          name:
+                            type: string
+                          mime_type:
+                            type: string
+                          extension:
+                            type: string
+            example:
+              message_type: text-attachment
+              agent_id: 1234
+              content:
+                text: Draft body content
+                attachment:
+                  - path: https://test.phone91.com/278060/chat/file.png
+                    name: Name of the attachment
+                    mime_type: image/png
+                    extension: png
+      responses:
+        '200':
+          description: Succss
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      company_id:
+                        type: integer
+                      chat_id:
+                        type: integer
+                      type:
+                        type: string
+                      agent_id:
+                        type: integer
+                      content:
+                        type: object
+                        properties:
+                          text:
+                            type: string
+                          attachment:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                path:
+                                  type: string
+                                name:
+                                  type: string
+                                mime_type:
+                                  type: string
+                                extension:
+                                  type: string
+                      message_type:
+                        type: string
+                      timetoken:
+                        type: integer
+              example:
+                success: true
+                message: Draft updated successfully
+                data:
+                  _id: 69d493c7a818c36d00b6d971
+                  company_id: 278060
+                  chat_id: 962682
+                  type: chat
+                  agent_id: 89867
+                  content:
+                    text: ' new draft 001'
+                    attachment:
+                      - path: https://test.phone91.com/278060/chat/file.png
+                        name: Screenshot from 2026-04-01 16-46-14.png
+                        mime_type: image/png
+                        extension: png
+                  message_type: text-attachment
+                  timetoken: 1775544197486
+        '400':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Interna server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

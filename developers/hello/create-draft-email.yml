@@ -1,0 +1,194 @@
+openapi: 3.0.3
+info:
+  title: Create Draft/Email
+  description: >-
+    Creates a new draft reply on an email thread. The email draft stores the body, recipients (to, cc, bcc), subject,
+    attachments and any mentioned agents inside content.formValue so an agent can finish and send it later. Origin
+    values used by the draft APIs are chat, mail, whatsapp, facebook, instagram, rcs and numbers; this endpoint is the
+    email variant. Errors: 400 for validation errors, malformed JSON, duplicate keys or invalid parameters; 401 for an
+    invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/draft/mail/{chat_id}/:
+    post:
+      operationId: create-draft-email
+      summary: Create Draft/Email
+      description: >-
+        Creates a new draft reply on an email thread. The email draft stores the body, recipients (to, cc, bcc),
+        subject, attachments and any mentioned agents inside content.formValue so an agent can finish and send it later.
+        Origin values used by the draft APIs are chat, mail, whatsapp, facebook, instagram, rcs and numbers; this
+        endpoint is the email variant. Errors: 400 for validation errors, malformed JSON, duplicate keys or invalid
+        parameters; 401 for an invalid authkey.
+      parameters:
+        - name: chat_id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                agent_id:
+                  type: integer
+                content:
+                  type: object
+                  properties:
+                    formValue:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                        cc:
+                          type: array
+                          items: {}
+                        bcc:
+                          type: array
+                          items: {}
+                        to:
+                          type: array
+                          items:
+                            type: string
+                    attachment:
+                      type: array
+                      items:
+                        type: string
+                    subject:
+                      type: string
+                    message_id:
+                      type: integer
+                    mentioned_agent_id:
+                      type: array
+                      items: {}
+            example:
+              message_type: text-attachment
+              agent_id: 1234
+              content:
+                formValue:
+                  text: Email body content
+                  cc: []
+                  bcc: []
+                  to:
+                    - recipient@example.com
+                attachment:
+                  - https://test.phone91.com/278060/file1.pdf
+                subject: Email subject line
+                message_id: 1234
+                mentioned_agent_id: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      content:
+                        type: object
+                        properties:
+                          formValue:
+                            type: object
+                            properties:
+                              text:
+                                type: string
+                              cc:
+                                type: array
+                                items: {}
+                              bcc:
+                                type: array
+                                items: {}
+                              to:
+                                type: array
+                                items: {}
+                          attachment:
+                            type: array
+                            items: {}
+                          subject:
+                            type: string
+                          message_id:
+                            type: integer
+                          mentioned_agent_id:
+                            type: array
+                            items: {}
+                      company_id:
+                        type: integer
+                      agent_id:
+                        type: integer
+                      chat_id:
+                        type: integer
+                      type:
+                        type: string
+                      message_type:
+                        type: string
+                      timetoken:
+                        type: integer
+              example:
+                success: true
+                message: Draft saved successfully
+                data:
+                  _id: 6a16adea0450a1f3ebe89a1f
+                  content:
+                    formValue:
+                      text: II  Draft for mail cases newbee
+                      cc: []
+                      bcc: []
+                      to: []
+                    attachment: []
+                    subject: Auto response testing
+                    message_id: 2969451
+                    mentioned_agent_id: []
+                  company_id: 362701
+                  agent_id: 240580
+                  chat_id: 1940831
+                  type: mail
+                  message_type: text-attachment
+                  timetoken: 1779871273625
+        '400':
+          description: Invalid Requests
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: validation, JSON, duplicate keys, invalid parameters
+        '403':
+          description: Fordidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: compose not allowed, ownership failed
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

@@ -1,0 +1,116 @@
+openapi: 3.0.3
+info:
+  title: View Location
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs//rcs-client-panel/template/:
+    post:
+      operationId: view-location
+      summary: View Location
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                template_name:
+                  type: string
+                function_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    location_query:
+                      type: string
+                    text:
+                      type: string
+                    text_to_show:
+                      type: string
+            example:
+              project_id: your MSG91 Project ID
+              template_name: sample_template
+              function_name: view_location
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                location_query: test location
+                text: RCS location text
+                text_to_show: sample text_to_show
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                data: Template saved successfully
+                errors: null
+                status: success
+                hasError: false
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong

@@ -1,11 +1,21 @@
 {
-  "title": "Developers",
-  "description": "API reference and integration guides.",
+  "title": "API Reference",
+  "description": "Every MSG91 API, with code samples you can copy.",
   "layout": "api",
   "order": [
-    "messaging",
-    "bookstore-api",
-    "authentication"
+    "campaign",
+    "sms",
+    "otp",
+    "otp-widget",
+    "email",
+    "whatsapp",
+    "segmento",
+    "voice",
+    "rcs",
+    "hello",
+    "subaccount",
+    "oneapi",
+    "overview"
   ],
   "icon": "code"
 }

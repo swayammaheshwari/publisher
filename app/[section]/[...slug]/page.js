@@ -1,8 +1,19 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { findNode, formatDate, getHeadings, getSection, toPost } from '../../../lib/content';
+import {
+  findNode,
+  formatDate,
+  getHeadings,
+  getSection,
+  getSiteConfig,
+  toPost,
+} from '../../../lib/content';
 import BlogPost from '../../../components/BlogPost';
 import Breadcrumbs from '../../../components/Breadcrumbs';
+import CopyButton from '../../../components/CopyButton';
+import { Contents } from '../../../components/ReadingTools';
+import EndpointList from '../../../components/EndpointList';
+import HelpArticle from '../../../components/HelpArticle';
 import ItemCard from '../../../components/ItemCard';
 import Markdown from '../../../components/Markdown';
 import OperationView from '../../../components/OperationView';
@@ -65,10 +76,14 @@ export default async function ItemPage({ params }) {
 
   const sidebar = ['docs', 'api'].includes(section.layout);
   const crumbs = [
-    { title: section.title, url: section.layout === 'api' ? `${section.url}?all` : section.url },
+    { title: section.title, url: section.url },
     // Tag groups have no page of their own, so they are plain text.
     ...trail.map((entry) => ({ title: entry.title, url: entry.url })),
   ];
+  // A page at the top level sits under the sidebar's first heading.
+  if (section.layout === 'docs' && !trail.length && node.kind !== 'folder') {
+    crumbs.push({ title: section.config.groupTitle ?? 'Getting Started' });
+  }
   const pages = pageOrder(section.tree);
   const position = pages.findIndex((page) => page.url === node.url);
   const previous = position > 0 ? pages[position - 1] : null;
@@ -84,13 +99,29 @@ export default async function ItemPage({ params }) {
   const page = node.kind === 'folder' ? node.index : node.kind === 'page' ? node : null;
   const headings = page ? getHeadings(page.body) : [];
 
+  if (section.config.home === 'help') {
+    return (
+      <HelpArticle
+        {...{ section, node, page, trail, headings, previous, next }}
+        name={getSiteConfig().site.name}
+      />
+    );
+  }
+
+  // An API folder's page ends with the list of what is in it.
+  const listing = node.kind === 'folder' && section.layout === 'api';
+  const listTitle = `APIs in ${node.title}`;
+  if (listing) headings.push({ id: 'in-this-folder', text: listTitle, level: 2 });
+
   return wrap(
     <div className="doc">
       <article>
         <header className="page-head">
-          <Breadcrumbs crumbs={crumbs} current={node.title} />
+          <Breadcrumbs crumbs={crumbs} />
           <h1>{node.title}</h1>
-          {node.kind !== 'spec' && node.description && <p>{node.description}</p>}
+          {node.kind !== 'spec' && node.description && !(listing && page?.body) && (
+            <p>{node.description}</p>
+          )}
           {(node.date || node.author) && (
             <div className="meta">
               {[node.author, node.date && formatDate(node.date)].filter(Boolean).join(' · ')}
@@ -122,27 +153,33 @@ export default async function ItemPage({ params }) {
           </>
         )}
 
-        {node.kind === 'folder' && (
-          <div className="grid">
-            {node.children.map((child) => (
-              <ItemCard key={child.url} item={child} />
-            ))}
-          </div>
-        )}
+        {node.kind === 'folder' &&
+          (listing ? (
+            <section className="api-listing">
+              <h2 id="in-this-folder">{listTitle}</h2>
+              <EndpointList nodes={node.children} />
+            </section>
+          ) : (
+            <div className="grid">
+              {node.children.map((child) => (
+                <ItemCard key={child.url} item={child} />
+              ))}
+            </div>
+          ))}
 
         <PageNav previous={previous} next={next} />
       </article>
 
-      {headings.length > 0 && (
-        <aside className="toc">
-          <strong>On this page</strong>
-          {headings.map((heading) => (
-            <a key={heading.id} href={`#${heading.id}`} className={`level-${heading.level}`}>
-              {heading.text}
-            </a>
-          ))}
-        </aside>
-      )}
+      <aside className="doc-side">
+        {page && (
+          <CopyButton
+            className="copy-page"
+            label="Copy page"
+            text={`# ${node.title}\n\n${page.body}`}
+          />
+        )}
+        <Contents key={node.url} headings={headings} />
+      </aside>
     </div>
   );
 }

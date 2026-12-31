@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Delete Template
+  description: Deletes a WhatsApp template by name. Pass integrated_number and template_name as query parameters.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/client-panel-template/:
+    delete:
+      operationId: delete-template
+      summary: Delete Template
+      description: Deletes a WhatsApp template by name. Pass integrated_number and template_name as query parameters.
+      parameters:
+        - name: integrated_number
+          in: query
+          description: WhatsApp integrated number the template belongs to.
+          required: false
+          schema:
+            type: string
+            example: 919xxxxxxxxx
+        - name: template_name
+          in: query
+          description: Name of the template to delete.
+          required: false
+          schema:
+            type: string
+            example: Whatsapp template name
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response

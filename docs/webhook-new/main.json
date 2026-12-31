@@ -1,0 +1,15 @@
+{
+  "source": "msg91-help",
+  "title": "Webhook (New)",
+  "description": "Use the new Webhook feature in MSG91. Automate delivery reporting, track events, and receive real-time notifications across email, SMS, and voice channels.",
+  "order": [
+    "how-to-receive-whatsapp-delivery-reports-via-webhook-new",
+    "how-to-receive-sms-delivery-reports-via-webhook-new",
+    "how-to-receive-voice-call-reports-via-webhook",
+    "how-to-receive-rcs-delivery-reports-via-webhook-new",
+    "how-to-receive-otp-delivery-reports-via-webhook",
+    "how-to-receive-email-delivery-reports-via-webhook-new",
+    "how-to-receive-push-notifications-reports-via-webhook",
+    "feature-webhook-pipes"
+  ]
+}

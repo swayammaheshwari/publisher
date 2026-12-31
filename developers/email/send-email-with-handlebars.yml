@@ -1,0 +1,187 @@
+openapi: 3.0.3
+info:
+  title: Sending Emails Using Handlebars
+  description: >-
+    Our email API supports Handlebars to help you send highly personalized and dynamic email content. This is especially
+    useful when sending structured data such as a list of services, products, tasks, etc.  Use the variables object
+    inside each recipient to pass custom values and arrays that your Handlebars template will reference.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/email/send:
+    post:
+      operationId: send-email-with-handlebars
+      summary: Sending Emails Using Handlebars
+      description: >-
+        Our email API supports Handlebars to help you send highly personalized and dynamic email content. This is
+        especially useful when sending structured data such as a list of services, products, tasks, etc.  Use the
+        variables object inside each recipient to pass custom values and arrays that your Handlebars template will
+        reference.
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      to:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            email:
+                              type: string
+                      cc:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            email:
+                              type: string
+                      bcc:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            email:
+                              type: string
+                      variables:
+                        type: object
+                        properties:
+                          Name:
+                            type: string
+                          items:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                label:
+                                  type: string
+                                value:
+                                  type: string
+                                note:
+                                  type: string
+                from:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    email:
+                      type: string
+                domain:
+                  type: string
+                reply_to:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      email:
+                        type: string
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      filePath:
+                        type: string
+                      fileName:
+                        type: string
+                template_id:
+                  type: string
+            example:
+              recipients:
+                - to:
+                    - name: Recipient Name
+                      email: recipient@example.com
+                  cc:
+                    - name: CC Recipient
+                      email: cc@example.com
+                  bcc:
+                    - name: BCC Recipient
+                      email: bcc@example.com
+                  variables:
+                    Name: Recipient Name
+                    items:
+                      - label: Item 1
+                        value: Value A
+                        note: Note A
+                      - label: Item 2
+                        value: Value B
+                        note: Note B
+              from:
+                name: Your Name or Brand
+                email: you@yourdomain.com
+              domain: your-registered-domain.com
+              reply_to:
+                - email: reply@yourdomain.com
+              attachments:
+                - filePath: Public path for file.
+                  fileName: File Name
+                - file: File in Data URI format data:content/type;base64,<data>.
+                  fileName: File Name
+              template_id: your_template_id
+      responses:
+        '200':
+          description: >-
+            Output will be request body in JSON as mentioned. If request not sent successfully, you will get the
+            appropriate error message. View error codes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      unique_id:
+                        type: string
+                  errors:
+                    type: object
+                    properties: {}
+                  hasError:
+                    type: boolean
+              example:
+                status: success
+                data:
+                  unique_id: 9487403b-ca9e-46e3-b940-f6225621b7eb
+                errors: {}
+                hasError: false
+        '401':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

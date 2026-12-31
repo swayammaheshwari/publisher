@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Get Templates
+  description: >-
+    Lists the WhatsApp templates linked to an integrated number (path variable 'number'). Optional filters:
+    template_name, template_status (approved, rejected or pending) and template_language. Pagination applies only when
+    pagination is true and page_size and page_num are provided; otherwise the response is non-paginated. This API will
+    return a maximum of 500 templates only.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/get-template-client/{number}:
+    get:
+      operationId: get-templates
+      summary: Get Templates
+      description: >-
+        Lists the WhatsApp templates linked to an integrated number (path variable 'number'). Optional filters:
+        template_name, template_status (approved, rejected or pending) and template_language. Pagination applies only
+        when pagination is true and page_size and page_num are provided; otherwise the response is non-paginated. This
+        API will return a maximum of 500 templates only.
+      parameters:
+        - name: number
+          in: path
+          description: Integrated WhatsApp Number
+          required: true
+          schema:
+            type: string
+        - name: template_name
+          in: query
+          description: Optional - Name of WhatsApp Template
+          required: false
+          schema:
+            type: string
+        - name: template_status
+          in: query
+          description: Optional - approved, rejected or pending.
+          required: false
+          schema:
+            type: string
+        - name: template_language
+          in: query
+          description: Optional - Language of the template
+          required: false
+          schema:
+            type: string
+        - name: pagination
+          in: query
+          description: >-
+            Can be set as true or empty (If any one of the parameters is missing or passed as an empty string, the API
+            response will return non-paginated data)
+          required: false
+          schema:
+            type: string
+            example: Value
+        - name: page_size
+          in: query
+          description: 25/30/50/100/200 etc
+          required: false
+          schema:
+            type: string
+        - name: page_num
+          in: query
+          description: 1/2/3 etc
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: text/plain
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

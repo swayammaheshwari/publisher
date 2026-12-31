@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: Send Email
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/email/send:
+    post:
+      operationId: send-email
+      summary: Send Email
+      parameters:
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/JSON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      to:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            email:
+                              type: string
+                      variables:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                from:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    email:
+                      type: string
+                domain:
+                  type: string
+                reply_to:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      email:
+                        type: string
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      filePath:
+                        type: string
+                      fileName:
+                        type: string
+                template_id:
+                  type: string
+            example:
+              recipients:
+                - to:
+                    - name: Recipient1 name
+                      email: Recipient1 email
+                  variables:
+                    name: Name 1
+                - to:
+                    - name: Recipient2 name
+                      email: Recipient2 email
+                  cc:
+                    - name: Recipient3 name
+                      email: Recipient3 email
+                  bcc:
+                    - name: Recipient4 name
+                      email: Recipient4 email
+                  variables:
+                    name: Name 2
+              from:
+                name: Joe
+                email: sender@email.address
+              domain: The domain which you have registered with us. We sign DKIM with this domain.
+              reply_to:
+                - email: reply1@email.com
+                - email: reply2@email.com
+              attachments:
+                - filePath: Public path for file.
+                  fileName: File Name
+                - file: File in Data URI format data:content/type;base64,<data>.
+                  fileName: File Name
+              template_id: YOUR_UNIQUE_TEMPLATE_NAME
+      responses:
+        '200':
+          description: >-
+            Output will be request body in JSON as mentioned. If request not sent successfully, you will get the
+            appropriate error message. View error codes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      unique_id:
+                        type: string
+                  errors:
+                    type: object
+                    properties: {}
+                  hasError:
+                    type: boolean
+                  message:
+                    type: string
+              example:
+                status: success
+                data:
+                  unique_id: a1d2e4b8-4d04-41f9-b8f2-34be6a5c6d49
+                errors: {}
+                hasError: false
+                message: Thank you. Your request has been queued.
+        '401':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

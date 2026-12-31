@@ -1,0 +1,16 @@
+{
+  "source": "msg91-help",
+  "title": "Inbox Settings",
+  "description": "Adjust inbox settings in Hello using MSG91 easily. Organize messages, manage priorities, and optimize workflow efficiency reliably every time.",
+  "order": [
+    "permissions",
+    "notifications-inbox-level-settings-in-hello",
+    "bot-settings",
+    "sticky-assign",
+    "display-name-settings",
+    "delayed-auto-response",
+    "workflows",
+    "unreplied-summary-alerts",
+    "auto-delete"
+  ]
+}

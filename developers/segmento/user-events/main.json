@@ -1,0 +1,11 @@
+{
+  "title": "User Events",
+  "description": "",
+  "order": [
+    "create-user-events",
+    "get-user-journey",
+    "get-product-catalogue",
+    "get-failed-events",
+    "get-eventtypes"
+  ]
+}

@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: Create/update Contact
+  description: >-
+    Adds a contact to a Segmento phonebook, or updates it if a contact with the same `contact_id` already exists
+    (upsert). Use it to sync users from your app, CRM or checkout into Segmento so they can be segmented and targeted by
+    campaigns.
+
+
+    Send the contact's attributes inside `input`. Built-in fields are `name`, `email` and `contact_id`; any other key is
+    treated as a custom field. When `fields` is true or omitted, unknown keys create new dynamic fields in the phonebook
+    (the field type is inferred from the value, for example a `YYYY-MM-DD HH:MM:SS` string becomes a date field); set
+    `fields` to false to prevent new fields from being created. Nested objects (such as `details`) are supported.
+
+
+    Prerequisites: a phonebook (its id goes in the `phonebook_id` path variable) and a valid MSG91 `authkey`. Errors:
+    400 for an invalid body or unknown phonebook, 401 for a missing or invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/phonebooks/{phonebook_id}/contacts:
+    post:
+      operationId: createupdate-contact
+      summary: Create/update Contact
+      description: >-
+        Adds a contact to a Segmento phonebook, or updates it if a contact with the same `contact_id` already exists
+        (upsert). Use it to sync users from your app, CRM or checkout into Segmento so they can be segmented and
+        targeted by campaigns.
+
+
+        Send the contact's attributes inside `input`. Built-in fields are `name`, `email` and `contact_id`; any other
+        key is treated as a custom field. When `fields` is true or omitted, unknown keys create new dynamic fields in
+        the phonebook (the field type is inferred from the value, for example a `YYYY-MM-DD HH:MM:SS` string becomes a
+        date field); set `fields` to false to prevent new fields from being created. Nested objects (such as `details`)
+        are supported.
+
+
+        Prerequisites: a phonebook (its id goes in the `phonebook_id` path variable) and a valid MSG91 `authkey`.
+        Errors: 400 for an invalid body or unknown phonebook, 401 for a missing or invalid authkey.
+      parameters:
+        - name: phonebook_id
+          in: path
+          description: Id of the Segmento phonebook the contact belongs to.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          description: MSG91 AuthKey
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+            example: |-
+              {
+                "fields": false, // If fields is true or not set, dynamic fields are created; if false, they aren’t.
+                "input": {
+                  "name": "Name",
+                  "email": "email adddress",
+                  "contact_id": "if exists update or create",
+                  "new_field": "field_type created based on value ",
+                  "date_field": "YYYY-MM-DD HH:MM:SS format",
+                  "details": {
+                    "qualification": "graduate",
+                    "age": 30,
+                    "address": "random address"
+                  }
+                }
+              }
+      responses:
+        '200':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                   "data":{
+                      "message":"Added successfully",
+                      "contact":{
+                         "_id":{
+                            "$oid":"62308525c14d6327c23b7192"
+                         },
+                         "fields":{
+                            "n":"testing name",
+                            "p":"23472347234",
+                            "e":"testing@gmail.com"
+                         },
+                         "id":"62308525c14d6327c23b7192"
+                      }
+                   },
+                   "status":"success",
+                   "hasError":false,
+                   "errors":[
+                      
+                   ]
+                }

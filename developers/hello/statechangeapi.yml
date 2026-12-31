@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: State Change API
+  description: >-
+    Changes the state of one or more mail tickets in a single call. Use it to close tickets, mark them as spam, or
+    snooze them until a given time. Pass the ticket ids in ticket_id and the target state in new_state. For snooze, also
+    pass snoozed_till as an ISO 8601 timestamp. The response lists the affected chat and ticket ids and the old and new
+    state. Errors: 400 for invalid input, missing required fields or an unsupported state; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/mail-channel/:
+    delete:
+      operationId: statechangeapi
+      summary: State Change API
+      description: >-
+        Changes the state of one or more mail tickets in a single call. Use it to close tickets, mark them as spam, or
+        snooze them until a given time. Pass the ticket ids in ticket_id and the target state in new_state. For snooze,
+        also pass snoozed_till as an ISO 8601 timestamp. The response lists the affected chat and ticket ids and the old
+        and new state. Errors: 400 for invalid input, missing required fields or an unsupported state; 401 for an
+        invalid authkey.
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Authkey
+          in: header
+          description: your authentication key value
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ticket_id:
+                  type: array
+                  items:
+                    type: integer
+                new_state:
+                  type: string
+                snoozed_till:
+                  type: string
+            example:
+              ticket_id:
+                - 1234
+              new_state: close
+              snoozed_till: null
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      origin:
+                        type: string
+                      type:
+                        type: string
+                      chat_ids:
+                        type: array
+                        items:
+                          type: integer
+                      channels:
+                        type: array
+                        items:
+                          type: string
+                      ticket_ids:
+                        type: array
+                        items:
+                          type: integer
+                      inbox_id:
+                        type: integer
+                      new_state:
+                        type: string
+                      old_state:
+                        type: string
+                      triggered_by_id:
+                        type: string
+                      triggered_by_type:
+                        type: string
+              example:
+                success: true
+                message: State changed to close
+                data:
+                  origin: mail
+                  type: bulk_state
+                  chat_ids:
+                    - 12345
+                  channels:
+                    - ch-comp-278060.8bfb1da2a1234935b850343f7c5e8cf3
+                  ticket_ids:
+                    - 12345
+                  inbox_id: 1234
+                  new_state: close
+                  old_state: open
+                  triggered_by_id: null
+                  triggered_by_type: auth-key
+        '400':
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid Input or missing required field
+        '401':
+          description: Unauthorized
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing authkey
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: plan limit reached, inbox not subscribed or permission denied
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: List SMS Templates
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/flows:
+    get:
+      operationId: list-sms-templates
+      summary: List SMS Templates
+      parameters:
+        - name: Content-Type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter authkey from MSG91
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg_type:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        flow_id:
+                          type: string
+                        flow_name:
+                          type: string
+              example:
+                msg_type: Success
+                data:
+                  - flow_id: 645b6443d6fc0503960dff32
+                    flow_name: Multipart

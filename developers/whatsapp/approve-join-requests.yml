@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Approve Join Requests
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/&lt;group_id&gt;/join_requests:
+    post:
+      operationId: approve-join-requests
+      summary: Approve Join Requests
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                join_requests:
+                  type: array
+                  items:
+                    type: string
+            example:
+              integrated_number: 91xxxxxxxx
+              join_requests:
+                - request id
+      responses:
+        '200':
+          description: sucess
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: object
+                    properties:
+                      messaging_product:
+                        type: string
+                      approved_join_requests:
+                        type: array
+                        items:
+                          type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status:
+                  messaging_product: whatsapp
+                  approved_join_requests:
+                    - OTE3xxxxxxxxxxxxxxxxwMQZDZD
+                hasError: false
+                data: null
+                errors: null

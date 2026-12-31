@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: Open URL
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    post:
+      operationId: open_url
+      summary: Open URL
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                template_name:
+                  type: string
+                function_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    url:
+                      type: string
+                    text_to_show:
+                      type: string
+                click_count:
+                  type: boolean
+            example:
+              project_id: Project ID
+              template_name: short_url_testing
+              function_name: open_url
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                text: RCS open_url test.
+                url: https://www.google.com/
+                text_to_show: sample text_to_show
+              click_count: true
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                data: Template saved successfully
+                errors: null
+                status: success
+                hasError: false
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong

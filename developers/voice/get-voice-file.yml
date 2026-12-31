@@ -1,0 +1,1040 @@
+openapi: 3.0.3
+info:
+  title: Get Voice File
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/files/:
+    get:
+      operationId: get-voice-file
+      summary: Get Voice File
+      parameters:
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: string
+            example: '100'
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        default:
+          description: '200'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            is_active:
+                              type: boolean
+                            version_id:
+                              type: string
+                            version:
+                              type: string
+                            status:
+                              type: string
+                            duration:
+                              type: string
+                            created_at:
+                              type: string
+                            versions:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  file_id:
+                                    type: integer
+                                  version:
+                                    type: integer
+                                  status:
+                                    type: string
+                                  duration:
+                                    type: integer
+                                  created_at:
+                                    type: string
+                                  reason:
+                                    type: object
+                                    properties:
+                                      id:
+                                        type: integer
+                                      title:
+                                        type: string
+                                      content:
+                                        type: string
+                            version_mapping:
+                              type: object
+                              properties:
+                                '1':
+                                  type: integer
+                      page_size:
+                        type: integer
+                      page_num:
+                        type: integer
+                      count:
+                        type: integer
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+              example:
+                status: success
+                data:
+                  data:
+                    - id: 8992
+                      name: helo__th_pqyzskkm
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2026-01-29 06:25:15'
+                      versions:
+                        - id: 9271
+                          file_id: 8992
+                          version: 1
+                          status: rejected
+                          duration: 4
+                          created_at: '2026-01-29 06:25:15'
+                          reason:
+                            id: 22
+                            title: Duplicate File
+                            content: The same content is already registered in the same language.
+                      version_mapping:
+                        '1': 9271
+                    - id: 8991
+                      name: helo__th_tvtruzch
+                      is_active: true
+                      version_id: 9270
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2026-01-29 06:17:34'
+                      versions: []
+                      version_mapping:
+                        '1': 9270
+                    - id: 8962
+                      name: helo__th_6yt5b7r8
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2026-01-28 12:01:37'
+                      versions:
+                        - id: 9241
+                          file_id: 8962
+                          version: 1
+                          status: rejected
+                          duration: 4
+                          created_at: '2026-01-28 12:01:37'
+                          reason:
+                            id: 18
+                            title: Content not proper
+                            content: >-
+                              Kindly add some more content to make a proper voice file and include business or brand
+                              name in it
+                      version_mapping:
+                        '1': 9241
+                    - id: 8900
+                      name: testvoice
+                      is_active: true
+                      version_id: 9179
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2026-01-24 09:17:16'
+                      versions: []
+                      version_mapping:
+                        '1': 9179
+                    - id: 7983
+                      name: subscription
+                      is_active: true
+                      version_id: 8259
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2025-12-04 09:53:42'
+                      versions: []
+                      version_mapping:
+                        '1': 8259
+                    - id: 7982
+                      name: subscriptiondate
+                      is_active: true
+                      version_id: 8258
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2025-12-04 09:52:52'
+                      versions: []
+                      version_mapping:
+                        '1': 8258
+                    - id: 7980
+                      name: _daminte
+                      is_active: true
+                      version_id: 8256
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-12-04 09:47:18'
+                      versions: []
+                      version_mapping:
+                        '1': 8256
+                    - id: 7979
+                      name: _welcom__v53pkwfo
+                      is_active: true
+                      version_id: 8255
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2025-12-04 09:47:18'
+                      versions: []
+                      version_mapping:
+                        '1': 8255
+                    - id: 7978
+                      name: _welcom_
+                      is_active: true
+                      version_id: 8254
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2025-12-04 09:42:48'
+                      versions: []
+                      version_mapping:
+                        '1': 8254
+                    - id: 6498
+                      name: gsrfbse
+                      is_active: true
+                      version_id: 6767
+                      version: 1
+                      status: active
+                      duration: 13
+                      created_at: '2025-08-08 09:07:11'
+                      versions: []
+                      version_mapping:
+                        '1': 6767
+                    - id: 6497
+                      name: sgbdhb
+                      is_active: true
+                      version_id: 6765
+                      version: 1
+                      status: active
+                      duration: 13
+                      created_at: '2025-08-08 09:04:18'
+                      versions: []
+                      version_mapping:
+                        '1': 6765
+                    - id: 5748
+                      name: option5
+                      is_active: true
+                      version_id: 6006
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-06-07 07:48:43'
+                      versions: []
+                      version_mapping:
+                        '1': 6006
+                    - id: 5747
+                      name: option1_4
+                      is_active: true
+                      version_id: 6005
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2025-06-07 07:48:06'
+                      versions: []
+                      version_mapping:
+                        '1': 6005
+                    - id: 5746
+                      name: finalmessagesales
+                      is_active: true
+                      version_id: 6004
+                      version: 1
+                      status: active
+                      duration: 6
+                      created_at: '2025-06-07 06:21:09'
+                      versions: []
+                      version_mapping:
+                        '1': 6004
+                    - id: 5745
+                      name: finalmessageservice
+                      is_active: true
+                      version_id: 6003
+                      version: 1
+                      status: active
+                      duration: 8
+                      created_at: '2025-06-07 06:20:40'
+                      versions: []
+                      version_mapping:
+                        '1': 6003
+                    - id: 5744
+                      name: newexistingcustomer
+                      is_active: true
+                      version_id: 6002
+                      version: 1
+                      status: active
+                      duration: 8
+                      created_at: '2025-06-07 06:20:13'
+                      versions: []
+                      version_mapping:
+                        '1': 6002
+                    - id: 5743
+                      name: productoptions
+                      is_active: true
+                      version_id: 6001
+                      version: 1
+                      status: active
+                      duration: 10
+                      created_at: '2025-06-07 06:19:42'
+                      versions: []
+                      version_mapping:
+                        '1': 6001
+                    - id: 5742
+                      name: salesandservice2
+                      is_active: true
+                      version_id: 6000
+                      version: 1
+                      status: active
+                      duration: 9
+                      created_at: '2025-06-07 06:19:00'
+                      versions: []
+                      version_mapping:
+                        '1': 6000
+                    - id: 5741
+                      name: serviceandsalesuid
+                      is_active: true
+                      version_id: 5999
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2025-06-07 06:18:13'
+                      versions: []
+                      version_mapping:
+                        '1': 5999
+                    - id: 5711
+                      name: __theis_fktqgyzb
+                      is_active: true
+                      version_id: 5968
+                      version: 1
+                      status: active
+                      duration: 1
+                      created_at: '2025-06-06 06:06:21'
+                      versions: []
+                      version_mapping:
+                        '1': 5968
+                    - id: 5710
+                      name: the_uidn
+                      is_active: true
+                      version_id: 5967
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2025-06-06 06:06:20'
+                      versions: []
+                      version_mapping:
+                        '1': 5967
+                    - id: 4506
+                      name: pleas_hp
+                      is_active: true
+                      version_id: 4742
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-02-28 09:14:08'
+                      versions: []
+                      version_mapping:
+                        '1': 4742
+                    - id: 4502
+                      name: testpargro
+                      is_active: true
+                      version_id: 4738
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-02-28 08:38:43'
+                      versions: []
+                      version_mapping:
+                        '1': 4738
+                    - id: 4479
+                      name: rajativr3
+                      is_active: true
+                      version_id: 5966
+                      version: 2
+                      status: active
+                      duration: 3
+                      created_at: '2025-02-26 06:56:27'
+                      versions:
+                        - id: 4715
+                          file_id: 4479
+                          version: 1
+                          status: approved
+                          duration: 8
+                          created_at: '2025-02-26 06:56:27'
+                          reason: null
+                      version_mapping:
+                        '1': 4715
+                        '2': 5966
+                    - id: 4478
+                      name: rajativr2
+                      is_active: true
+                      version_id: 5965
+                      version: 2
+                      status: active
+                      duration: 7
+                      created_at: '2025-02-26 06:55:18'
+                      versions:
+                        - id: 4714
+                          file_id: 4478
+                          version: 1
+                          status: approved
+                          duration: 10
+                          created_at: '2025-02-26 06:55:18'
+                          reason: null
+                      version_mapping:
+                        '1': 4714
+                        '2': 5965
+                    - id: 4477
+                      name: rajativr1
+                      is_active: true
+                      version_id: 4713
+                      version: 1
+                      status: active
+                      duration: 9
+                      created_at: '2025-02-26 06:52:47'
+                      versions: []
+                      version_mapping:
+                        '1': 4713
+                    - id: 4421
+                      name: _otp_nk5ijrqy
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2025-02-21 12:42:58'
+                      versions:
+                        - id: 4656
+                          file_id: 4421
+                          version: 1
+                          status: rejected
+                          duration: 3
+                          created_at: '2025-02-21 12:42:58'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 4656
+                    - id: 4420
+                      name: _khusi_k23gvbai
+                      is_active: true
+                      version_id: 4655
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-02-21 12:42:57'
+                      versions: []
+                      version_mapping:
+                        '1': 4655
+                    - id: 4414
+                      name: voice_msg
+                      is_active: true
+                      version_id: 4648
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2025-02-20 16:32:47'
+                      versions:
+                        - id: 4649
+                          file_id: 4414
+                          version: 2
+                          status: approved
+                          duration: 3
+                          created_at: '2025-02-20 16:34:04'
+                          reason: null
+                      version_mapping:
+                        '1': 4648
+                        '2': 4649
+                    - id: 4413
+                      name: welcom_t_pnomustp
+                      is_active: true
+                      version_id: 4647
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2025-02-20 16:30:25'
+                      versions: []
+                      version_mapping:
+                        '1': 4647
+                    - id: 4403
+                      name: aniket
+                      is_active: true
+                      version_id: 4637
+                      version: 2
+                      status: active
+                      duration: 5
+                      created_at: '2025-02-19 18:44:45'
+                      versions:
+                        - id: 4636
+                          file_id: 4403
+                          version: 1
+                          status: approved
+                          duration: 2
+                          created_at: '2025-02-19 18:44:45'
+                          reason: null
+                      version_mapping:
+                        '1': 4636
+                        '2': 4637
+                    - id: 4402
+                      name: welcom_t_okdbunuc
+                      is_active: true
+                      version_id: 4635
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2025-02-19 18:42:53'
+                      versions: []
+                      version_mapping:
+                        '1': 4635
+                    - id: 4400
+                      name: welcom_t
+                      is_active: true
+                      version_id: 4633
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2025-02-19 17:16:50'
+                      versions: []
+                      version_mapping:
+                        '1': 4633
+                    - id: 3897
+                      name: testt
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-12-19 11:01:13'
+                      versions:
+                        - id: 4128
+                          file_id: 3897
+                          version: 1
+                          status: rejected
+                          duration: 28
+                          created_at: '2024-12-19 11:01:13'
+                          reason:
+                            id: 16
+                            title: Sender information missing
+                            content: Please mention the company name in the file to specify the sender.
+                      version_mapping:
+                        '1': 4128
+                    - id: 3894
+                      name: efet
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-12-19 06:24:57'
+                      versions:
+                        - id: 4125
+                          file_id: 3894
+                          version: 1
+                          status: rejected
+                          duration: 3
+                          created_at: '2024-12-19 06:24:57'
+                          reason:
+                            id: 18
+                            title: Content not proper
+                            content: >-
+                              Kindly add some more content to make a proper voice file and include business or brand
+                              name in it
+                      version_mapping:
+                        '1': 4125
+                    - id: 3669
+                      name: test_25
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-11-25 11:17:34'
+                      versions:
+                        - id: 3894
+                          file_id: 3669
+                          version: 1
+                          status: rejected
+                          duration: 8
+                          created_at: '2024-11-25 11:17:34'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 3894
+                    - id: 3180
+                      name: helo__th
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-10-03 10:25:36'
+                      versions:
+                        - id: 3399
+                          file_id: 3180
+                          version: 1
+                          status: rejected
+                          duration: 4
+                          created_at: '2024-10-03 10:25:36'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 3399
+                    - id: 3030
+                      name: helo_wcm
+                      is_active: true
+                      version_id: 3243
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2024-09-16 11:39:38'
+                      versions: []
+                      version_mapping:
+                        '1': 3243
+                    - id: 2729
+                      name: divibakery
+                      is_active: true
+                      version_id: 2937
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2024-08-08 09:57:03'
+                      versions: []
+                      version_mapping:
+                        '1': 2937
+                    - id: 2608
+                      name: your_cen
+                      is_active: true
+                      version_id: 2813
+                      version: 1
+                      status: active
+                      duration: 2
+                      created_at: '2024-07-27 10:04:29'
+                      versions: []
+                      version_mapping:
+                        '1': 2813
+                    - id: 2607
+                      name: the_baln
+                      is_active: true
+                      version_id: 2812
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2024-07-27 10:01:59'
+                      versions: []
+                      version_mapping:
+                        '1': 2812
+                    - id: 2535
+                      name: wavd
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-07-19 05:05:26'
+                      versions:
+                        - id: 2739
+                          file_id: 2535
+                          version: 1
+                          status: rejected
+                          duration: 3
+                          created_at: '2024-07-19 05:05:26'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 2739
+                    - id: 2451
+                      name: your_otp
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-07-09 08:06:58'
+                      versions:
+                        - id: 2649
+                          file_id: 2451
+                          version: 1
+                          status: rejected
+                          duration: 2
+                          created_at: '2024-07-09 08:06:58'
+                          reason:
+                            id: 19
+                            title: Consent Pending For Voice Service
+                            content: >-
+                              Consent is pending for voice services. Kindly submit sample consent soon. For help - reach
+                              your account manager or support@msg91.com.
+                      version_mapping:
+                        '1': 2649
+                    - id: 2215
+                      name: helo_cns
+                      is_active: true
+                      version_id: 2394
+                      version: 1
+                      status: active
+                      duration: 9
+                      created_at: '2024-06-12 13:41:28'
+                      versions: []
+                      version_mapping:
+                        '1': 2394
+                    - id: 2093
+                      name: voicetest
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-05-30 05:13:55'
+                      versions:
+                        - id: 2272
+                          file_id: 2093
+                          version: 1
+                          status: rejected
+                          duration: 11
+                          created_at: '2024-05-30 05:13:55'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 2272
+                    - id: 2074
+                      name: ivr_a_5
+                      is_active: true
+                      version_id: 2253
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2024-05-25 11:52:11'
+                      versions:
+                        - id: 2578
+                          file_id: 2074
+                          version: 2
+                          status: rejected
+                          duration: 5
+                          created_at: '2024-06-27 10:47:04'
+                          reason:
+                            id: 18
+                            title: Content not proper
+                            content: >-
+                              Kindly add some more content to make a proper voice file and include business or brand
+                              name in it
+                      version_mapping:
+                        '1': 2253
+                        '2': 2578
+                    - id: 2073
+                      name: pres_1fo
+                      is_active: true
+                      version_id: 2252
+                      version: 1
+                      status: active
+                      duration: 6
+                      created_at: '2024-05-25 10:01:35'
+                      versions:
+                        - id: 2575
+                          file_id: 2073
+                          version: 2
+                          status: rejected
+                          duration: 1
+                          created_at: '2024-06-27 10:42:56'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                        - id: 2577
+                          file_id: 2073
+                          version: 3
+                          status: rejected
+                          duration: 6
+                          created_at: '2024-06-27 10:45:42'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 2252
+                        '2': 2575
+                        '3': 2577
+                    - id: 2072
+                      name: ivr_a_4
+                      is_active: true
+                      version_id: 2251
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2024-05-25 08:43:24'
+                      versions: []
+                      version_mapping:
+                        '1': 2251
+                    - id: 2071
+                      name: _pres_1f
+                      is_active: true
+                      version_id: 2250
+                      version: 1
+                      status: active
+                      duration: 6
+                      created_at: '2024-05-25 07:24:10'
+                      versions: []
+                      version_mapping:
+                        '1': 2250
+                    - id: 2070
+                      name: ivr_a_3
+                      is_active: true
+                      version_id: 2249
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2024-05-25 06:52:27'
+                      versions: []
+                      version_mapping:
+                        '1': 2249
+                    - id: 2069
+                      name: test_a_2
+                      is_active: true
+                      version_id: 2248
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2024-05-25 06:43:25'
+                      versions: []
+                      version_mapping:
+                        '1': 2248
+                    - id: 2068
+                      name: test_a_1
+                      is_active: true
+                      version_id: 2247
+                      version: 1
+                      status: active
+                      duration: 5
+                      created_at: '2024-05-25 06:41:53'
+                      versions: []
+                      version_mapping:
+                        '1': 2247
+                    - id: 2067
+                      name: test1
+                      is_active: true
+                      version_id: 2497
+                      version: 2
+                      status: active
+                      duration: 1
+                      created_at: '2024-05-25 06:29:14'
+                      versions: []
+                      version_mapping:
+                        '2': 2497
+                    - id: 2066
+                      name: sory__su
+                      is_active: true
+                      version_id: 2244
+                      version: 1
+                      status: active
+                      duration: 3
+                      created_at: '2024-05-25 05:38:17'
+                      versions: []
+                      version_mapping:
+                        '1': 2244
+                    - id: 2065
+                      name: default
+                      is_active: true
+                      version_id: 2243
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2024-05-25 05:32:12'
+                      versions: []
+                      version_mapping:
+                        '1': 2243
+                    - id: 2064
+                      name: testivr
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-05-25 05:22:45'
+                      versions:
+                        - id: 2574
+                          file_id: 2064
+                          version: 2
+                          status: rejected
+                          duration: 1
+                          created_at: '2024-06-27 10:27:00'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '2': 2574
+                    - id: 2060
+                      name: voicetest1
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-05-24 12:08:29'
+                      versions:
+                        - id: 2236
+                          file_id: 2060
+                          version: 1
+                          status: rejected
+                          duration: 2
+                          created_at: '2024-05-24 12:08:29'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                        - id: 2237
+                          file_id: 2060
+                          version: 2
+                          status: rejected
+                          duration: 4
+                          created_at: '2024-05-24 12:13:12'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 2236
+                        '2': 2237
+                    - id: 2055
+                      name: hi_youro
+                      is_active: true
+                      version_id: 2231
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2024-05-24 05:57:32'
+                      versions: []
+                      version_mapping:
+                        '1': 2231
+                    - id: 2054
+                      name: daminitest
+                      is_active: true
+                      version_id: 2242
+                      version: 2
+                      status: active
+                      duration: 4
+                      created_at: '2024-05-24 05:46:57'
+                      versions:
+                        - id: 2230
+                          file_id: 2054
+                          version: 1
+                          status: approved
+                          duration: 4
+                          created_at: '2024-05-24 05:46:57'
+                          reason: null
+                      version_mapping:
+                        '1': 2230
+                        '2': 2242
+                    - id: 1231
+                      name: hi_thisy
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-02-28 13:59:24'
+                      versions:
+                        - id: 1373
+                          file_id: 1231
+                          version: 1
+                          status: rejected
+                          duration: 4
+                          created_at: '2024-02-28 13:59:24'
+                          reason:
+                            id: 16
+                            title: Sender information missing
+                            content: Please mention the company name in the file to specify the sender.
+                      version_mapping:
+                        '1': 1373
+                    - id: 1085
+                      name: ivrfile
+                      is_active: true
+                      version_id: 1222
+                      version: 1
+                      status: active
+                      duration: 9
+                      created_at: '2024-02-07 09:06:05'
+                      versions: []
+                      version_mapping:
+                        '1': 1222
+                    - id: 1078
+                      name: helo__k9wfbonn
+                      is_active: false
+                      version_id: null
+                      version: null
+                      status: null
+                      duration: null
+                      created_at: '2024-02-05 07:36:41'
+                      versions:
+                        - id: 1214
+                          file_id: 1078
+                          version: 1
+                          status: rejected
+                          duration: 1
+                          created_at: '2024-02-05 07:36:41'
+                          reason:
+                            id: 4
+                            title: Dummy-Testing
+                            content: Dummy or testing content is not allowed. Please try any genuine content.
+                      version_mapping:
+                        '1': 1214
+                    - id: 134
+                      name: test
+                      is_active: true
+                      version_id: 169
+                      version: 1
+                      status: active
+                      duration: 4
+                      created_at: '2022-12-03 07:13:07'
+                      versions:
+                        - id: 2246
+                          file_id: 134
+                          version: 2
+                          status: approved
+                          duration: 5
+                          created_at: '2024-05-25 06:39:39'
+                          reason: null
+                      version_mapping:
+                        '1': 169
+                        '2': 2246
+                  page_size: 100
+                  page_num: 1
+                  count: 63
+                hasError: false
+                errors: null

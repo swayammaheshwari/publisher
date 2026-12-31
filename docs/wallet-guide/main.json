@@ -1,0 +1,11 @@
+{
+  "source": "msg91-help",
+  "title": "Wallet",
+  "description": "Manage Wallet in MSG91. Add, deduct, and monitor balances efficiently to maintain uninterrupted service for SMS, voice, and other campaigns reliably.",
+  "order": [
+    "wallet-guide-1623133985984536",
+    "wallet-bonus-balance-addition-and-deduction",
+    "wallet-check-balance-deduction-from-delivery-logs",
+    "why-haven-t-i-received-the-bonus-amount-in-my-wallet-for-my-first-purchase-"
+  ]
+}

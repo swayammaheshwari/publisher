@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { formatDate, getSection, getSiteConfig, toPost } from '../../lib/content';
+import { formatDate, getSection, getSectionNames, getSiteConfig, toPost } from '../../lib/content';
+import EndpointList from '../../components/EndpointList';
+import DocsHome from '../../components/DocsHome';
 import BlogList from '../../components/BlogList';
 import HelpCenter from '../../components/HelpCenter';
+import HelpHome from '../../components/HelpHome';
 import ItemCard from '../../components/ItemCard';
 import Markdown from '../../components/Markdown';
 import Shell from '../../components/Shell';
@@ -63,7 +66,7 @@ function Grid({ items }) {
   );
 }
 
-export default async function SectionPage({ params, searchParams }) {
+export default async function SectionPage({ params }) {
   const section = getSection((await params).section);
   if (!section) notFound();
   if (section.layout === 'help') {
@@ -84,32 +87,65 @@ export default async function SectionPage({ params, searchParams }) {
   }
   const sidebar = ['docs', 'api'].includes(section.layout);
 
-  // An API section opens straight on its first endpoint. "?all" shows the overview.
-  if (section.layout === 'api' && (await searchParams).all === undefined) {
-    const spec = section.items.find((item) => item.kind === 'spec' && item.operations.length);
-    if (spec) redirect(spec.operations[0].url);
+  if (section.layout === 'api') {
+    // Without an index.md of its own, the section opens on its first page.
+    if (!section.index && section.tree[0]) redirect(section.tree[0].url);
+    return (
+      <Shell section={section}>
+        <div className="doc">
+          <article>
+            <header className="page-head">
+              <h1>{section.title}</h1>
+            </header>
+            {section.index && <Markdown base={section.url}>{section.index.body}</Markdown>}
+            <EndpointList nodes={section.tree} />
+          </article>
+        </div>
+      </Shell>
+    );
+  }
+  if (section.layout === 'docs' && section.config.home === 'help') {
+    const { site, search, sidebarLinks } = getSiteConfig();
+    return (
+      <main className="help-panel">
+        <HelpHome
+          section={section}
+          heading={section.config.headline ?? 'How can we help you?'}
+          search={search.enabled}
+          name={site.name}
+          links={sidebarLinks}
+        />
+      </main>
+    );
+  }
+  if (section.layout === 'docs') {
+    const { site } = getSiteConfig();
+    const api = getSectionNames().find((name) => getSection(name).layout === 'api');
+    return (
+      <Shell section={section}>
+        <DocsHome
+          section={section}
+          heading={section.config.headline ?? `${site.name} docs`}
+          apiUrl={api ? `/${api}` : null}
+        />
+      </Shell>
+    );
   }
 
-  const items = sidebar ? section.tree : section.items;
   const View = { faq: Faq, timeline: Timeline }[section.layout] ?? Grid;
-  const body = (
-    <>
+
+  return (
+    <main className="container">
       <header className="page-head">
         <h1>{section.title}</h1>
         <p>{section.description}</p>
       </header>
       {section.index && <Markdown base={section.url}>{section.index.body}</Markdown>}
-      {items.length ? <View items={items} /> : <p className="empty">Nothing here yet.</p>}
-    </>
+      {section.items.length ? (
+        <View items={section.items} />
+      ) : (
+        <p className="empty">Nothing here yet.</p>
+      )}
+    </main>
   );
-
-  if (sidebar) {
-    return (
-      <Shell section={section}>
-        <div className="shell-page">{body}</div>
-      </Shell>
-    );
-  }
-
-  return <main className="container">{body}</main>;
 }

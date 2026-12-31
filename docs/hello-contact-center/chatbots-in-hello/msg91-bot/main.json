@@ -1,0 +1,18 @@
+{
+  "source": "msg91-help",
+  "title": "MSG91 Bot",
+  "description": "Find out how to deploy MSG91 bot effectively. Automate messaging, handle customer queries, and improve engagement efficiently across platforms.",
+  "order": [
+    "message-card",
+    "utility",
+    "action",
+    "connections",
+    "new-article-1727351264002372",
+    "msg91-bot-settings",
+    "how-to-save-chatbot-user-inputs-in-google-sheets-via-msg91",
+    "-help-guide-creating-flows-in-msg91-chatbots",
+    "how-to-perform-payments-in-msg91-chatbots",
+    "non-catalog-payments-in-msg91-chatbots-payment-node-",
+    "handling-more-than-10-options-in-whatsapp-chatbots-using-more-"
+  ]
+}

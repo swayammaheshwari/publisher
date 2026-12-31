@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: Create Draft/Whatsapp
+  description: Create new draft, Origin values can be  "chat", "mail", "whatsapp", "facebook", "instagram", "rcs", "numbers",
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/draft/whatsapp/{chat_Id}/:
+    post:
+      operationId: create-update-
+      summary: Create Draft/Whatsapp
+      description: Create new draft, Origin values can be  "chat", "mail", "whatsapp", "facebook", "instagram", "rcs", "numbers",
+      parameters:
+        - name: chat_Id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: Authkey
+          in: header
+          description: Your MSG91 Authentication Key
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                agent_id:
+                  type: integer
+                content:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    attachment:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          path:
+                            type: string
+                          name:
+                            type: string
+                          mime_type:
+                            type: string
+                          extension:
+                            type: string
+            example:
+              message_type: text-attachment
+              agent_id: 1234
+              content:
+                text: Whatsapp message content
+                attachment:
+                  - path: https://test.phone91.com/278060/chat/file.png
+                    name: name of the attachment
+                    mime_type: image/png
+                    extension: png
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      agent_id:
+                        type: integer
+                      message_type:
+                        type: string
+                      content:
+                        type: object
+                        properties:
+                          text:
+                            type: string
+                          attachment:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                path:
+                                  type: string
+                                name:
+                                  type: string
+                                mime_type:
+                                  type: string
+                                extension:
+                                  type: string
+                      timetoken:
+                        type: integer
+                      _id:
+                        type: string
+                      company_id:
+                        type: integer
+                      chat_id:
+                        type: integer
+                      type:
+                        type: string
+              example:
+                success: true
+                message: Draft saved successfully
+                data:
+                  agent_id: 240580
+                  message_type: text-attachment
+                  content:
+                    text: Homies 101
+                    attachment:
+                      - path: >-
+                          https://test.phone91.com/278060/chat/4a4152d1-583e-479a-bbc6-8eeef9518a83.Screenshotfrom20260306130424.png
+                        name: Screenshot from 2026-03-06 13-04-24.png
+                        mime_type: image/png
+                        extension: png
+                  timetoken: 1779870485702
+                  _id: 6a16ab150450a1f3ebe6982f
+                  company_id: 362701
+                  chat_id: 5233096
+                  type: chat
+        '400':
+          description: Invalid Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: validation, JSON, duplicate keys, invalid parameters
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: compose not allowed, ownership failed
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

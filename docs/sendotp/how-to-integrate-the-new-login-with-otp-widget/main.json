@@ -1,0 +1,8 @@
+{
+  "source": "msg91-help",
+  "title": "How to integrate the new Login with OTP widget.",
+  "description": "Integrate the new Login with OTP widget using MSG91. Enhance security, simplify login, and provide a seamless authentication experience across applications.",
+  "order": [
+    "msg91-otp-widget-subscription-"
+  ]
+}

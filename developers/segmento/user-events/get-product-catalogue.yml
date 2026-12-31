@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: Get Product Catalog
+  description: >-
+    Returns the product catalog of a phonebook. Segmento builds the catalog dynamically from the user events you send:
+    whenever a default event with a new `product_id` arrives, or a custom event includes product details with a
+    `product_id`, the product is added. Use this endpoint to see which products Segmento knows about and what details
+    (brand, category, price, URL, image) were captured.
+
+
+    Optional paging and filtering inputs are `pageNo`, `itemsPerPage` and `productIds` (an array of product ids to
+    return). Each product includes its `identifier`, `base_id`, `product_id`, `category` and `product_details`.
+
+
+    Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid request, 401 for a missing or
+    invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/products/{phoneBookId}:
+    get:
+      operationId: get-product-catalogue
+      summary: Get Product Catalog
+      description: >-
+        Returns the product catalog of a phonebook. Segmento builds the catalog dynamically from the user events you
+        send: whenever a default event with a new `product_id` arrives, or a custom event includes product details with
+        a `product_id`, the product is added. Use this endpoint to see which products Segmento knows about and what
+        details (brand, category, price, URL, image) were captured.
+
+
+        Optional paging and filtering inputs are `pageNo`, `itemsPerPage` and `productIds` (an array of product ids to
+        return). Each product includes its `identifier`, `base_id`, `product_id`, `category` and `product_details`.
+
+
+        Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid request, 401 for a missing or
+        invalid authkey.
+      parameters:
+        - name: phoneBookId
+          in: path
+          description: Id of the Segmento phonebook.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    identifier:
+                      type: string
+                    base_id:
+                      type: string
+                    product_id:
+                      type: string
+                    created_at:
+                      type: object
+                      properties: {}
+                    category:
+                      type: string
+                    product_details:
+                      type: object
+                      properties:
+                        data:
+                          type: object
+                          properties:
+                            brand:
+                              type: string
+                            category:
+                              type: string
+                            coupon:
+                              type: string
+                            image_url:
+                              type: string
+                            name:
+                              type: string
+                            position:
+                              type: string
+                            price:
+                              type: number
+                            product_id:
+                              type: string
+                            quantity:
+                              type: integer
+                            sku:
+                              type: string
+                            url:
+                              type: string
+                            variant:
+                              type: string
+              example:
+                - identifier: 4aeec6d826
+                  base_id: '1'
+                  product_id: P003
+                  created_at: {}
+                  category: clothing
+                  product_details:
+                    data:
+                      brand: North Face
+                      category: clothing
+                      coupon: WARMUP
+                      image_url: https://example.com/images/jacket.jpg
+                      name: jacket
+                      position: top-rated
+                      price: 109.99
+                      product_id: P00asdf3
+                      quantity: 1
+                      sku: S00sdfad213
+                      url: https://example.com/products/jacket
+                      variant: SummerEdition Edition

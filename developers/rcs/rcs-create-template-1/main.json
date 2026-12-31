@@ -1,0 +1,16 @@
+{
+  "title": "RCS Create Template",
+  "description": "",
+  "order": [
+    "create-calendar-event",
+    "carousel",
+    "carousel-with-video",
+    "dial",
+    "open_url",
+    "rich-card",
+    "share-location",
+    "suggested-replies",
+    "text-message",
+    "view-location"
+  ]
+}

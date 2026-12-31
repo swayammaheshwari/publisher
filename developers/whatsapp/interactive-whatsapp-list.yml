@@ -1,0 +1,141 @@
+openapi: 3.0.3
+info:
+  title: Interactive Wa With List
+  description: >-
+    Sends an interactive WhatsApp list message (interactive.type 'list') with an optional header, body text, footer, a
+    list button and rows grouped in sections. Errors: 400 for an invalid request.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: interactive-whatsapp-list
+      summary: Interactive Wa With List
+      description: >-
+        Sends an interactive WhatsApp list message (interactive.type 'list') with an optional header, body text, footer,
+        a list button and rows grouped in sections. Errors: 400 for an invalid request.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_number:
+                  type: string
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    header:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        text:
+                          type: string
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    footer:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    action:
+                      type: object
+                      properties:
+                        button:
+                          type: string
+                        sections:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              rows:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    id:
+                                      type: string
+                                    title:
+                                      type: string
+                                    description:
+                                      type: string
+            example:
+              recipient_number: receiver-number with country code
+              integrated_number: 124XXXXXXXXX
+              content_type: interactive
+              interactive:
+                type: list
+                header:
+                  type: text
+                  text: HEADER_TEXT
+                body:
+                  text: BODY_TEXT
+                footer:
+                  text: FOOTER_TEXT
+                action:
+                  button: BUTTON_TEXT
+                  sections:
+                    - title: SECTION_1_TITLE
+                      rows:
+                        - id: SECTION_1_ROW_1_ID
+                          title: SECTION_1_ROW_1_TITLE
+                          description: SECTION_1_ROW_1_DESCRIPTION
+                        - id: SECTION_1_ROW_2_ID
+                          title: SECTION_1_ROW_2_TITLE
+                          description: SECTION_1_ROW_2_DESCRIPTION
+                    - title: SECTION_2_TITLE
+                      rows:
+                        - id: SECTION_2_ROW_1_ID
+                          title: SECTION_2_ROW_1_TITLE
+                          description: SECTION_2_ROW_1_DESCRIPTION
+                        - id: SECTION_2_ROW_2_ID
+                          title: SECTION_2_ROW_2_TITLE
+                          description: SECTION_2_ROW_2_DESCRIPTION
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

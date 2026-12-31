@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: Rcs - Dial
+  description: >-
+    Sends an RCS message with a call button. When the customer taps the button, their phone dials `dial_number`. Use it
+    for "Call us" prompts, callbacks and support lines.
+
+
+    **Body fields**
+
+    | Field | Type | Required | Description |
+
+    | --- | --- | --- | --- |
+
+    | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`, e.g.
+    `919XXXXXXXXX`. |
+
+    | project_id | string | Yes | Your RCS project (agent) id. |
+
+    | function_name | string | Yes | Must be `dial`. |
+
+    | dial_number | string | Yes | Phone number the button dials. |
+
+    | text | string | Yes | Message text shown to the customer. |
+
+    | text_to_show | string | Yes | Label of the call button. |
+
+    | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+    **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized` for a missing or
+    invalid authkey, `Something went wrong` for server errors.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/send-rcs-message/bulk/:
+    post:
+      operationId: rcs-bulk-dial
+      summary: Rcs - Dial
+      description: >-
+        Sends an RCS message with a call button. When the customer taps the button, their phone dials `dial_number`. Use
+        it for "Call us" prompts, callbacks and support lines.
+
+
+        **Body fields**
+
+        | Field | Type | Required | Description |
+
+        | --- | --- | --- | --- |
+
+        | customer_numbers | array of strings | Yes | Recipient numbers in international format without `+`, e.g.
+        `919XXXXXXXXX`. |
+
+        | project_id | string | Yes | Your RCS project (agent) id. |
+
+        | function_name | string | Yes | Must be `dial`. |
+
+        | dial_number | string | Yes | Phone number the button dials. |
+
+        | text | string | Yes | Message text shown to the customer. |
+
+        | text_to_show | string | Yes | Label of the call button. |
+
+        | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+        **Notes**: Requires an `authkey` header. Check RCS Logs for delivery status. Errors: `Unauthorized` for a
+        missing or invalid authkey, `Something went wrong` for server errors.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_numbers:
+                  type: array
+                  items:
+                    type: string
+                project_id:
+                  type: string
+                function_name:
+                  type: string
+                dial_number:
+                  type: string
+                text:
+                  type: string
+                text_to_show:
+                  type: string
+                ttl:
+                  type: string
+            example:
+              customer_numbers:
+                - 91XXXXXXXX
+              project_id: Enter projectID
+              function_name: dial
+              dial_number: Enter dial number
+              text: Enter text
+              text_to_show: Enter text
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+      responses:
+        '200':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                   "status": "success",
+                   "hasError": false,
+                   "data": "Your request is in process, check delivery reports for status",
+                   "errors": null
+                }

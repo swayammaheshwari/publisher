@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: WhatsApp Typing Indicator
+  description: >-
+    Sends a typing indicator for an incoming WhatsApp message. Pass the message's WhatsApp message id (wamid...) as
+    message_id in the JSON body.
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/typing-indicator/:
+    post:
+      operationId: whatsapp-typing-indicator
+      summary: WhatsApp Typing Indicator
+      description: >-
+        Sends a typing indicator for an incoming WhatsApp message. Pass the message's WhatsApp message id (wamid...) as
+        message_id in the JSON body.
+      parameters:
+        - name: authkey
+          in: header
+          description: Your MSG91 authentication key.
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_id:
+                  type: string
+            example:
+              message_id: wamid.HBg....
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      tracking_id:
+                        type: string
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  tracking_id: f7aacd45-5eda-4f9a-b969-a1ce48a3e70b
+                  message: Typing indicator processing initiated
+                errors: null

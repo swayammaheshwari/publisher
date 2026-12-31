@@ -1,0 +1,12 @@
+{
+  "title": "RCS",
+  "description": "Rich messages, carousels and RCS analytics.",
+  "order": [
+    "check-rcs-prepaid-balance",
+    "rcs-logs",
+    "rcs-analytics",
+    "rcs-send-message",
+    "rcs-create-template-1",
+    "rcs-get-template"
+  ]
+}

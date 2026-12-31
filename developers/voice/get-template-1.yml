@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Get Template
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/templates/:
+    get:
+      operationId: get-template-1
+      summary: Get Template
+      parameters:
+        - name: page_size
+          in: query
+          description: number of templates per page
+          required: false
+          schema:
+            type: string
+            example: '25'
+        - name: page_num
+          in: query
+          description: page number
+          required: false
+          schema:
+            type: string
+            example: '1'
+        - name: sort_by
+          in: query
+          description: name (only)
+          required: false
+          schema:
+            type: string
+            example: name
+        - name: sort_order
+          in: query
+          description: asc/desc
+          required: false
+          schema:
+            type: string
+            example: asc
+        - name: id
+          in: query
+          description: To get details of specific template using Template ID (optional)
+          required: false
+          schema:
+            type: string
+            example: XXXXXX
+        - name: authkey
+          in: header
+          description: Your MSG91 Authkey
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response

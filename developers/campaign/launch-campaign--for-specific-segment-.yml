@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: Launch Campaign (For specific Segment)
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/phonebooks/&lt;pb-id&gt;/communications/api:
+    post:
+      operationId: launch-campaign--for-specific-segment-
+      summary: Launch Campaign (For specific Segment)
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+            example: |-
+              {
+                "campaign_slug": "Enter Campaign Slug",
+                "segment_id": "Enter Segment ID", // if passed blank then the campaign will trigger on entire phonebook
+                "mappings": {
+                  "to": "Email",
+                  "mobiles": "Phonenumber"
+                },
+                "variables": {
+                  "var": "Phonenumber", // Variable type 1 mapping (directly from the column)
+                  "var2": {
+                    "custom_value": "custom value" //Variable type 2 mapping (Using custom values ie not from the column)
+                  }
+                },
+                "meta": {
+                  "validate_email": true, // Can be set as true or false
+                  "handle_bar_support": true // Can be set as true or false
+                }
+              }
+      responses:
+        '200':
+          description: Successful response

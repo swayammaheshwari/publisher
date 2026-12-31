@@ -14,6 +14,10 @@ export function GET() {
         section: section.title,
         text: `${item.description} ${item.tags.join(' ')} ${item.text}`,
       };
+      if (item.kind === 'operation') {
+        entry.method = item.method;
+        entry.description = item.path;
+      }
       const operations = (item.operations ?? []).map((operation) => ({
         id: operation.url,
         url: operation.url,

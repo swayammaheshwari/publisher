@@ -1,0 +1,146 @@
+openapi: 3.0.3
+info:
+  title: OneAPI
+  description: >-
+    Runs a One API flow. A flow is configured in the MSG91 control panel with one or more channels (SMS, Voice, Email,
+    push), a template and the channel priority and conditions. Use this endpoint when you want to trigger that whole
+    flow with a single call instead of integrating each channel separately. Pass the flow slug in the path and the
+    recipients in data.sendTo. Each recipient can have mobiles, email, name and per-recipient variables that replace the
+    template placeholders. Email-specific options (cc, bcc, attachments, reply_to) are used only when the flow includes
+    the email channel. Prerequisites: an active One API flow and a valid authkey. Errors: the request is rejected for an
+    invalid authkey, an unknown or inactive slug, malformed JSON, or missing template variables.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/oneapi/api/flow/{oneapi_slug}/run:
+    post:
+      operationId: oneapi
+      summary: OneAPI
+      description: >-
+        Runs a One API flow. A flow is configured in the MSG91 control panel with one or more channels (SMS, Voice,
+        Email, push), a template and the channel priority and conditions. Use this endpoint when you want to trigger
+        that whole flow with a single call instead of integrating each channel separately. Pass the flow slug in the
+        path and the recipients in data.sendTo. Each recipient can have mobiles, email, name and per-recipient variables
+        that replace the template placeholders. Email-specific options (cc, bcc, attachments, reply_to) are used only
+        when the flow includes the email channel. Prerequisites: an active One API flow and a valid authkey. Errors: the
+        request is rejected for an invalid authkey, an unknown or inactive slug, malformed JSON, or missing template
+        variables.
+      parameters:
+        - name: oneapi_slug
+          in: path
+          description: Unique slug of the One API flow, shown when you create or open the flow in the MSG91 panel.
+          required: true
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    sendTo:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          to:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                mobiles:
+                                  type: string
+                                variables:
+                                  type: object
+                                  properties: {}
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                          cc:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                          bcc:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                email:
+                                  type: string
+                          variables:
+                            type: array
+                            items: {}
+                    validateBeforeSend:
+                      type: boolean
+                    handleBarSupport:
+                      type: boolean
+                    attachments:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          fileType:
+                            type: string
+                          fileName:
+                            type: string
+                          file:
+                            type: string
+                    reply_to:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          email:
+                            type: string
+            example:
+              data:
+                sendTo:
+                  - to:
+                      - mobiles: '911234567890'
+                        variables: {}
+                        name: name
+                        email: name@email.com
+                    cc:
+                      - name: name
+                        email: name@email.com
+                    bcc:
+                      - name: name
+                        email: name@email.com
+                    variables: []
+                validateBeforeSend: false
+                handleBarSupport: false
+                attachments:
+                  - fileType: url or base64
+                    fileName: '{your_fileName}'
+                    file: '{your_file}'
+                reply_to:
+                  - name: '{your_name}'
+                    email: '{your_email}'
+      responses:
+        '200':
+          description: Successful response

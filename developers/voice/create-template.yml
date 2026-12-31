@@ -1,0 +1,173 @@
+openapi: 3.0.3
+info:
+  title: Create Template
+  description: >-
+    Creates a voice template that Send Voice SMS can play. A template is an ordered `structure` of parts that are spoken
+    one after another: plain `text`, pre-recorded voice `file` parts (referenced by file id, see Get Voice File) and
+    `var` parts for dynamic content such as text, numbers (optionally read as digits) or currency.
+
+
+    Set `name`, the text-to-speech `voice_name` (for example `en-IN-Standard-A`) and `has_variable` (true when the
+    structure contains `var` parts). Each `var` has a `name`, `value` and `var_type` (`text`, `number` or `currency`);
+    numbers can set `as_digits` to read them digit by digit. Voice files are used through `file` parts with the file's
+    numeric `value`, a `name` and `is_active`.
+
+
+    Prerequisites: a valid `authkey`; any referenced voice file must exist. The response returns the created template
+    with its `id`. Errors: 400 for an invalid structure or unknown file; 401 for a missing or invalid `authkey`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/voice/templates/:
+    post:
+      operationId: create-template
+      summary: Create Template
+      description: >-
+        Creates a voice template that Send Voice SMS can play. A template is an ordered `structure` of parts that are
+        spoken one after another: plain `text`, pre-recorded voice `file` parts (referenced by file id, see Get Voice
+        File) and `var` parts for dynamic content such as text, numbers (optionally read as digits) or currency.
+
+
+        Set `name`, the text-to-speech `voice_name` (for example `en-IN-Standard-A`) and `has_variable` (true when the
+        structure contains `var` parts). Each `var` has a `name`, `value` and `var_type` (`text`, `number` or
+        `currency`); numbers can set `as_digits` to read them digit by digit. Voice files are used through `file` parts
+        with the file's numeric `value`, a `name` and `is_active`.
+
+
+        Prerequisites: a valid `authkey`; any referenced voice file must exist. The response returns the created
+        template with its `id`. Errors: 400 for an invalid structure or unknown file; 401 for a missing or invalid
+        `authkey`.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                voice_name:
+                  type: string
+                has_variable:
+                  type: boolean
+                structure:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      value:
+                        type: string
+            example:
+              name: Test
+              voice_name: en-IN-Standard-A
+              has_variable: true
+              structure:
+                - type: text
+                  value: 'Hello, this is a testing template use file '
+                - type: file
+                  value: 1234
+                  name: __test
+                  is_active: true
+                - type: var
+                  value: VAR1
+                  name: VAR1
+                  var_type: text
+                - type: var
+                  value: VAR2
+                  name: VAR2
+                  var_type: number
+                  as_digits: false
+                - type: var
+                  value: VAR3
+                  name: VAR3
+                  var_type: number
+                  as_digits: true
+                - type: var
+                  value: VAR4
+                  name: VAR4
+                  var_type: currency
+      responses:
+        default:
+          description: '201'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      voice_name:
+                        type: string
+                      structure:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            type:
+                              type: string
+                            value:
+                              type: integer
+                            is_active:
+                              type: boolean
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+              example:
+                status: success
+                data:
+                  id: 1254
+                  name: Test
+                  voice_name: en-IN-Standard-A
+                  structure:
+                    - name: helo
+                      type: file
+                      value: 8991
+                      is_active: false
+                    - name: testvoice
+                      type: file
+                      value: 8900
+                      is_active: true
+                    - name: VAR1
+                      type: var
+                      value: VAR1
+                      var_type: text
+                    - name: VAR2
+                      type: var
+                      value: VAR2
+                      var_type: number
+                      as_digits: false
+                    - name: VAR3
+                      type: var
+                      value: VAR3
+                      var_type: number
+                      as_digits: true
+                    - name: VAR4
+                      type: var
+                      value: VAR4
+                      var_type: currency
+                hasError: false
+                errors: null

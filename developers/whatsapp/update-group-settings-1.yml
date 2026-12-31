@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Update Group Settings
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/groups/:
+    put:
+      operationId: update-group-settings-1
+      summary: Update Group Settings
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: multipart/form-data
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                subject:
+                  type: string
+                description:
+                  type: string
+                profile_picture_file:
+                  type: string
+                authkey:
+                  type: string
+      responses:
+        '200':
+          description: Successful response

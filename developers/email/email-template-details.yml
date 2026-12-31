@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Template Version Details
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/email/template-versions/{TemplateVersionIdHere}:
+    get:
+      operationId: email-template-details
+      summary: Template Version Details
+      parameters:
+        - name: TemplateVersionIdHere
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: with
+          in: query
+          required: false
+          schema:
+            type: string
+            example: template
+        - name: authkey
+          in: header
+          description: Enter your MSG91 account authkey
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response

@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Upload Header Sample Media
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/whatsapp/sample-media-upload/:
+    post:
+      operationId: upload-header-sample-media
+      summary: Upload Header Sample Media
+      parameters:
+        - name: authkey
+          in: header
+          description: Enter authkey here.
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: multipart/form-data; boundary=
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: multipart/form-data
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                whatsapp_number:
+                  type: string
+                  description: Enter integrated_number here.
+                  example: Enter integrated_number here.
+                media:
+                  type: string
+                  format: binary
+                  description: Media file to upload.
+      responses:
+        '200':
+          description: Successful response

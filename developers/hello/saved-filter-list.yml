@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Get Saved Filter List by Agent ID
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/saved-filter/:
+    get:
+      operationId: saved-filter-list
+      summary: Get Saved Filter List by Agent ID
+      parameters:
+        - name: agent_id
+          in: query
+          required: false
+          schema:
+            type: string
+            example: '1234'
+        - name: Authkey
+          in: header
+          description: Your MSG91 authentication key value
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        color:
+                          type: string
+                        visible:
+                          type: boolean
+                        active:
+                          type: boolean
+                        inboxes:
+                          type: array
+                          items: {}
+                        origin:
+                          type: string
+                        last_reply_by:
+                          type: array
+                          items:
+                            type: string
+                        assignees:
+                          type: object
+                          properties:
+                            all:
+                              type: boolean
+                            agents:
+                              type: array
+                              items: {}
+                            bot:
+                              type: boolean
+                            teams:
+                              type: array
+                              items: {}
+                            unassigned:
+                              type: boolean
+                        last_modified_between:
+                          type: object
+                          properties:
+                            date_range_type:
+                              type: string
+                            from_date:
+                              type: string
+                            to_date:
+                              type: string
+                        channel:
+                          type: string
+                        id:
+                          type: string
+              example:
+                success: true
+                message: Filters fetched successfully
+                data:
+                  - name: email_filter
+                    color: '#29a653'
+                    visible: true
+                    active: false
+                    inboxes: []
+                    origin: mail
+                    last_reply_by:
+                      - agent
+                      - client
+                      - workflow
+                      - bot
+                    assignees:
+                      all: true
+                      agents: []
+                      bot: false
+                      teams: []
+                      unassigned: false
+                    last_modified_between:
+                      date_range_type: custom
+                      from_date: ''
+                      to_date: ''
+                    channel: ch-comp-278060-698dd8ea43b161bddd15d6bc-filter
+                    id: 698dd8ea43b161bddd15d6bc
+                  - name: newInbox_filter
+                    color: '#29a653'
+                    visible: true
+                    active: true
+                    inboxes:
+                      - 1631
+                      - 828
+                      - 1475
+                      - 143
+                    origin: mail
+                    last_reply_by:
+                      - agent
+                      - client
+                      - workflow
+                      - bot
+                    assignees:
+                      all: true
+                      agents: []
+                      bot: false
+                      teams: []
+                      unassigned: false
+                    last_modified_between:
+                      date_range_type: custom
+                      from_date: 1769106600
+                      to_date: 1771871399
+                    channel: ch-comp-278060-699c4306ac400baabc7d5752-filter
+                    id: 699c4306ac400baabc7d5752
+        '400':
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing field
+        '401':
+          description: Unauthorized
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing authkey
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Permission denied
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null

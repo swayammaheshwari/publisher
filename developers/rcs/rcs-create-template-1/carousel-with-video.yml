@@ -1,0 +1,309 @@
+openapi: 3.0.3
+info:
+  title: Carousel with video
+  description: >-
+    Creates a reusable RCS carousel template whose cards can include videos in addition to images. Use it for product
+    demos and promotional reels sent to many customers.
+
+
+    **Body fields**
+
+    | Field | Type | Required | Description |
+
+    | --- | --- | --- | --- |
+
+    | project_id | string | Yes | Your RCS project (agent) id. |
+
+    | template_name | string | Yes | Unique template name. |
+
+    | function_name | string | Yes | Must be `carousel`. |
+
+    | content.image_urls | array of strings | Yes | Image (or `{{variable}}`) per card. |
+
+    | content.video_urls | array of strings | Yes | Video URL (or `{{video_url}}`) per card. |
+
+    | content.titles | array of strings | Yes | One title per card. |
+
+    | content.descriptions | array of strings | Yes | One description per card. |
+
+    | content.replies_list_of_list | array of arrays | No | Reply chips per card. |
+
+    | content.actions_list_of_list | array of arrays | No | Action buttons per card. |
+
+    | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+    **Notes**: Requires an `authkey` header. Returns 201 on success. Errors: `Template with that name already exists`,
+    `Unauthorized`, `Something went wrong`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    post:
+      operationId: carousel-with-video
+      summary: Carousel with video
+      description: >-
+        Creates a reusable RCS carousel template whose cards can include videos in addition to images. Use it for
+        product demos and promotional reels sent to many customers.
+
+
+        **Body fields**
+
+        | Field | Type | Required | Description |
+
+        | --- | --- | --- | --- |
+
+        | project_id | string | Yes | Your RCS project (agent) id. |
+
+        | template_name | string | Yes | Unique template name. |
+
+        | function_name | string | Yes | Must be `carousel`. |
+
+        | content.image_urls | array of strings | Yes | Image (or `{{variable}}`) per card. |
+
+        | content.video_urls | array of strings | Yes | Video URL (or `{{video_url}}`) per card. |
+
+        | content.titles | array of strings | Yes | One title per card. |
+
+        | content.descriptions | array of strings | Yes | One description per card. |
+
+        | content.replies_list_of_list | array of arrays | No | Reply chips per card. |
+
+        | content.actions_list_of_list | array of arrays | No | Action buttons per card. |
+
+        | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+        **Notes**: Requires an `authkey` header. Returns 201 on success. Errors: `Template with that name already
+        exists`, `Unauthorized`, `Something went wrong`.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                template_name:
+                  type: string
+                function_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    image_urls:
+                      type: array
+                      items:
+                        type: string
+                    video_urls:
+                      type: array
+                      items:
+                        type: string
+                    titles:
+                      type: array
+                      items:
+                        type: string
+                    descriptions:
+                      type: array
+                      items:
+                        type: string
+                    replies_list_of_list:
+                      type: array
+                      items:
+                        type: array
+                        items:
+                          type: string
+                    actions_list_of_list:
+                      type: array
+                      items:
+                        type: array
+                        items: {}
+            example:
+              project_id: Project ID
+              template_name: sample_template39
+              function_name: carousel
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                image_urls:
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                  - '{{image_url1}}'
+                video_urls:
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                  - '{{video_url}}'
+                titles:
+                  - Title1
+                  - Title2
+                  - Title3
+                  - Title4
+                  - Title5
+                  - Title6
+                  - Title7
+                  - Title8
+                  - Title9
+                  - Title10
+                descriptions:
+                  - Description1
+                  - Description2
+                  - Description3
+                  - Description4
+                  - Description5
+                  - Description6
+                  - Description7
+                  - Description8
+                  - Description9
+                  - Description10
+                replies_list_of_list:
+                  - - Reply
+                    - Reply
+                    - Reply
+                    - Reply
+                  - - Reply
+                    - Reply
+                    - Reply
+                  - - Reply
+                    - Reply
+                  - - Reply
+                  - []
+                  - []
+                  - []
+                  - []
+                  - []
+                  - []
+                actions_list_of_list:
+                  - []
+                  - - type: open_url
+                      text_to_show: sample tts2
+                      url: https://www.google.com/
+                  - - type: calender_event
+                      text_to_show: sample tts2
+                      location_query: Test Location
+                      start_time: '2021-11-01T09:35:43.450Z'
+                      end_time: '2021-11-03T09:35:47.000Z'
+                      title: title can be at most 100 chars title can be at most 100 chars
+                      description: description can be at most 500 chars
+                    - type: open_url
+                      text_to_show: sample tts2
+                      url: https://www.google.com/
+                  - - type: dial
+                      text_to_show: sample tts
+                      dial_number: 91XXXXXXXXXX
+                    - type: open_url
+                      text_to_show: sample tts2
+                      url: https://www.google.com/
+                    - type: view_location
+                      text_to_show: sample tts2
+                      location_query: Test Location
+                  - - type: dial
+                      text_to_show: sample tts
+                      dial_number: 91XXXXXXXXX
+                    - type: open_url
+                      text_to_show: sample tts2
+                      url: https://www.google.com/
+                    - type: view_location
+                      text_to_show: sample tts2
+                      location_query: Test Location
+                    - type: share_location
+                      text_to_show: sample tts2
+                  - []
+                  - []
+                  - []
+                  - []
+                  - []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                data: Template saved successfully
+                errors: null
+                status: success
+                hasError: false
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong

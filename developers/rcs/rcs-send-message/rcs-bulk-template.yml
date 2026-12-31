@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Rcs - Template
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/send-rcs-message/bulk/:
+    post:
+      operationId: rcs-bulk-template
+      summary: Rcs - Template
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_number_variables:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      customer_number:
+                        type: array
+                        items:
+                          type: string
+                      variables:
+                        type: array
+                        items: {}
+                ttl:
+                  type: string
+                project_id:
+                  type: string
+                function_name:
+                  type: string
+                name:
+                  type: string
+                namespace:
+                  type: string
+            example:
+              customer_number_variables:
+                - customer_number:
+                    - <Customer_No1>
+                    - <Customer_No2>
+                    - <Customer_No3>....so on
+                  variables: []
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              project_id: Enter your projectId
+              function_name: Enter function Name
+              name: Enter name
+              namespace: Enter namespace
+      responses:
+        '200':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                   "status": "success",
+                   "hasError": false,
+                   "data": "Your request is in process, check delivery reports for status",
+                   "errors": null
+                }
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Unauthorized
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong

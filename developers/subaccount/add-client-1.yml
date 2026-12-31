@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Add Client
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/add_client.php:
+    get:
+      operationId: add-client-1
+      summary: Add Client
+      parameters:
+        - name: authkey
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user_full_name
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Full name of your client
+        - name: user_mobile_number
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Unique mobile number of your client
+        - name: user_company_name
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Type of industry
+        - name: user_industry
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Type of industry
+        - name: services[]
+          in: query
+          description: 1-SMS,2-Email,3-Voice,4-WhatsAPP,5-RCS
+          required: false
+          schema:
+            type: string
+            example: '1'
+        - name: user_name
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Unique email id
+        - name: user_email
+          in: query
+          required: false
+          schema:
+            type: string
+            example: Unique email id
+      responses:
+        '200':
+          description: msg_type":"success"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg_arr:
+                    type: object
+                    properties:
+                      success:
+                        type: string
+                  msg_type:
+                    type: string
+              example:
+                msg_arr:
+                  success: Registration successful! The password is sent on your mobile number.
+                msg_type: success

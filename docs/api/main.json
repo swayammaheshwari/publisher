@@ -1,0 +1,17 @@
+{
+  "source": "msg91-help",
+  "title": "API",
+  "description": "Understand MSG91 API for messaging, OTP, and notifications fully. Integrate securely, automate workflows, and track campaigns efficiently for maximum results.",
+  "order": [
+    "how-can-i-integrate-sms-api",
+    "where-can-i-find-my-authentication-ke",
+    "what-do-you-mean-by-api-security",
+    "what-is-a-real-time-response-and-how-does-it-work-",
+    "how-to-send-sign-in-sms-from-api",
+    "how-to-debug-if-my-api-is-not-working",
+    "how-to-get-sms-status-in-api",
+    "what-are-the-reason-for-error-codes-received-under-the-api-failed",
+    "how-to-resolve-the-error-otp-not-found-and-placeholder-not-found-in-message",
+    "recommended-api-integration-standards"
+  ]
+}

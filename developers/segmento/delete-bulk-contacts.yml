@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Delete - Contacts
+  description: >-
+    Deletes one or more contacts from a phonebook. Pass the ids of the contacts to remove in `contact_Ids`. Use it to
+    honour opt-out or erasure requests, or to clean up stale records.
+
+
+    Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or invalid
+    authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/phonebooks/{phonebook_Id}/contacts:
+    delete:
+      operationId: delete-bulk-contacts
+      summary: Delete - Contacts
+      description: >-
+        Deletes one or more contacts from a phonebook. Pass the ids of the contacts to remove in `contact_Ids`. Use it
+        to honour opt-out or erasure requests, or to clean up stale records.
+
+
+        Prerequisites: the phonebook id and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or
+        invalid authkey.
+      parameters:
+        - name: phonebook_Id
+          in: path
+          description: Id of the Segmento phonebook the contacts belong to.
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          description: MSG91 AuthKey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/JSON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                contact_Ids:
+                  type: array
+                  items:
+                    type: string
+            example:
+              contact_Ids:
+                - 1c68997f-fc55-4ace-9b08-d974db36253f
+                - 1c68997f-fc55-4ace-9b08-d974db36253c
+                - 1c68997f-fc55-4ace-9b08-d974db36253v
+      responses:
+        '400':
+          description: Response
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |-
+                {
+                  "data": {
+                    "message": "Contact Deleted successfully"
+                  },
+                  "status": "success",
+                  "hasError": false,
+                  "errors": []
+                }

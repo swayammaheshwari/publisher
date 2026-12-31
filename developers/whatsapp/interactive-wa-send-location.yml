@@ -1,0 +1,116 @@
+openapi: 3.0.3
+info:
+  title: Interactive Wa Send Location
+  description: >-
+    Sends a location request message (interactive.type 'location_request_message') with body text and the
+    'send_location' action, which prompts the customer to share their location. Errors: 400 'Integrated number not found
+    in request' when integrated_number is missing or not found.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: interactive-wa-send-location
+      summary: Interactive Wa Send Location
+      description: >-
+        Sends a location request message (interactive.type 'location_request_message') with body text and the
+        'send_location' action, which prompts the customer to share their location. Errors: 400 'Integrated number not
+        found in request' when integrated_number is missing or not found.
+      parameters:
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_number:
+                  type: string
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    action:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+            example:
+              recipient_number: '919999999999'
+              integrated_number: Your WhatsAPP Integrated Number
+              content_type: interactive
+              interactive:
+                type: location_request_message
+                body:
+                  text: Please share your location
+                action:
+                  name: send_location
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message_uuid:
+                        type: string
+                      message:
+                        type: string
+                  errors:
+                    type: string
+              example:
+                status: success
+                hasError: false
+                data:
+                  message_uuid: c2c666baXXXXXXX520846bbed0a
+                  message: Your request is in process, please check delivery report for status
+                errors: null
+        '400':
+          description: Integrated number not found in request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: integrated number not found in reques

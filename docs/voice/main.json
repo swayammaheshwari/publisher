@@ -1,0 +1,26 @@
+{
+  "source": "msg91-help",
+  "title": "Voice",
+  "description": "Use Voice services in MSG91. Make and receive calls, automate workflows, and manage voice campaigns effectively for business communication.",
+  "order": [
+    "how-to-use-voice-services",
+    "number-subscription",
+    "voice-wallet",
+    "what-is-flow-and-its-creation",
+    "voice-redesign-template-change",
+    "how-to-use-incoming-services",
+    "how-to-use-outgoing-services",
+    "voice-calls-from-hello-web",
+    "vpn-in-chrome-os",
+    "call-masking-or-two-way-call",
+    "call-monitoring",
+    "voice-faq-s",
+    "do-s-don-t-while-creating-ivr-flows",
+    "voice-call-logs-status-explanation",
+    "voice-consent",
+    "how-to-block-number-",
+    "why-my-caller-id-is-showing-as-spam-",
+    "how-to-enable-a-bot-in-voice-call-",
+    "how-to-configure-and-access-recordings-using-the-record-node-in-voice"
+  ]
+}

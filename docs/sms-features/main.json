@@ -1,0 +1,13 @@
+{
+  "source": "msg91-help",
+  "title": "SMS Features",
+  "description": "Explore SMS features in MSG91 comprehensively. Send transactional, promotional, and OTP messages with rich customization, analytics, and tracking capabilities.",
+  "order": [
+    "what-is-blocked-numbers-how-to-block-unblock-any-number",
+    "what-is-url-encoding-and-how-to-do-url-encoding",
+    "step-by-step-guide-to-set-up-and-start-your-cloud-communication-with-msg91",
+    "how-can-i-get-delivery-logs-for-a-particular-number",
+    "alternate-solution-for-csv-file-upload",
+    "getting-error"
+  ]
+}

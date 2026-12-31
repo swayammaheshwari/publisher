@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: Close All Ticket
+  description: >-
+    Bulk close operation for mail tickets with advanced filtering. Closes all tickets matching the given criteria across
+    the selected inboxes: assignees (unassigned, bot, specific agents or teams, or all), who replied last, and an
+    optional last-modified date range. close_all must be true. Use it for clean-up jobs such as closing everything older
+    than a date. This action affects many tickets at once, so verify the filters first with Mail Ticket List. Errors:
+    400 for validation errors, missing required fields or an unsupported state; 401 for an invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/v2/mail-channel/:
+    delete:
+      operationId: close-all-ticket
+      summary: Close All Ticket
+      description: >-
+        Bulk close operation for mail tickets with advanced filtering. Closes all tickets matching the given criteria
+        across the selected inboxes: assignees (unassigned, bot, specific agents or teams, or all), who replied last,
+        and an optional last-modified date range. close_all must be true. Use it for clean-up jobs such as closing
+        everything older than a date. This action affects many tickets at once, so verify the filters first with Mail
+        Ticket List. Errors: 400 for validation errors, missing required fields or an unsupported state; 401 for an
+        invalid authkey.
+      parameters:
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Authkey
+          in: header
+          description: Authentication key value of MSG91
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                close_all:
+                  type: boolean
+                assignees:
+                  type: object
+                  properties:
+                    unassigned:
+                      type: boolean
+                    bot:
+                      type: boolean
+                    agents:
+                      type: array
+                      items: {}
+                    teams:
+                      type: array
+                      items: {}
+                    all:
+                      type: boolean
+                last_reply_by:
+                  type: array
+                  items:
+                    type: string
+                last_modified_between:
+                  type: object
+                  properties:
+                    from_date:
+                      type: string
+                    to_date:
+                      type: string
+                inboxes:
+                  type: array
+                  items:
+                    type: integer
+                new_state:
+                  type: string
+            example:
+              close_all: true
+              assignees:
+                unassigned: false
+                bot: false
+                agents: []
+                teams: []
+                all: true
+              last_reply_by:
+                - agent
+                - client
+                - workflow
+                - bot
+              last_modified_between:
+                from_date: null
+                to_date: null
+              inboxes:
+                - 1631
+              new_state: close
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '400':
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Validation errors, missing required fields, unsupported state
+        '401':
+          description: Unauthorized
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Invalid or missing Authkey token
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Insufficient permissions or inactive subscription
+        '404':
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: No tickets found matching the criteria
+        '500':
+          description: Internal Server error
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Server error during processing

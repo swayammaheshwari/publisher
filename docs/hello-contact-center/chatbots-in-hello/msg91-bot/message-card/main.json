@@ -1,0 +1,17 @@
+{
+  "source": "msg91-help",
+  "title": "Message Card",
+  "description": "Configure message cards in MSG91 efficiently. Display rich, interactive content in chatbots for enhanced user experience reliably.",
+  "order": [
+    "text",
+    "media",
+    "cta-button",
+    "product",
+    "button",
+    "list",
+    "how-to-store-user-input-in-a-variable",
+    "validation-settings-in-message-card",
+    "dynamic-options-in-msg91-bot-demonstration-guide",
+    "ai-action"
+  ]
+}

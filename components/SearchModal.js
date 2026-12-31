@@ -1,16 +1,16 @@
 'use client';
 
-import MiniSearch from 'minisearch';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchIndex } from '../lib/useSearchIndex';
 import Icon from './Icon';
 
 export default function SearchModal({ placeholder }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(null);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const index = useSearchIndex(open);
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -32,22 +32,11 @@ export default function SearchModal({ placeholder }) {
     };
   }, []);
 
-  // Reload each time it opens, so newly added files are searchable.
+  // Start empty each time it opens.
   useEffect(() => {
     if (!open) return;
     setQuery('');
     setActive(0);
-    fetch('/api/search')
-      .then((response) => response.json())
-      .then((documents) => {
-        const miniSearch = new MiniSearch({
-          fields: ['title', 'section', 'text'],
-          storeFields: ['url', 'title', 'section', 'description', 'method'],
-          searchOptions: { prefix: true, fuzzy: 0.2, boost: { title: 3 }, combineWith: 'AND' },
-        });
-        miniSearch.addAll(documents);
-        setIndex(miniSearch);
-      });
   }, [open]);
 
   const results = useMemo(

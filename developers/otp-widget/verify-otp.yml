@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Verify OTP
+  description: Verifies the OTP submitted by the user. On successful verification, it returns an access token (JWT)
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/widget/verifyOtp:
+    post:
+      operationId: verify-otp
+      summary: Verify OTP
+      description: Verifies the OTP submitted by the user. On successful verification, it returns an access token (JWT)
+      parameters:
+        - name: content-type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter your MSG91 authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                widgetId:
+                  type: string
+                reqId:
+                  type: string
+                otp:
+                  type: string
+            example:
+              widgetId: your widget id
+              reqId: requestId from send OTP response
+              otp: client OTP
+      responses:
+        '200':
+          description: Verification Limit Exceeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  code:
+                    type: integer
+              example:
+                message: verification limit exceeded
+                type: error
+                code: 704

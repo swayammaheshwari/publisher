@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Email Logs
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/report/logs/p/mail:
+    get:
+      operationId: email-logs
+      summary: Email Logs
+      parameters:
+        - name: startDate
+          in: query
+          description: Please ensure the Start Date is within the last 3 days(YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+            example: YYYY-MM-DD
+        - name: endDate
+          in: query
+          description: Range for Start Date and End Date is 3 days (YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+            example: YYYY-MM-DD
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'When the allowed limit of request is exceeded: 3 days'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: Duration exceeds, allowed limit is 3 days
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  errors:
+                    type: string
+                  code:
+                    type: string
+                  apiError:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                errors: Unauthorized
+                code: '401'
+                apiError: null

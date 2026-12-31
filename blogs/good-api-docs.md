@@ -43,4 +43,4 @@ An error message is often the first page a developer reads. Say what caused it a
 
 ## Keep the reference generated
 
-An OpenAPI file is a single source of truth. This site turns it into the [reference pages](/developers/bookstore-api).
+An OpenAPI file is a single source of truth. This site turns it into the [reference pages](/developers).

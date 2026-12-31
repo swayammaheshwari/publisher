@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: Check WhatsApp Prepaid Balance
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/subscriptions/fetchPrepaidBalance:
+    post:
+      operationId: check-whatsapp-prepaid-balance
+      summary: Check WhatsApp Prepaid Balance
+      parameters:
+        - name: Authkey
+          in: header
+          description: MSG91 Authentication key value
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrated_number:
+                  type: string
+                service:
+                  type: string
+            example:
+              integrated_number: '919999999999'
+              service: whatsapp
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  plan_status:
+                    type: string
+                  number:
+                    type: string
+                  prepaid_balance:
+                    type: number
+              example:
+                status: success
+                plan_status: active
+                number: '+9199999999'
+                prepaid_balance: 250.75

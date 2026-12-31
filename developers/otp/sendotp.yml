@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: SendOTP
+  description: >-
+    Generates an OTP and sends it to a mobile number over SMS using an OTP template. By default MSG91 generates the
+    code, stores it and handles expiry, so you only have to call Verify OTP afterwards. Use it for login, signup,
+    transaction confirmation and any other flow that needs phone verification.
+
+
+    Prerequisites: an MSG91 authkey and an OTP `template_id` from the OTP section of MSG91 (the template must contain
+    the `##OTP##` variable). `mobile` must be in international format with country code.
+
+
+    Control the code with query parameters: `otp_length` (4 to 9 digits, default 4), `otp_expiry` (minutes, default 15,
+    minimum 1, maximum 10080 = 7 days) or pass your own value in `otp`. Send `unicode=1` for non-English templates.
+    `invisible=1` is for mobile apps only and verifies the number automatically when the device's mobile network
+    matches. Template variables other than the OTP (Param1, Param2, ...) go in the optional JSON body and are case
+    sensitive.
+
+
+    The response contains `request_id` and `type: success`. If the user did not receive the code use Resend OTP; to
+    check the code use Verify OTP. Errors: 401 when the authkey is missing; error bodies when no number is supplied or
+    the template ID is invalid.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/otp:
+    post:
+      operationId: sendotp
+      summary: SendOTP
+      description: >-
+        Generates an OTP and sends it to a mobile number over SMS using an OTP template. By default MSG91 generates the
+        code, stores it and handles expiry, so you only have to call Verify OTP afterwards. Use it for login, signup,
+        transaction confirmation and any other flow that needs phone verification.
+
+
+        Prerequisites: an MSG91 authkey and an OTP `template_id` from the OTP section of MSG91 (the template must
+        contain the `##OTP##` variable). `mobile` must be in international format with country code.
+
+
+        Control the code with query parameters: `otp_length` (4 to 9 digits, default 4), `otp_expiry` (minutes, default
+        15, minimum 1, maximum 10080 = 7 days) or pass your own value in `otp`. Send `unicode=1` for non-English
+        templates. `invisible=1` is for mobile apps only and verifies the number automatically when the device's mobile
+        network matches. Template variables other than the OTP (Param1, Param2, ...) go in the optional JSON body and
+        are case sensitive.
+
+
+        The response contains `request_id` and `type: success`. If the user did not receive the code use Resend OTP; to
+        check the code use Verify OTP. Errors: 401 when the authkey is missing; error bodies when no number is supplied
+        or the template ID is invalid.
+      parameters:
+        - name: template_id
+          in: query
+          description: OTP Template id -> You will get it from OTP section of MSG91
+          required: false
+          schema:
+            type: string
+        - name: mobile
+          in: query
+          description: Keep number in international format (with country code)
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter Authkey of MSG91 account
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Param1:
+                  type: string
+                Param2:
+                  type: string
+                Param3:
+                  type: string
+            example:
+              Param1: value1
+              Param2: value2
+              Param3: value3
+      responses:
+        '200':
+          description: Template ID entered is incomplete / incorrect
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+              example:
+                message: The provided flow ID or template ID is invalid.
+                type: error
+        '401':
+          description: Authkey is not entered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+              example:
+                message: Auth Key missing
+                type: error

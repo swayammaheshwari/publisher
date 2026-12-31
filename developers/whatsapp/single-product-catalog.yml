@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: Single Product Catalog
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/whatsapp/whatsapp-outbound-message/:
+    post:
+      operationId: single-product-catalog
+      summary: Single Product Catalog
+      parameters:
+        - name: authkey
+          in: header
+          description: Enter authkey
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: accept
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_number:
+                  type: string
+                integrated_number:
+                  type: string
+                content_type:
+                  type: string
+                interactive:
+                  type: object
+                  properties:
+                    body:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    footer:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                    action:
+                      type: object
+                      properties:
+                        catalog_id:
+                          type: string
+                        product_retailer_id:
+                          type: string
+                    type:
+                      type: string
+            example:
+              recipient_number: receiver-number with country code
+              integrated_number: '919XXXXXXXXX'
+              content_type: interactive
+              interactive:
+                body:
+                  text: 'Product with  footer '
+                footer:
+                  text: product footer
+                action:
+                  catalog_id: '763573428510437'
+                  product_retailer_id: 64tsm0iltw
+                type: product
+      responses:
+        '200':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: {}

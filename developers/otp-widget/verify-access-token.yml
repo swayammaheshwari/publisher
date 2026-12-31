@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info:
+  title: Verify Access Token
+  description: Validates the access token obtained after OTP verification and returns the identifier details (like email or mobile)
+  version: 1.0.0
+servers:
+  - url: https://api.msg91.com
+paths:
+  /api/v5/widget/verifyAccessToken:
+    post:
+      operationId: verify-access-token
+      summary: Verify Access Token
+      description: >-
+        Validates the access token obtained after OTP verification and returns the identifier details (like email or
+        mobile)
+      parameters:
+        - name: content-type
+          in: header
+          description: application/json
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: authkey
+          in: header
+          description: Enter your MSG91 authkey
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                access-token:
+                  type: string
+            example:
+              access-token: message from verify OTP API, this is JWT token.
+      responses:
+        '200':
+          description: Access Token Field is Required
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  hasError:
+                    type: boolean
+                  status:
+                    type: string
+              example:
+                message: access-token field is required.
+                type: error
+                hasError: true
+                status: fail

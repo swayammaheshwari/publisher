@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Delete Draft /Whatsapp
+  description: >-
+    Delete specific draft by draft ID. Origin value can be: : "chat", "mail", "whatsapp", "facebook", "instagram",
+    "rcs", "numbers".
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/hello/whatsapp/{chat_id}/{draft_id}:
+    delete:
+      operationId: delete-draft
+      summary: Delete Draft /Whatsapp
+      description: >-
+        Delete specific draft by draft ID. Origin value can be: : "chat", "mail", "whatsapp", "facebook", "instagram",
+        "rcs", "numbers".
+      parameters:
+        - name: chat_id
+          in: path
+          description: Chat/thread ID (positive integer). Cannot be "compose" for API users.
+          required: true
+          schema:
+            type: string
+        - name: draft_id
+          in: path
+          description: Draft ID - MongoDB ObjectId (exactly 24 hex characters)
+          required: true
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: Authkey
+          in: header
+          description: Yu
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+              example:
+                success: true
+                message: Draft deleted successfully
+        '400':
+          description: Invalid Request
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '404':
+          description: Draft not found
+          content:
+            application/json:
+              schema:
+                type: string
+              example: null
+        '500':
+          description: Internal Server Error
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Draft deletion failed

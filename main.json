@@ -4,37 +4,44 @@
     "tagline": "Docs, guides and APIs in one place",
     "description": "Everything you need to build with us: documentation, API reference, articles and help.",
     "logo": "/msg91-logo.svg",
-    "favicon": "/msg91-favicon.svg"
+    "favicon": "/msg91-favicon.svg",
+    "logoLight": "/msg91-logo-color.svg"
   },
   "navbar": [
     {
-      "label": "Docs",
-      "folder": "docs"
+      "label": "Guides",
+      "folder": "docs",
+      "icon": "book"
     },
     {
-      "label": "Developers",
-      "folder": "developers"
+      "label": "API Reference",
+      "folder": "developers",
+      "icon": "code"
     },
     {
       "label": "Blogs",
-      "folder": "blogs"
+      "folder": "blogs",
+      "icon": "pen"
     },
     {
       "label": "Changelog",
-      "folder": "changelog"
+      "folder": "changelog",
+      "icon": "history"
     },
     {
       "label": "Help Center",
-      "folder": "help-center"
+      "folder": "help-center",
+      "icon": "help"
     },
     {
       "label": "FAQs",
-      "folder": "faqs"
+      "folder": "faqs",
+      "icon": "question"
     }
   ],
   "search": {
     "enabled": true,
-    "placeholder": "Search docs, blogs, APIs..."
+    "placeholder": "Ask anything"
   },
   "landing": [
     {
@@ -63,19 +70,34 @@
     }
   ],
   "theme": {
-    "mode": "dark",
+    "mode": "light",
     "accent": "#255ea8"
   },
   "sidebar": {
     "links": [
       {
-        "label": "Get your API key",
-        "href": "/developers/authentication"
+        "label": "Get your authkey",
+        "href": "https://control.msg91.com/signin/"
       },
       {
         "label": "Contact support",
-        "href": "/help-center"
+        "href": "https://msg91.com/contact-us"
       }
     ]
-  }
+  },
+  "actions": [
+    {
+      "label": "Login",
+      "href": "https://control.msg91.com/signin/"
+    },
+    {
+      "label": "Book a Demo",
+      "href": "https://msg91.com/in/contact-us"
+    },
+    {
+      "label": "Get Started",
+      "href": "https://msg91.com/signup",
+      "style": "button"
+    }
+  ]
 }

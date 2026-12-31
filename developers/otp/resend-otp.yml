@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Resend OTP
+  description: >-
+    Resend OTP API can be used to resend the same OTP again to a defined mobile number, resend request can be attempted
+    with both the voice call or text message.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/otp/retry:
+    get:
+      operationId: resend-otp
+      summary: Resend OTP
+      description: >-
+        Resend OTP API can be used to resend the same OTP again to a defined mobile number, resend request can be
+        attempted with both the voice call or text message.
+      parameters:
+        - name: authkey
+          in: query
+          description: Login authentication key (this key is unique for every user)
+          required: false
+          schema:
+            type: string
+        - name: retrytype
+          in: query
+          description: Default - Voice, For text it should be text
+          required: false
+          schema:
+            type: string
+        - name: mobile
+          in: query
+          description: Keep number in international format (with country code)
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Maximum Retry Limit: 2'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+              example:
+                message: OTP retry count maxed out
+                type: error
+        '401':
+          description: Authkey is not entered/Invalid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  code:
+                    type: string
+              example:
+                message: Invalid authkey
+                type: error
+                code: '201'

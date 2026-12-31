@@ -1,0 +1,11 @@
+{
+  "source": "msg91-help",
+  "title": "Utility",
+  "description": "Use utility nodes in MSG91 bots effectively and reliably. Perform calculations, trigger actions, and streamline workflows dynamically across all scenarios.",
+  "order": [
+    "script-card",
+    "script-use-cases",
+    "delay-node",
+    "condition-node"
+  ]
+}

@@ -1,0 +1,176 @@
+openapi: 3.0.3
+info:
+  title: Dial
+  description: >-
+    Creates a reusable RCS template with a call button. Use it for support, callback and sales prompts.
+
+
+    **Body fields**
+
+    | Field | Type | Required | Description |
+
+    | --- | --- | --- | --- |
+
+    | project_id | string | Yes | Your RCS project (agent) id. |
+
+    | template_name | string | Yes | Unique template name. |
+
+    | function_name | string | Yes | Must be `dial`. |
+
+    | content.dial_number | string | Yes | Number the button dials. |
+
+    | content.text | string | Yes | Message text; use `{{1}}`, `{{2}}` for variables. |
+
+    | content.text_to_show | string | Yes | Label of the call button. |
+
+    | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+    **Notes**: Requires an `authkey` header. Returns 201 on success. Errors: `Template with that name already exists`,
+    `Unauthorized`, `Something went wrong`.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/rcs/rcs-client-panel/template/:
+    post:
+      operationId: dial
+      summary: Dial
+      description: >-
+        Creates a reusable RCS template with a call button. Use it for support, callback and sales prompts.
+
+
+        **Body fields**
+
+        | Field | Type | Required | Description |
+
+        | --- | --- | --- | --- |
+
+        | project_id | string | Yes | Your RCS project (agent) id. |
+
+        | template_name | string | Yes | Unique template name. |
+
+        | function_name | string | Yes | Must be `dial`. |
+
+        | content.dial_number | string | Yes | Number the button dials. |
+
+        | content.text | string | Yes | Message text; use `{{1}}`, `{{2}}` for variables. |
+
+        | content.text_to_show | string | Yes | Label of the call button. |
+
+        | ttl | string/number | No | Time to live in seconds, 1 to 1296000. |
+
+
+        **Notes**: Requires an `authkey` header. Returns 201 on success. Errors: `Template with that name already
+        exists`, `Unauthorized`, `Something went wrong`.
+      parameters:
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: Content-Type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_id:
+                  type: string
+                template_name:
+                  type: string
+                function_name:
+                  type: string
+                ttl:
+                  type: string
+                content:
+                  type: object
+                  properties:
+                    dial_number:
+                      type: string
+                    text:
+                      type: string
+                    text_to_show:
+                      type: string
+            example:
+              project_id: Project ID
+              template_name: sample_template6
+              function_name: dial
+              ttl: 'Time to live in seconds min: 1, max: 1296000 (optional)'
+              content:
+                dial_number: 919XXXXXXXXX+#
+                text: RCS dial test{{1}},{{2}}
+                text_to_show: sample text to show
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                  errors:
+                    type: string
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+              example:
+                data: Template saved successfully
+                errors: null
+                status: success
+                hasError: false
+        '400':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Template with that name already exists
+        '500':
+          description: Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  hasError:
+                    type: boolean
+                  data:
+                    type: string
+                  errors:
+                    type: string
+              example:
+                status: fail
+                hasError: true
+                data: null
+                errors: Something went wrong

@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: Create User Events
+  description: >-
+    Records one or more user events (for example product-clicked, add-to-cart, order-completed) against contacts of a
+    phonebook. Use it from your website, app or backend to feed Segmento with behavioural data that powers segments and
+    campaign triggers.
+
+
+    Send an array of events in `data`. Each event needs an `event_name`, a `visitor_id` (the `contact_id` of an existing
+    contact in the phonebook) and `event_properties` (event metadata). `event_timestamp` (`YYYY-MM-DD HH:MM:SS`) and
+    `context` (such as `userAgent` and `ipAddress`) are optional. Events with default names (see the User Events page
+    for the formats) are validated; other names are stored as custom events. For default events carrying a `product_id`,
+    products missing from the catalog are added automatically.
+
+
+    Events that fail validation (for example, unknown `visitor_id`, or an invalid format for a default event) are not
+    lost: they are stored as failed events and can be inspected with Get failed Events. Prerequisites: a phonebook id,
+    existing contacts and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or invalid authkey.
+  version: 1.0.0
+servers:
+  - url: https://control.msg91.com
+paths:
+  /api/v5/segmento/api/v1/event/{phoneBookId}:
+    post:
+      operationId: create-user-events
+      summary: Create User Events
+      description: >-
+        Records one or more user events (for example product-clicked, add-to-cart, order-completed) against contacts of
+        a phonebook. Use it from your website, app or backend to feed Segmento with behavioural data that powers
+        segments and campaign triggers.
+
+
+        Send an array of events in `data`. Each event needs an `event_name`, a `visitor_id` (the `contact_id` of an
+        existing contact in the phonebook) and `event_properties` (event metadata). `event_timestamp` (`YYYY-MM-DD
+        HH:MM:SS`) and `context` (such as `userAgent` and `ipAddress`) are optional. Events with default names (see the
+        User Events page for the formats) are validated; other names are stored as custom events. For default events
+        carrying a `product_id`, products missing from the catalog are added automatically.
+
+
+        Events that fail validation (for example, unknown `visitor_id`, or an invalid format for a default event) are
+        not lost: they are stored as failed events and can be inspected with Get failed Events. Prerequisites: a
+        phonebook id, existing contacts and a valid `authkey`. Errors: 400 for an invalid body, 401 for a missing or
+        invalid authkey.
+      parameters:
+        - name: phoneBookId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '1'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '2'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '3'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '4'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '5'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: '6'
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: authkey
+          in: header
+          required: false
+          schema:
+            type: string
+        - name: content-type
+          in: header
+          required: false
+          schema:
+            type: string
+            example: application/JSON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      event_name:
+                        type: string
+                      visitor_id:
+                        type: string
+                      event_properties:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          product_id:
+                            type: string
+                          name:
+                            type: string
+                      event_timestamp:
+                        type: string
+                      context:
+                        type: object
+                        properties:
+                          userAgent:
+                            type: string
+                          ipAddress:
+                            type: string
+            example:
+              data:
+                - event_name: sampleEventType
+                  visitor_id: '1'
+                  event_properties:
+                    id: sampleId
+                    product_id: product_id
+                    name: name
+                  event_timestamp: '2024-02-07 07:04:33'
+                  context:
+                    userAgent: ''
+                    ipAddress: ''
+      responses:
+        '200':
+          description: Successful response

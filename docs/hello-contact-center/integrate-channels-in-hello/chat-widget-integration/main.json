@@ -1,0 +1,11 @@
+{
+  "source": "msg91-help",
+  "title": "Chat Widget Integration",
+  "description": "Integrate chat widget in Hello with MSG91 easily. Enable live support, capture leads, and enhance user engagement efficiently today.",
+  "order": [
+    "integrate-hello-chat-widget-into-mobile",
+    "screen-sharing-in-chat-widget",
+    "voice-calling-through-chat-widget",
+    "exposed-widget-functions"
+  ]
+}

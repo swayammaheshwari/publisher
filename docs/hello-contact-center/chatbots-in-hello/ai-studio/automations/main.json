@@ -1,0 +1,8 @@
+{
+  "source": "msg91-help",
+  "title": "Automation Sets and Follow-up message",
+  "description": "Learn how to manage Automation Sets in AI Studio, map inboxes to specific sets, configure versions and AI models, enable sentiment tagging and notifications, run dry tests, and automate replies, follow-ups, and holding messages.",
+  "order": [
+    "custom-automation-sets"
+  ]
+}
