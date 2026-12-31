@@ -2516,55 +2516,6 @@ body:has(.help-home) .topbar-search {
 .help-top .crumbs a:hover {
   color: var(--text);
 }
-.contents-menu {
-  position: relative;
-}
-.contents-menu > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.contents-menu > button svg {
-  transform: rotate(90deg);
-}
-.contents-menu > button[aria-expanded='true'] svg {
-  transform: rotate(-90deg);
-}
-.contents-shade {
-  position: fixed;
-  inset: 0;
-  z-index: 24;
-}
-.contents-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 25;
-  display: flex;
-  flex-direction: column;
-  width: min(330px, 100vw - 40px);
-  max-height: min(520px, 100vh - var(--nav-height) - 90px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-  box-shadow: 0 18px 44px rgb(0 0 0 / 0.16);
-}
-.contents-panel .tree {
-  min-height: 0;
-  padding: 8px;
-  overflow-y: auto;
-  font-size: 14px;
-}
 .help-article h1 {
   margin: 38px 0 22px;
   font-size: 30px;

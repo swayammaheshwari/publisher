@@ -98,8 +98,7 @@ function Group({ group, pathname }) {
   );
 }
 
-// "menu" shows the list behind a button, for pages without a sidebar.
-export default function Sidebar({ title, groups, links, menu }) {
+export default function Sidebar({ title, groups, links }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -129,22 +128,6 @@ export default function Sidebar({ title, groups, links, menu }) {
       ))}
     </div>
   );
-
-  if (menu) {
-    return (
-      <div className="contents-menu">
-        <button onClick={() => setOpen(!open)} aria-expanded={open}>
-          {title} <Icon name="chevron" size={14} />
-        </button>
-        {open && (
-          <>
-            <div className="contents-shade" onClick={() => setOpen(false)} />
-            <div className="contents-panel">{list}</div>
-          </>
-        )}
-      </div>
-    );
-  }
 
   return (
     <>
