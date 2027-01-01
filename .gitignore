@@ -1,5 +1,6 @@
 node_modules/
 .next/
+out/
 .claude/
 .env*
 .DS_Store

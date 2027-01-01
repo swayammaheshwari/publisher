@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
+import { asset } from '../lib/asset';
 import { useSearchIndex } from '../lib/useSearchIndex';
 import Icon from './Icon';
 import Markdown from './Markdown';
@@ -39,7 +40,7 @@ export default function AskSearch({ placeholder = 'Ask anything' }) {
     if (open && results[active]) return router.push(results[active].url);
     setOpen(false);
     setBusy(true);
-    const data = await fetch('/api/ask', {
+    const data = await fetch(asset('/api/ask'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question }),

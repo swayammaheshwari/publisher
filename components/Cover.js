@@ -27,7 +27,7 @@ export default function Cover({ post }) {
   if (post.cover) {
     return (
       <span className="cover">
-        <img src={post.cover} alt="" />
+        <img src={asset(post.cover)} alt="" />
       </span>
     );
   }

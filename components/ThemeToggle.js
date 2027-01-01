@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Icon from './Icon';
 
 // Switches between dark and light. The choice is kept in a cookie for a year.
 export default function ThemeToggle({ initial }) {
   const [mode, setMode] = useState(initial);
   const next = mode === 'dark' ? 'light' : 'dark';
+
+  // The saved choice is already on the page; the button only has to match it.
+  useEffect(() => setMode(document.documentElement.dataset.theme), []);
 
   function toggle() {
     document.documentElement.dataset.theme = next;

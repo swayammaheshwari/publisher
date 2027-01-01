@@ -10,6 +10,10 @@ import ItemCard from '../../components/ItemCard';
 import Markdown from '../../components/Markdown';
 import Shell from '../../components/Shell';
 
+export function generateStaticParams() {
+  return getSectionNames().map((section) => ({ section }));
+}
+
 export async function generateMetadata({ params }) {
   const section = getSection((await params).section);
   return section ? { title: section.title, description: section.description } : {};
