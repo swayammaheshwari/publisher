@@ -37,8 +37,9 @@ async function load(params) {
   return { section, ...findNode(section.tree, url) };
 }
 
-// Every page address in every section.
+// Every page address, for a static export. A server renders pages when asked instead.
 export function generateStaticParams() {
+  if (process.env.STATIC_EXPORT !== '1') return [];
   const urls = (nodes) => nodes.flatMap((node) => [node.url, ...urls(node.children ?? [])]);
   return getSectionNames().flatMap((section) =>
     urls(getSection(section).tree)
