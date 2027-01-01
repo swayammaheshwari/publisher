@@ -18,7 +18,7 @@ Open `http://localhost:3000` in your browser.
 
 1. Create a file such as `docs/my-page.md`.
 2. Write your content in Markdown.
-3. Refresh the browser. The page is listed automatically.
+3. Refresh the browser. The page is listed automatically changes.
 
 > You do not need to restart the server when you add or edit a file.
 
