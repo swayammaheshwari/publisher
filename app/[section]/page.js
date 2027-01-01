@@ -10,7 +10,9 @@ import ItemCard from '../../components/ItemCard';
 import Markdown from '../../components/Markdown';
 import Shell from '../../components/Shell';
 
+// Only a static export needs the pages listed up front; a server renders them when asked.
 export function generateStaticParams() {
+  if (process.env.STATIC_EXPORT !== '1') return [];
   return getSectionNames().map((section) => ({ section }));
 }
 
