@@ -1,6 +1,7 @@
 import { getSection, getSectionNames } from '../../../lib/content';
 
-export const dynamic = 'force-dynamic';
+// Built with the site, so it also works as a plain file. `npm run dev` still rebuilds it each time.
+export const dynamic = 'force-static';
 
 export function GET() {
   const documents = getSectionNames().flatMap((name) => {

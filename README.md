@@ -11,6 +11,18 @@ npm run dev
 
 Open http://localhost:3000. For production, use `npm run build` and then `npm start`.
 
+## Static hosting (GitHub Pages)
+
+The site can also be built as plain files in `out/`:
+
+```bash
+rm -r app/api/ask   # needs a server, so leave it out of this build only
+STATIC_EXPORT=1 BASE_PATH=/your-repo npm run build
+```
+
+Leave `BASE_PATH` out if the site sits at the root of its address. Without the AI route, the question
+box lists the matching pages. Content is read when the site is built, so build again after editing.
+
 ## Add content
 
 | You want | Do this |

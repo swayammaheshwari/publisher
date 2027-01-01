@@ -5,7 +5,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 
-const same = (url, pathname) => decodeURI(url) === decodeURI(pathname);
+// A static host adds a trailing slash to addresses.
+const trim = (path) => decodeURI(path).replace(/(.)\/$/, '$1');
+const same = (url, pathname) => trim(url) === trim(pathname);
 
 function contains(node, pathname) {
   if (!node.children) return same(node.url, pathname);

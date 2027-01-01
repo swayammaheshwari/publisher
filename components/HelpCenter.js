@@ -1,4 +1,5 @@
 import QRCode from 'qrcode';
+import { asset } from '../lib/asset';
 import Icon from './Icon';
 import ItemCard from './ItemCard';
 import Markdown from './Markdown';
@@ -59,7 +60,7 @@ function ContactCard({ card }) {
         ))}
       </ul>
       {card.button && (
-        <a className="help-button" href={card.button.href} target="_blank" rel="noreferrer">
+        <a className="help-button" href={asset(card.button.href)} target="_blank" rel="noreferrer">
           {card.button.label} <Icon name="arrow" />
         </a>
       )}
@@ -84,7 +85,7 @@ async function Chat({ chat, name, avatar }) {
       </div>
       <div className="phone" aria-hidden="true">
         <div className="phone-head">
-          <span className="avatar">{avatar ? <img src={avatar} alt="" /> : name.charAt(0)}</span>
+          <span className="avatar">{avatar ? <img src={asset(avatar)} alt="" /> : name.charAt(0)}</span>
           <span>
             <strong>{name}</strong>
             {chat.status && <small>{chat.status}</small>}

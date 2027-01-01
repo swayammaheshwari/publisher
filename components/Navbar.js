@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { asset } from '../lib/asset';
 import Icon from './Icon';
 import SearchButton from './SearchButton';
 import ThemeToggle from './ThemeToggle';
@@ -32,8 +33,8 @@ export default function Navbar({ name, logo, logoLight, tabs, actions, search, m
         <Link className="brand" href="/">
           {logo ? (
             <>
-              <img className={`brand-image ${logoLight ? 'on-dark' : ''}`} src={logo} alt={name} />
-              {logoLight && <img className="brand-image on-light" src={logoLight} alt={name} />}
+              <img className={`brand-image ${logoLight ? 'on-dark' : ''}`} src={asset(logo)} alt={name} />
+              {logoLight && <img className="brand-image on-light" src={asset(logoLight)} alt={name} />}
             </>
           ) : (
             <>

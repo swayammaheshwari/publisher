@@ -5,6 +5,7 @@ import {
   formatDate,
   getHeadings,
   getSection,
+  getSectionNames,
   getSiteConfig,
   toPost,
 } from '../../../lib/content';
@@ -34,6 +35,16 @@ async function load(params) {
   if (!section) return {};
   const url = `/${name}/${slug.map((part) => encodeURIComponent(safeDecode(part))).join('/')}`;
   return { section, ...findNode(section.tree, url) };
+}
+
+// Every page address in every section.
+export function generateStaticParams() {
+  const urls = (nodes) => nodes.flatMap((node) => [node.url, ...urls(node.children ?? [])]);
+  return getSectionNames().flatMap((section) =>
+    urls(getSection(section).tree)
+      .filter(Boolean)
+      .map((url) => ({ section, slug: url.split('/').slice(2).map(safeDecode) }))
+  );
 }
 
 export async function generateMetadata({ params }) {
